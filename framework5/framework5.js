@@ -123,19 +123,19 @@
 })();
 
 /* Error states: a title-only error whose title fits the compact pill gets
-   .f5-error--compact, so a short word never sits on a wide, empty pill. */
+   .f5-errorstate--compact, so a short word never sits on a wide, empty pill. */
 (() => {
   const fit = el => {
-    if (el.classList.contains('f5-error--wide') || el.querySelector('.f5-error__text')) return;
-    const title = el.querySelector('.f5-error__title');
+    if (el.classList.contains('f5-errorstate--wide') || el.querySelector('.f5-errorstate__text')) return;
+    const title = el.querySelector('.f5-errorstate__title');
     if (!title) return;
-    el.classList.remove('f5-error--compact');
+    el.classList.remove('f5-errorstate--compact');
     const w = parseFloat(getComputedStyle(el).getPropertyValue('--u')) || 1;
-    const room = (el.classList.contains('f5-error--warning') ? 140 : 132) * w - 24 * w;
+    const room = (el.classList.contains('f5-errorstate--warning') ? 140 : 132) * w - 24 * w;
     const r = document.createRange(); r.selectNodeContents(title);
-    if (r.getBoundingClientRect().width <= room) el.classList.add('f5-error--compact');
+    if (r.getBoundingClientRect().width <= room) el.classList.add('f5-errorstate--compact');
   };
-  const run = () => document.querySelectorAll('.f5-error').forEach(fit);
+  const run = () => document.querySelectorAll('.f5-errorstate').forEach(fit);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   if (document.fonts) document.fonts.ready.then(run);
 })();

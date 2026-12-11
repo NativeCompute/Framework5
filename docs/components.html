@@ -698,29 +698,29 @@
       <p>The loader's shape, for problems on the page. <code>--warning</code> (not that bad) puts a solid warning triangle on a backing that follows the triangle; <code>--critical</code> (bad) puts a solid circle with an X, both in the page accent, on a round backing. Either melts into a pill holding a title and a message, which grows with its text. Place one in a page's empty area, or inside <code>.f5-loading</code> to cover a page or container.</p>
     </header>
     <div class="docs-glass-stage" style="display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; padding:40px">
-      <div class="f5-error f5-error--warning" role="status">
-        <span class="f5-error__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
-        <strong class="f5-error__title">Some charts are out of date</strong>
-        <span class="f5-error__text">We'll refresh them when the sync finishes.</span>
+      <div class="f5-errorstate f5-errorstate--warning" role="status">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+        <strong class="f5-errorstate__title">Some charts are out of date</strong>
+        <span class="f5-errorstate__text">We'll refresh them when the sync finishes.</span>
       </div>
-      <div class="f5-error f5-error--critical" role="alert">
-        <span class="f5-error__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
-        <strong class="f5-error__title">Couldn't load this page</strong>
-        <span class="f5-error__text">Check your connection, then try again.</span>
+      <div class="f5-errorstate f5-errorstate--critical" role="alert">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+        <strong class="f5-errorstate__title">Couldn't load this page</strong>
+        <span class="f5-errorstate__text">Check your connection, then try again.</span>
       </div>
-      <div class="f5-error f5-error--warning" role="status">
-        <span class="f5-error__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
-        <strong class="f5-error__title">Read-only</strong>
+      <div class="f5-errorstate f5-errorstate--warning" role="status">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+        <strong class="f5-errorstate__title">Read-only</strong>
       </div>
-      <div class="f5-error f5-error--critical" role="alert">
-        <span class="f5-error__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
-        <strong class="f5-error__title">Offline</strong>
+      <div class="f5-errorstate f5-errorstate--critical" role="alert">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+        <strong class="f5-errorstate__title">Offline</strong>
       </div>
     </div>
-<pre class="docs-code"><code>&lt;div class="f5-error f5-error--critical" role="alert"&gt;
-  &lt;span class="f5-error__icon" aria-hidden="true"&gt;&lt;span class="f5-icon"&gt;close&lt;/span&gt;&lt;/span&gt;
-  &lt;strong class="f5-error__title"&gt;Couldn't load this page&lt;/strong&gt;
-  &lt;span class="f5-error__text"&gt;Check your connection, then try again.&lt;/span&gt;
+<pre class="docs-code"><code>&lt;div class="f5-errorstate f5-errorstate--critical" role="alert"&gt;
+  &lt;span class="f5-errorstate__icon" aria-hidden="true"&gt;&lt;span class="f5-icon"&gt;close&lt;/span&gt;&lt;/span&gt;
+  &lt;strong class="f5-errorstate__title"&gt;Couldn't load this page&lt;/strong&gt;
+  &lt;span class="f5-errorstate__text"&gt;Check your connection, then try again.&lt;/span&gt;
 &lt;/div&gt;</code></pre>
   </section>
 

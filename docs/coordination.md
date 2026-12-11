@@ -112,3 +112,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 13: opaque coloured fills (Andrew: anything coloured is never transparent). Widget bands: __start / __end / __foot with --f5-band and sm/md/lg presets, media bands concentric with the shell, stacking on phones.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
+- Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
