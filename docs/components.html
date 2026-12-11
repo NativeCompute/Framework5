@@ -84,6 +84,7 @@
       <a class="f5-chip" href="#avatar">Avatar</a>
       <a class="f5-chip" href="#progress">Progress</a>
       <a class="f5-chip" href="#tabs">Tabs</a>
+      <a class="f5-chip" href="#loading">Loading</a>
       <a class="f5-chip" href="#toast">Toast</a>
       <a class="f5-chip" href="#modal">Modal &amp; sheet</a>
       <a class="f5-chip" href="#announce">Announcement</a>
@@ -662,6 +663,33 @@
   </section>
 
   <!-- ================================================================ TOAST -->
+  <section class="docs-section" id="loading">
+    <header>
+      <p class="f5-eyebrow">Loading</p>
+      <h2 class="f5-h2">Loading overlay</h2>
+      <p>A spinner on a round backing and "Loading..." on a pill, melted into one shape by concave fillets, so the backing hugs its contents instead of sitting in a box. The outline is a vector path with a 1px hairline; the backing and the spinner are solid. <code>.f5-loading</code> covers the page; add <code>--inline</code> to cover just its container. Size with <code>--f5-loader-u</code>.</p>
+    </header>
+    <div class="docs-glass-stage" style="position:relative; min-height:280px; overflow:hidden">
+      <div class="f5-grid f5-grid--3" aria-hidden="true" style="opacity:1">
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+      </div>
+      <div class="f5-loading f5-loading--inline" role="status" aria-live="polite">
+        <div class="f5-loader">
+          <span class="f5-loader__spinner" aria-hidden="true"></span>
+          <span class="f5-loader__text">Loading<span class="f5-loader__dots" aria-hidden="true">...</span></span>
+        </div>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-loading" role="status" aria-live="polite"&gt;
+  &lt;div class="f5-loader"&gt;
+    &lt;span class="f5-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="f5-loader__text"&gt;Loading&lt;span class="f5-loader__dots" aria-hidden="true"&gt;...&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
   <section class="docs-section" id="toast">
     <header>
       <p class="f5-eyebrow">13</p>
