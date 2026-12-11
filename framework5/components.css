@@ -1704,15 +1704,15 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
 
 
 /* ==========================================================================
-   Loading overlay: a spinner on a round backing, "Loading..." on a pill
+   Loading overlay: a spinner on a round backing, "Loading" on a pill
    backing, the two melted into one shape by concave fillets. The outline is
    a vector path (clip-path: shape()), so it is exact at every zoom; the
    backing is solid (opaque) and carries a 1px hairline that follows it.
    Geometry, in units of --u (1px by default; scale with --f5-loader-u):
-     circle  radius R = 36, centre (50%, 36)
-     pill    top y0 = 64, height H = 48 (overlaps the circle by 8)
-     fillets radius f = 12, tangent to the pill top and the circle:
-             centre x = 50% +- 45.255, tangent on the circle (+-33.941, 48)
+     circle  radius R = 52, centre (50%, 52)
+     pill    top y0 = 94, height H = 52 (overlaps the circle by 10)
+     fillets radius f = 14, tangent to the pill top and the circle:
+             centre x = 50% +- 59.766, tangent on the circle (+-47.089, 74.061)
    ========================================================================== */
 .f5-loading {
   position: fixed;
@@ -1731,9 +1731,9 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   position: relative;
   z-index: 0;
   display: grid;
-  grid-template-rows: calc(64 * var(--u)) calc(48 * var(--u));
+  grid-template-rows: calc(94 * var(--u)) calc(52 * var(--u));
   justify-items: center;
-  min-width: calc(168 * var(--u));
+  min-width: calc(200 * var(--u));
   color: var(--f5-text, #f4f4f5);
   filter: drop-shadow(0 18px 40px rgba(0,0,0,.45));
 }
@@ -1746,54 +1746,54 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
 /* the melted backing */
 .f5-loader::before {
   background: var(--f5-surface-2, #26262a);
-  clip-path: shape(from calc(50% - 33.941 * var(--u)) calc(48 * var(--u)),
-    arc to calc(50% + 33.941 * var(--u)) calc(48 * var(--u)) of calc(36 * var(--u)) cw large,
-    arc to calc(50% + 45.255 * var(--u)) calc(64 * var(--u)) of calc(12 * var(--u)) ccw,
-    hline to calc(100% - 24 * var(--u)),
-    arc to 100% calc(88 * var(--u)) of calc(24 * var(--u)) cw,
-    arc to calc(100% - 24 * var(--u)) 100% of calc(24 * var(--u)) cw,
-    hline to calc(24 * var(--u)),
-    arc to 0 calc(88 * var(--u)) of calc(24 * var(--u)) cw,
-    arc to calc(24 * var(--u)) calc(64 * var(--u)) of calc(24 * var(--u)) cw,
-    hline to calc(50% - 45.255 * var(--u)),
-    arc to calc(50% - 33.941 * var(--u)) calc(48 * var(--u)) of calc(12 * var(--u)) ccw,
+  clip-path: shape(from calc(50% - 47.089 * var(--u)) calc(74.061 * var(--u)),
+    arc to calc(50% + 47.089 * var(--u)) calc(74.061 * var(--u)) of calc(52 * var(--u)) cw large,
+    arc to calc(50% + 59.766 * var(--u)) calc(94 * var(--u)) of calc(14 * var(--u)) ccw,
+    hline to calc(100% - 26 * var(--u)),
+    arc to 100% calc(120 * var(--u)) of calc(26 * var(--u)) cw,
+    arc to calc(100% - 24 * var(--u)) 100% of calc(26 * var(--u)) cw,
+    hline to calc(26 * var(--u)),
+    arc to 0 calc(120 * var(--u)) of calc(26 * var(--u)) cw,
+    arc to calc(26 * var(--u)) calc(94 * var(--u)) of calc(26 * var(--u)) cw,
+    hline to calc(50% - 59.766 * var(--u)),
+    arc to calc(50% - 47.089 * var(--u)) calc(74.061 * var(--u)) of calc(14 * var(--u)) ccw,
     close);
 }
 /* its 1px hairline: the outline minus the same outline 1px further in */
 .f5-loader::after {
   z-index: -1;
   background: var(--line);
-  clip-path: shape(evenodd from calc(50% - 33.941 * var(--u)) calc(48 * var(--u)),
-    arc to calc(50% + 33.941 * var(--u)) calc(48 * var(--u)) of calc(36 * var(--u)) cw large,
-    arc to calc(50% + 45.255 * var(--u)) calc(64 * var(--u)) of calc(12 * var(--u)) ccw,
-    hline to calc(100% - 24 * var(--u)),
-    arc to 100% calc(88 * var(--u)) of calc(24 * var(--u)) cw,
-    arc to calc(100% - 24 * var(--u)) 100% of calc(24 * var(--u)) cw,
-    hline to calc(24 * var(--u)),
-    arc to 0 calc(88 * var(--u)) of calc(24 * var(--u)) cw,
-    arc to calc(24 * var(--u)) calc(64 * var(--u)) of calc(24 * var(--u)) cw,
-    hline to calc(50% - 45.255 * var(--u)),
-    arc to calc(50% - 33.941 * var(--u)) calc(48 * var(--u)) of calc(12 * var(--u)) ccw,
+  clip-path: shape(evenodd from calc(50% - 47.089 * var(--u)) calc(74.061 * var(--u)),
+    arc to calc(50% + 47.089 * var(--u)) calc(74.061 * var(--u)) of calc(52 * var(--u)) cw large,
+    arc to calc(50% + 59.766 * var(--u)) calc(94 * var(--u)) of calc(14 * var(--u)) ccw,
+    hline to calc(100% - 26 * var(--u)),
+    arc to 100% calc(120 * var(--u)) of calc(26 * var(--u)) cw,
+    arc to calc(100% - 24 * var(--u)) 100% of calc(26 * var(--u)) cw,
+    hline to calc(26 * var(--u)),
+    arc to 0 calc(120 * var(--u)) of calc(26 * var(--u)) cw,
+    arc to calc(26 * var(--u)) calc(94 * var(--u)) of calc(26 * var(--u)) cw,
+    hline to calc(50% - 59.766 * var(--u)),
+    arc to calc(50% - 47.089 * var(--u)) calc(74.061 * var(--u)) of calc(14 * var(--u)) ccw,
     close,
-    move to calc(50% - 32.998 * var(--u) * 1) calc(47.667 * var(--u)),
-    arc to calc(50% + 32.998 * var(--u)) calc(47.667 * var(--u)) of calc(36 * var(--u) - 1px) cw large,
-    arc to calc(50% + 45.255 * var(--u)) calc(64 * var(--u) + 1px) of calc(12 * var(--u) + 1px) ccw,
-    hline to calc(100% - 24 * var(--u)),
-    arc to calc(100% - 1px) calc(88 * var(--u)) of calc(24 * var(--u) - 1px) cw,
-    arc to calc(100% - 24 * var(--u)) calc(100% - 1px) of calc(24 * var(--u) - 1px) cw,
-    hline to calc(24 * var(--u)),
-    arc to 1px calc(88 * var(--u)) of calc(24 * var(--u) - 1px) cw,
-    arc to calc(24 * var(--u)) calc(64 * var(--u) + 1px) of calc(24 * var(--u) - 1px) cw,
-    hline to calc(50% - 45.255 * var(--u)),
-    arc to calc(50% - 32.998 * var(--u)) calc(47.667 * var(--u)) of calc(12 * var(--u) + 1px) ccw,
+    move to calc(50% - 46.183 * var(--u) * 1) calc(73.636 * var(--u)),
+    arc to calc(50% + 46.183 * var(--u)) calc(73.636 * var(--u)) of calc(52 * var(--u) - 1px) cw large,
+    arc to calc(50% + 59.766 * var(--u)) calc(94 * var(--u) + 1px) of calc(14 * var(--u) + 1px) ccw,
+    hline to calc(100% - 26 * var(--u)),
+    arc to calc(100% - 1px) calc(120 * var(--u)) of calc(26 * var(--u) - 1px) cw,
+    arc to calc(100% - 24 * var(--u)) calc(100% - 1px) of calc(26 * var(--u) - 1px) cw,
+    hline to calc(26 * var(--u)),
+    arc to 1px calc(120 * var(--u)) of calc(26 * var(--u) - 1px) cw,
+    arc to calc(26 * var(--u)) calc(94 * var(--u) + 1px) of calc(26 * var(--u) - 1px) cw,
+    hline to calc(50% - 59.766 * var(--u)),
+    arc to calc(50% - 46.183 * var(--u)) calc(73.636 * var(--u)) of calc(14 * var(--u) + 1px) ccw,
     close);
 }
 
-/* spinner: 56 across, 8 inside the 72 circle (concentric), opaque track and
+/* spinner: 88 across, 8 inside the 104 circle (concentric), opaque track and
    accent arc; the two dots round the arc's ends */
 .f5-loader__spinner {
-  --d: calc(56 * var(--u));
-  --t: calc(6 * var(--u));
+  --d: calc(88 * var(--u));
+  --t: calc(8 * var(--u));
   grid-row: 1;
   align-self: start;
   width: var(--d);
@@ -1819,16 +1819,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   line-height: 1;
   white-space: nowrap;
 }
-/* the dots appear one by one; their space is reserved so the word never moves */
-.f5-loader__dots {
-  display: inline-block;
-  clip-path: inset(0 100% 0 0);
-  animation: f5-dots 1.4s steps(4, jump-none) infinite;
-  vertical-align: baseline;
-}
-@keyframes f5-dots { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .f5-loader__spinner { animation-duration: 2.4s; }
-  .f5-loader__dots { animation: none; clip-path: none; }
 }
