@@ -120,12 +120,47 @@ if __name__ == "__main__":
 
 # ---- square Lexend mark: F and 5 overlapped until width == cap height ----
 
-def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap=5.0):
+def lifted_f(path, weight, size):
+    """The F outline with its middle arm raised so the arm's top edge meets
+    the 5's bowl where the bowl starts curving (the on-curve point that leads
+    into the bowl's first curve above half the cap height)."""
+    from fontTools.pens.recordingPen import RecordingPen
+    tt, _ = load(path, weight)
+    gs, cmap = tt.getGlyphSet(), tt.getBestCmap()
+    capu = tt["OS/2"].sCapHeight
+    rf, r5 = RecordingPen(), RecordingPen()
+    gs[cmap[ord("F")]].draw(rf)
+    gs[cmap[ord("5")]].draw(r5)
+    bowl_top = None
+    for (op, pts), (nop, _) in zip(r5.value, r5.value[1:]):
+        if op == "lineTo" and nop == "qCurveTo" and capu * 0.5 < pts[-1][1] < capu * 0.85:
+            bowl_top = pts[-1][1]
+            break
+    # middle arm = the two y values strictly between 0 and the top bar
+    ys = sorted({round(pt[1], 3) for op, pts in rf.value for pt in pts})
+    top_bar_low = ys[-2]
+    arm = [y for y in ys if 0 < y < top_bar_low]
+    lo, hi = min(arm), max(arm)
+    shift = bowl_top - hi
+    s = size / tt["head"].unitsPerEm
+    pen = SVGPathPen(gs)
+    tp = TransformPen(pen, (s, 0, 0, -s, 0, 0))
+    for op, pts in rf.value:
+        moved = tuple((x, y + shift if round(y, 3) in (lo, hi) else y) for x, y in pts)
+        getattr(tp, op)(*moved)
+    print(f"F arm {lo:.0f}-{hi:.0f} -> {lo + shift:.0f}-{hi + shift:.0f} (bowl starts at {bowl_top:.0f})")
+    return pen.getCommands()
+
+
+def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap=5.0,
+                 lift_arm=False, suffix=""):
     """F5 squeezed into a square: cap height 100, the 5 slides left over the
     F until the pair is exactly 100 wide. Two treatments:
       -square         the 5 sits on top of the F
       -square-cut     the F is also cut back `gap` units around the 5, the
-                      same empty ring as the framework's carved pills."""
+                      same empty ring as the framework's carved pills.
+    lift_arm moves the F's middle arm up (same thickness) until its top edge
+    sits at the height where the 5's bowl starts to curve."""
     path = str(Path(folder) / file)
     size = 100 / cap(path, weight, 1)
     gf, _, (fx0, fy0, fx1, fy1) = shape(path, weight, "F", size, 0)
@@ -134,6 +169,8 @@ def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap
     h = bot - top
     dx = (fx0 + h) - fx15            # move the 5 so its right edge lands at x0 + h
     f_d, five_d = gf[0][1], g5[0][1]
+    if lift_arm:
+        f_d = lifted_f(path, weight, size)
     # left edge of the 5's stem: leftmost outline point in the upper 40%
     import re
     nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", five_d)]
@@ -157,14 +194,14 @@ def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap
     front = (fmask + f'<g mask="url(#cutf)"><path fill="{ACCENT}" transform="translate({dx:.3f} 0)" '
              f'd="{five_d}"/></g><path fill="{TEXT}" d="{f_d}"/>')
     for name, body in (("square", plain), ("square-cut", cut)):
-        (OUT / f"{slug}-{name}.svg").write_text(svg(fx0, top, h, h, body, "Framework5"))
+        (OUT / f"{slug}-{name}{suffix}.svg").write_text(svg(fx0, top, h, h, body, "Framework5"))
         # lockup: square mark + Lexend wordmark, caps 46% of the mark
         ww = 600 if slug == "urbanist" else 500
         wsize = 46 / cap(path, ww, 1)
         wg, wadv, _ = shape(path, ww, "Framework5", wsize, -0.01)
         ox = fx0 + h + 34
         word = f'<g transform="translate({ox:.2f} {bot - 50 + 23:.2f})">{paths(wg)}</g>'
-        (OUT / f"{slug}-{name}-lockup.svg").write_text(
+        (OUT / f"{slug}-{name}{suffix}-lockup.svg").write_text(
             svg(fx0, top, ox + wadv - fx0, h, body + word, "Framework5"))
     print("square: F width", round(fx1 - fx0, 1), "5 width", round(fx15 - fx5, 1),
           "overlap", round((fx1) - (fx5 + dx), 1), "of", round(h, 1))
@@ -173,3 +210,4 @@ def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap
 if __name__ == "__main__" and len(sys.argv) == 2:
     build_square(sys.argv[1])
     build_square(sys.argv[1], "urbanist", "Urbanist[wght].ttf", 800)
+    build_square(sys.argv[1], "urbanist", "Urbanist[wght].ttf", 800, lift_arm=True, suffix="-lifted")

@@ -44,3 +44,6 @@ mark is exactly 1:1. `lexend-square` puts the 5 on the F; `lexend-square-cut`
 also cuts the F back around the 5 by the carve gap. Built by the same script.
 The Urbanist version (`urbanist-square*`, `preview-square-urbanist.*`) overlaps
 less, and the F's middle arm lines up with the 5's middle stroke.
+`urbanist-square-lifted` / `urbanist-square-cut-lifted` raise the F's middle
+arm (same thickness) so its top edge sits where the 5's bowl starts curving;
+see `preview-square-urbanist-lifted.*`.
