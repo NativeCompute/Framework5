@@ -36,3 +36,9 @@ python3 tools/build-logos.py "Urbanist[wght].ttf"
 Lexend, Unbounded, Michroma), white F and accent 5, each with a lockup in the
 same family. SVGs are in `logos/type/`; rebuild with
 `python3 tools/build-logo-type.py <folder of Google Fonts TTFs>`.
+
+## Square F5 (Lexend)
+
+`preview-square.html` / `preview-square.png`: Lexend F and 5 overlapped so the
+mark is exactly 1:1. `lexend-square` puts the 5 on the F; `lexend-square-cut`
+also cuts the F back around the 5 by the carve gap. Built by the same script.
