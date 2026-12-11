@@ -5,6 +5,19 @@ The rulebook. Short on purpose. Each rule names the law it comes from (see
 [lawsofux.com](https://lawsofux.com/) by Jon Yablonski). Numbers are rules, not
 suggestions. Break one only on purpose, and write down why.
 
+## 0. Framework5 ground rules (from the brief)
+
+- **Headless.** No top navbar, header or element pinned to the top. The
+  floating bottom navbar is the only navigation; sticky page actions use the
+  bottom `.f5-actionbar`; toasts appear at the bottom above the navbar.
+  *(Fitts: actions stay near the thumb; Jakob: mitigated by clear icons and labels)*
+- **Space to breathe.** Every element and text gets room: not so little that it
+  looks squashed, not so much that it wastes space. Text sits at least 16px from
+  the edge of its shape (24px in widget bodies and heads); widget titles get
+  16px above and 14px below. Stay on the 4/8px scale. *(Aesthetic-Usability,
+  Law of Proximity, Cognitive Load)*
+- **Concentric corners.** Inner radius = outer radius minus the gap.
+
 ## 1. Focus: one thing per view
 
 1. **One accent element per view.** At most one accent-filled element (one
@@ -198,6 +211,11 @@ Tick every line for each mockup or new component.
 - [ ] Incomplete items show what is left.
 - [ ] Every action has visible feedback.
 - [ ] Success, error and empty states are designed, with a next step.
+
+**Framework5 ground rules**
+- [ ] Nothing pinned to the top of the page; the bottom navbar is the only nav.
+- [ ] Nothing looks squashed: titles, labels and text all have air around them.
+- [ ] Every nested corner is concentric.
 
 **Last pass**
 - [ ] Removed everything that does not serve the task.

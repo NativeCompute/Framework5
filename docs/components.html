@@ -59,27 +59,18 @@
 <body class="f5-page">
 
 <div class="f5-container" style="padding-top: 16px;">
-  <header class="f5-topbar">
-    <div class="f5-topbar__lead">
-      <span class="f5-avatar f5-avatar--accent" aria-hidden="true"><span class="f5-icon">deployed_code</span></span>
-    </div>
-    <p class="f5-topbar__title">Framework5 · Components</p>
-    <div class="f5-topbar__actions">
-      <fieldset class="f5-segmented f5-segmented--sm" aria-label="Accent theme" id="accent-picker" style="display:none">
-        <label class="f5-segmented__item"><input type="radio" name="accent" value="orange" checked>Orange</label>
-        <label class="f5-segmented__item"><input type="radio" name="accent" value="lime">Lime</label>
-        <label class="f5-segmented__item"><input type="radio" name="accent" value="blue">Blue</label>
-        <label class="f5-segmented__item"><input type="radio" name="accent" value="pink">Pink</label>
-        <label class="f5-segmented__item"><input type="radio" name="accent" value="yellow">Yellow</label>
-      </fieldset>
-      <a class="f5-btn f5-btn--ghost f5-btn--icon" href="#top-bar" aria-label="Jump to top bar docs"><span class="f5-btn__icon"><span class="f5-icon">help</span></span></a>
-    </div>
-  </header>
 
   <section class="docs-hero">
     <p class="f5-eyebrow">Framework5 / v1</p>
     <h1 class="f5-display">Every component, every variant.</h1>
     <p class="f5-body f5-muted">A living sheet of the class API in <code>framework5/components.css</code>. Corners are concentric everywhere: an inner radius is always the outer radius minus the gap between them.</p>
+    <fieldset class="f5-segmented f5-segmented--sm" aria-label="Accent theme" id="accent-picker" style="display:none">
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="orange" checked>Orange</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="lime">Lime</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="blue">Blue</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="pink">Pink</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="yellow">Yellow</label>
+    </fieldset>
     <nav class="docs-toc" aria-label="Components">
       <a class="f5-chip" href="#widget">Widget</a>
       <a class="f5-chip" href="#button">Button</a>
@@ -95,7 +86,7 @@
       <a class="f5-chip" href="#tabs">Tabs</a>
       <a class="f5-chip" href="#toast">Toast</a>
       <a class="f5-chip" href="#modal">Modal &amp; sheet</a>
-      <a class="f5-chip" href="#top-bar">Top bar</a>
+      <a class="f5-chip" href="#action-bar">Action bar</a>
       <a class="f5-chip" href="#table">Table</a>
       <a class="f5-chip" href="#tooltip">Tooltip</a>
       <a class="f5-chip" href="#divider">Divider</a>
@@ -664,21 +655,19 @@
     </div>
   </section>
 
-  <!-- ================================================================ TOP BAR -->
-  <section class="docs-section" id="top-bar">
+  <!-- ================================================================ ACTION BAR -->
+  <section class="docs-section" id="action-bar">
     <header>
       <p class="f5-eyebrow">15</p>
-      <h2 class="f5-h2">Top bar</h2>
-      <p>Optional floating glass header, sticky, detached from the edges (this page uses one). Its radius is 48/2 + 6, so the 48px buttons and avatar inside sit concentric with its ends.</p>
+      <h2 class="f5-h2">Action bar</h2>
+      <p>Framework5 is headless: there is no top bar. Page actions that must stay in reach (save, discard, bulk actions) float in a glass pill that docks just above the bottom navbar, near the thumb. Its radius is 48/2 + 6, so the 48px buttons inside sit concentric with its ends.</p>
     </header>
     <div class="docs-glass-stage">
-      <div class="f5-topbar" style="position:relative; top:auto">
-        <div class="f5-topbar__lead"><button class="f5-btn f5-btn--icon f5-btn--ghost" aria-label="Back"><span class="f5-btn__icon"><span class="f5-icon">arrow_back</span></span></button></div>
-        <p class="f5-topbar__title">Quarterly report</p>
-        <div class="f5-topbar__actions">
-          <button class="f5-btn f5-btn--icon f5-btn--ghost" aria-label="Search"><span class="f5-btn__icon"><span class="f5-icon">search</span></span></button>
-          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">ios_share</span></span><span class="f5-btn__label">Export</span></button>
-          <span class="f5-avatar" aria-hidden="true">AL</span>
+      <div class="f5-actionbar" style="position:relative; bottom:auto">
+        <p class="f5-actionbar__title">3 unsaved changes</p>
+        <div class="f5-actionbar__actions">
+          <button class="f5-btn f5-btn--ghost">Discard</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button>
         </div>
       </div>
     </div>

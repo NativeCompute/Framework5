@@ -51,13 +51,19 @@
 }
 
 .f5-widget__head {
+  /* Space to breathe: the title sits in the shell's top gap with real room on
+     every side. Its left edge lines up with the inset's content (p + body-p),
+     and it keeps clear air above the inset rect. */
+  --f5-head-pt: var(--f5-widget-head-pt, 16px);
+  --f5-head-pb: var(--f5-widget-head-pb, 14px);
   display: flex;
   align-items: center;
   gap: var(--f5-space-3, 12px);
   min-height: 48px;               /* = default button height, see actions */
-  padding-inline: var(--f5-space-4, 16px) 0;
+  padding-block: var(--f5-head-pt) var(--f5-head-pb);
+  padding-inline: var(--f5-widget-body-p, 24px) 0;
 }
-.f5-widget__head:not(:has(.f5-widget__actions)) { padding-inline-end: var(--f5-space-4, 16px); }
+.f5-widget__head:not(:has(.f5-widget__actions)) { padding-inline-end: var(--f5-widget-body-p, 24px); }
 
 .f5-widget__title {
   flex: 1;
@@ -71,7 +77,7 @@
 .f5-widget__title .f5-icon { vertical-align: -0.15em; margin-inline-end: 6px; color: var(--f5-text-2, #a3a3ab); }
 .f5-widget__subtitle {
   display: block;
-  margin-top: 2px;
+  margin-top: 6px;
   font-size: var(--f5-fs-sm, 15px);
   font-weight: 500;
   color: var(--f5-text-2, #a3a3ab);
@@ -84,11 +90,13 @@
   gap: var(--f5-space-2, 8px);
   margin-inline-start: auto;
   align-self: flex-start;
+  /* pull back up to the shell gap so the 48px pill stays concentric */
+  margin-block-start: calc(var(--f5-head-pt) * -1);
 }
 /* A 48px pill at gap p from the shell edge has radius 24 = 32 − 8:
    concentric with the shell corner. Smaller buttons sit 4px further in
    (gap 12, radius 20 = 32 − 12) so they stay concentric too. */
-.f5-widget__actions:has(.f5-btn--sm) { margin: 4px 4px 0 0; }
+.f5-widget__actions:has(.f5-btn--sm) { margin: calc(4px - var(--f5-head-pt)) 4px 0 0; }
 
 .f5-widget__body {
   --f5-body-r: var(--f5-inner-r);
@@ -113,7 +121,7 @@
 
 /* Nested widgets: smaller gap so the chain lasts a few levels. */
 .f5-widget .f5-widget { --f5-p: var(--f5-widget-p-nested, 6px); }
-.f5-widget .f5-widget .f5-widget__head { min-height: 40px; padding-inline-start: var(--f5-space-3, 12px); }
+.f5-widget .f5-widget .f5-widget__head { --f5-head-pt: 12px; --f5-head-pb: 10px; min-height: 40px; padding-inline-start: var(--f5-space-4, 16px); }
 .f5-widget .f5-widget .f5-widget__title { font-size: var(--f5-fs-md, 18px); }
 .f5-widget .f5-widget .f5-widget__body { --f5-body-p: var(--f5-space-4, 16px); }
 
@@ -944,10 +952,10 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   position: fixed;
   z-index: var(--f5-z-toast, 100);
   left: 50%;
-  top: var(--f5-space-5, 24px);
+  bottom: calc(var(--f5-navbar-gap, 20px) + var(--f5-navbar-h, 64px) + var(--f5-space-4, 16px));
   translate: -50% 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: center;
   gap: var(--f5-space-2, 8px);
   width: min(480px, calc(100vw - 32px));
@@ -1062,14 +1070,16 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 @keyframes f5-fade-in { from { opacity: 0; } }
 
 /* ==========================================================================
-   15. Top glass bar — floating, detached, pill
+   15. Action bar — floating glass pill docked above the bottom navbar.
+   Framework5 is headless: there is no top bar. Page-level actions that must
+   stay in reach (save / discard, bulk actions) live here, near the thumb.
    ========================================================================== */
-.f5-topbar {
+.f5-actionbar {
   --h: 48px;
   --p: 6px;
   position: sticky;
   z-index: var(--f5-z-header, 50);
-  top: var(--f5-space-3, 12px);
+  bottom: calc(var(--f5-navbar-gap, 20px) + var(--f5-navbar-h, 64px) + var(--f5-space-3, 12px));
   display: flex;
   align-items: center;
   gap: var(--f5-space-3, 12px);
@@ -1081,14 +1091,14 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
   box-shadow: inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)), var(--f5-shadow-float, 0 18px 50px -12px rgba(0,0,0,.65));
 }
-.f5-topbar__lead { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: none; }
-.f5-topbar__title { flex: 1; min-width: 0; margin: 0; padding-inline: 10px; font-size: var(--f5-fs-md, 18px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.f5-topbar__lead:empty + .f5-topbar__title, .f5-topbar > .f5-topbar__title:first-child { padding-inline-start: 16px; }
-.f5-topbar__actions { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
-.f5-topbar__actions > * { flex: none; }
-.f5-topbar__actions > .f5-segmented { flex: 0 1 auto; }
+.f5-actionbar__lead { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: none; }
+.f5-actionbar__title { flex: 1; min-width: 0; margin: 0; padding-inline: 10px; font-size: var(--f5-fs-md, 18px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f5-actionbar__lead:empty + .f5-actionbar__title, .f5-actionbar > .f5-actionbar__title:first-child { padding-inline-start: 16px; }
+.f5-actionbar__actions { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
+.f5-actionbar__actions > * { flex: none; }
+.f5-actionbar__actions > .f5-segmented { flex: 0 1 auto; }
 /* Default 48px buttons/avatars inside sit at gap p → radius 24 = (h/2 + p) − p */
-.f5-topbar .f5-avatar { --size: var(--h); }
+.f5-actionbar .f5-avatar { --size: var(--h); }
 
 /* ==========================================================================
    16. Table
@@ -1200,10 +1210,10 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
    Glass fallbacks: no backdrop-filter, or the user asks for less transparency
    ========================================================================== */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .f5-navbar, .f5-topbar, .f5-toast, .f5-modal, .f5-widget--glass { background: var(--f5-glass-bg-solid, #1e1e22); }
+  .f5-navbar, .f5-actionbar, .f5-toast, .f5-modal, .f5-widget--glass { background: var(--f5-glass-bg-solid, #1e1e22); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .f5-navbar, .f5-topbar, .f5-toast, .f5-modal, .f5-widget--glass {
+  .f5-navbar, .f5-actionbar, .f5-toast, .f5-modal, .f5-widget--glass {
     background: var(--f5-glass-bg-solid, #1e1e22);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

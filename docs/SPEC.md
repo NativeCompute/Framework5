@@ -49,6 +49,30 @@ and coordination.md). Pills are the special case: radius = height/2, so an
 icon circle inset by `p` inside a pill of height `h` has diameter `h − 2p` and is
 automatically concentric.
 
+## Global rule: headless
+
+There is **no top navbar, header bar or any other element pinned to the top**
+of the page. The floating bottom navbar is the only navigation. Things a top
+bar would normally hold go elsewhere: brand and page title live in the page
+content itself, account/search/notifications become navbar items, sticky page
+actions go in the bottom action bar (`.f5-actionbar`), and toasts appear at
+the bottom, stacked above the navbar.
+
+## Global rule: space to breathe
+
+Every element and every piece of text gets room around it: never squashed
+against an edge or a neighbour, never floating in wasted space. Concretely:
+
+- Text never sits closer than 16px to the edge of the shape that holds it
+  (24px inside widget bodies and the widget head). Labels inside pills follow
+  the pill's own padding.
+- A widget title has 16px above it, 14px between it and the inset rect, and its
+  left edge lines up with the inset's content (shell gap + body padding).
+- Inner spacing is always smaller than outer spacing (a widget's internal gaps
+  are tighter than the gaps between widgets), so grouping stays readable.
+- Use the 4/8px spacing scale; if something looks cramped, step up one token,
+  if it looks lost, step down one. Don't invent in-between values.
+
 ## Color
 
 Dark mode only for v1. Background is a plain, very dark gray; text is near-white.
@@ -162,7 +186,7 @@ components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,
 segmented control, chip/badge, stat (big number + label + delta), list rows,
 avatar, progress bar (concentric track/fill), tabs, toast, modal/sheet (glass),
-top glass header bar (optional, for floating title), table, tooltip, divider.
+action bar (glass pill docked above the navbar; replaces any top bar), table, tooltip, divider.
 
 ## Coordination
 
