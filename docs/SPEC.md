@@ -176,8 +176,10 @@ shell), `--glass`. Widgets nest; corners stay concentric.
 **Button** — pill, with a lighter circle on the left or right holding the icon.
 
 The icon circle is separate from the pill: the pill is carved around it, a
-round notch sharing the circle's centre, leaving an empty ring (`--carve`,
-default = the circle's inset) between circle and pill.
+round notch sharing the circle's centre, leaving an empty ring (as wide as the circle's inset) between circle and
+pill; the two tips where the notch meets the pill's edges are rounded. Every
+pill that holds an icon circle is carved the same way (buttons, announcement,
+toasts, the navbar save prompt) via the shared "Carved pill" rule.
 
 ```html
 <button class="f5-btn f5-btn--primary">
