@@ -251,3 +251,10 @@ read it. When you make a decision others depend on (a token name, a pattern,
 a dropped font, a new class), append a dated line under your agent's heading.
 Before finishing, read it again and reconcile anything others posted that
 affects you.
+
+**Opaque colour (Andrew).** Anything coloured is never see-through: active
+icons and buttons, toast icon circles, badges, chips, soft tints and coloured
+outlines. A soft tint is the colour mixed into an opaque surface
+(`color-mix(in oklab, colour N%, var(--f5-surface-1))`), never the colour at
+low alpha. Only glass (the neutral blurred body) is translucent.
+
