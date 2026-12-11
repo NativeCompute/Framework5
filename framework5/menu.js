@@ -62,11 +62,14 @@
      by o (convex: r - o, concave: r + o) at the same angles gives the outline
      o px further in — that is how the hairline's inner edge is made. */
   function outline(g, t) {
-    const { bl, br, bt, bb, rb, L, R, B, yT, Rm, f, flushL, flushR } = g;
+    const { bl, br, bt, bb, rb, L, R, B, Rm, f, flushL, flushR, gap } = g;
+    // the panel's near edge sits `gap` past the bump (0 for a pill trigger, one
+    // fillet for an icon circle, so the panel clears the rest of the button)
+    const yT = bb + gap * t;
     // grow: panel width past the bump, height, corners and fillets all scale with t
     const L1 = flushL ? L : bl - (bl - L) * t;
     const R1 = flushR ? R : br + (R - br) * t;
-    const B1 = yT + (B - yT) * t;
+    const B1 = yT + (B - g.yT) * t;
     const rm = Rm * t, ff = f * t;
     // a flush side's bottom corner starts as the trigger's own cap, so t = 0 is just the pill
     const rmR = flushR ? rb + (Rm - rb) * t : rm, rmL = flushL ? rb + (Rm - rb) * t : rm;
@@ -134,18 +137,35 @@
     // hairline land on whole pixels (the ghost sits on the same snapped box)
     const dpr = devicePixelRatio || 1;
     const snap = v => Math.round(v * dpr) / dpr;
-    const raw = trigger.getBoundingClientRect();
+    const raw = st.anchor.getBoundingClientRect();
+    const full = trigger.getBoundingClientRect();
     const tr = { left: snap(raw.left), top: snap(raw.top), right: snap(raw.right), bottom: snap(raw.bottom) };
     tr.width = tr.right - tr.left; tr.height = tr.bottom - tr.top;
     const vw = document.documentElement.clientWidth, vh = innerHeight;
     const cs = getComputedStyle(trigger);
-    const rb = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, tr.height / 2, tr.width / 2);
+    const rb = Math.min(parseFloat(getComputedStyle(st.anchor).borderTopLeftRadius) || 0, tr.height / 2, tr.width / 2);
     const Rm = num(menu, '--f5-menu-r', 30);
     let f = num(menu, '--f5-menu-fillet', 12);
     f = Math.min(f, rb);                                   // fillet must meet the cap's lower quarter
     // shoulder a fillet side needs: room for the fillet's foot and the panel's corner,
     // also while growing (see outline()), so take the larger of the two bounds
-    const shoulder = Math.ceil(Math.max(Rm + 2 * Math.sqrt(rb * f) - rb, Rm + f)) + 1;
+    // Icon circle: the panel drops below the button and the neck's fillets must
+    // keep the carved ring around the circle its full width next to the pill's
+    // tip. Smallest gap where the pill's tip stays `ring` clear of the fillet.
+    let gap = 0;
+    if (st.iconMode) {
+      f = Math.min(num(menu, '--f5-menu-icon-fillet', 8), rb);
+      const ring = num(document.documentElement, '--f5-carve-gap', 0.09) * full.height;
+      const below = full.bottom - (tr.top + rb);                       // pill bottom, from the circle centre
+      const tipX = Math.sqrt(Math.max((rb + ring) ** 2 - below ** 2, 0));
+      for (gap = f; gap < 2 * f - 0.5; gap += 0.5) {
+        const fy = rb + gap - f, fx = Math.sqrt((rb + f) ** 2 - fy ** 2);
+        if (f - Math.hypot(fx - tipX, fy - below) >= ring) break;
+      }
+      gap = snap(gap);
+    }
+    const foot = Math.sqrt(Math.max((rb + f) ** 2 - (rb + gap - f) ** 2, 0));   // fillet foot, from the cap centre
+    const shoulder = Math.ceil(Math.max(Rm + foot - rb, Rm + f)) + 1;
 
     // natural panel size
     Object.assign(list.style, { width: 'max-content', height: 'auto', insetInline: 'auto' });
@@ -153,11 +173,13 @@
     const natH = Math.ceil(list.scrollHeight);
     Object.assign(list.style, { width: '', insetInline: '' });
     const minW = num(menu, '--f5-menu-min-w', 200);
-    let W = snap(Math.max(natW, minW, tr.width));
+    // at least as wide as the whole button, so the panel spans under it
+    let W = snap(Math.max(natW, minW, tr.width, full.width));
 
     // horizontal: flush on one side, fillet on the other (or both fillets when centred)
     const rtl = cs.direction === 'rtl';
-    let align = menu.dataset.f5Align || 'start';
+    // an icon at the end of its button melts toward the label: panel runs back under the pill
+    let align = menu.dataset.f5Align || (st.iconMode && trigger.classList.contains('f5-btn--icon-end') ? 'end' : 'start');
     if (rtl && align !== 'center') align = align === 'start' ? 'end' : 'start';
     W = Math.min(W, vw - 2 * MARGIN);
     const fit = (L) => L >= MARGIN - 0.5 && L + W <= vw - MARGIN + 0.5;
@@ -187,26 +209,31 @@
     const flushL = Math.abs(L - tr.left) < 0.5, flushR = Math.abs(R - tr.right) < 0.5;
 
     // vertical: below unless only above has room
-    const below = vh - tr.bottom - MARGIN, above = tr.top - MARGIN;
+    const below = vh - tr.bottom - MARGIN - gap, above = tr.top - MARGIN - gap;
     const up = natH > below && above > below;
     const Hp = snap(Math.min(natH, Math.max(up ? above : below, 2 * Rm + 4)));
     list.style.height = Hp + 'px';
 
     // local geometry (trigger at the top, then mirrored if up)
-    const H = tr.height + Hp;
+    const H = tr.height + gap + Hp;
     const g = {
       bl: tr.left - L, br: tr.right - L, bt: 0, bb: tr.height, rb,
-      L: 0, R: W, yT: tr.height, B: H, Rm, f, flushL, flushR,
+      L: 0, R: W, yT: tr.height + gap, B: H, Rm, f, flushL, flushR, gap,
     };
     st.g = g; st.up = up; st.H = H;
     Object.assign(menu.style, {
-      left: L + 'px', top: (up ? tr.top - Hp : tr.top) + 'px', width: W + 'px', height: H + 'px',
+      left: L + 'px', top: (up ? tr.top - Hp - gap : tr.top) + 'px', width: W + 'px', height: H + 'px',
     });
     menu.classList.toggle('f5-menu--up', up);
-    menu.style.setProperty('--f5-menu-bump-h', tr.height + 'px');
+    menu.style.setProperty('--f5-menu-bump-h', (tr.height + gap) + 'px');
     // ghost of the trigger, in the bump
     Object.assign(st.ghost.style, {
-      left: g.bl + 'px', top: (up ? Hp : 0) + 'px', width: tr.width + 'px', height: tr.height + 'px',
+      left: g.bl + 'px', top: (up ? Hp + gap : 0) + 'px', width: tr.width + 'px', height: tr.height + 'px',
+    });
+    // the copy inside keeps the whole button's size, offset so its circle lands in the bump
+    Object.assign(st.ghost.firstElementChild.style, {
+      position: 'absolute', left: (snap(full.left) - tr.left) + 'px', top: (snap(full.top) - tr.top) + 'px',
+      width: full.width + 'px', height: full.height + 'px',
     });
     draw(st, st.t);
   }
@@ -255,17 +282,22 @@
     copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     copy.setAttribute('tabindex', '-1');
     copy.setAttribute('aria-hidden', 'true');
-    copy.classList.remove('is-melted-away');
+    copy.classList.remove('is-melted-away', 'is-icon-melted');
     copy.classList.add('is-melted');
     ghost.replaceChildren(copy);
     ghost.setAttribute('aria-hidden', 'true');
 
-    const st = { menu, trigger, list, ghost, t: 0, raf: 0 };
+    // a button with an icon circle melts from the circle alone; the pill stays put
+    const icon = trigger.querySelector(':scope > .f5-btn__icon');
+    const iconMode = !!icon && !trigger.classList.contains('f5-btn--icon');
+    const anchor = iconMode ? icon : trigger;
+    menu.classList.toggle('f5-menu--from-icon', iconMode);
+    const st = { menu, trigger, list, ghost, anchor, iconMode, t: 0, raf: 0 };
     open = st;
     if (menu.showPopover && menu.hasAttribute('popover')) { try { menu.showPopover(); } catch {} }
     menu.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
-    trigger.classList.add('is-melted-away');
+    trigger.classList.add(iconMode ? 'is-icon-melted' : 'is-melted-away');
     place(st);
     animate(st, 1);
 
@@ -287,7 +319,7 @@
     st.menu.classList.add('is-closing');
     animate(st, 0, () => {
       st.menu.classList.remove('is-open', 'is-closing');
-      if (open?.trigger !== st.trigger) st.trigger.classList.remove('is-melted-away');
+      if (open?.trigger !== st.trigger) st.trigger.classList.remove('is-melted-away', 'is-icon-melted');
       if (st.menu.hidePopover && st.menu.hasAttribute('popover')) { try { st.menu.hidePopover(); } catch {} }
     });
   }
