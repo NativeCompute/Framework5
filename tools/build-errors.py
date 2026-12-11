@@ -4,8 +4,8 @@ framework5/components.css between the BEGIN/END build-errors markers.
 
 An emblem on a backing that hugs it, melted into a message pill below by
 concave fillets (the loader's idea):
-  warning   rounded-triangle backing, solid amber rounded triangle inside
-  critical  round backing, solid red circle with an X inside
+  warning   rounded-triangle backing, solid accent rounded triangle inside
+  critical  round backing, solid accent circle with an X inside
 Two pill fits:
   default   the pill hugs its text and is wider than the emblem; fillets
             join the emblem to the pill's top edge (independent of width)
@@ -42,7 +42,7 @@ def circ_line_fillet(c, r, y0, f):
 R = 64
 CC = (0.0, R)
 # warning: triangle (60 deg corners). Backing apex r RA, base corners r RB,
-# inner amber triangle GAP inside with radii RA - GAP / RB - GAP.
+# inner triangle GAP inside with radii RA - GAP / RB - GAP.
 RA, RB = 24, 24
 YA = -RA                                    # sharp apex, so the top is at y = 0
 CA = (0.0, YA + 2 * RA)
@@ -56,7 +56,7 @@ KC = (VX - 2 * RB * math.cos(math.radians(30)), Y_BK_BASE - RB)   # backing base
 
 # ---------- pills ----------
 Y0C = 2 * R - 6               # circle: pill top
-Y0W = Y_IN_BASE               # triangle: pill top = the amber triangle's base
+Y0W = Y_IN_BASE               # triangle: pill top = the inner triangle's base
 W_C = 132                     # compact widths
 W_W = 140
 
@@ -145,7 +145,7 @@ for kind in ("warning", "critical"):
         out.append(f"{sel}::after {{ clip-path: {shape(o, i)}; }}")
         info[(kind, compact)] = (P, y0)
 
-# inner amber triangle (in its own box)
+# inner triangle (in its own box)
 ri = RA - GAP
 apex_i = (CA[0] + N[0] * ri, CA[1] + N[1] * ri)
 half_i = (Y_IN_BASE - Y_IN_APEX) / math.tan(math.radians(60))

@@ -1816,8 +1816,9 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
 /* ==========================================================================
    Error states: the loader's idea for problems on the page. An emblem on a
    backing that hugs its shape, melted into a message pill below.
-     .f5-error--warning   not that bad: a solid amber warning triangle
-     .f5-error--critical  bad / critical: a solid red circle with an X
+     .f5-error--warning   not that bad: a solid warning triangle
+     .f5-error--critical  bad / critical: a solid circle with an X
+   Both emblems use the page accent (solid), with --f5-on-accent glyphs.
    The pill grows with its text (title + message). Outlines are vector
    paths with a 1px hairline (see tools/build-errors.py); the backing and
    the emblem are solid. Drop one inside .f5-loading to cover a page or a
@@ -1855,9 +1856,9 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   place-items: center;
   box-sizing: border-box;
 }
-.f5-error--warning .f5-error__icon { background: var(--f5-warning, #e8b04a); color: #1a1204; place-items: start center; }
+.f5-error__icon { background: var(--f5-accent); color: var(--f5-on-accent, #111113); }
+.f5-error--warning .f5-error__icon { place-items: start center; }
 .f5-error--warning .f5-error__icon .f5-icon { font-size: calc(60 * var(--u)); font-variation-settings: "FILL" 1, "wght" 700; }
-.f5-error--critical .f5-error__icon { background: var(--f5-danger, #ff6369); color: #fff; }
 .f5-error--critical .f5-error__icon .f5-icon { font-size: calc(72 * var(--u)); font-variation-settings: "FILL" 1, "wght" 700; }
 .f5-error--compact { width: var(--w); min-width: 0; padding-inline: calc(12 * var(--u)); }
 /* compact: a short title on a pill narrower than the emblem. framework5.js
