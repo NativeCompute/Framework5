@@ -228,8 +228,39 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   inset: min(0px, calc((var(--h) - 44px) / 2));
   border-radius: inherit;
 }
-.f5-btn:has(> .f5-btn__icon) { padding-inline: var(--p) var(--pad-label); }
-.f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; }
+.f5-btn:has(> .f5-btn__icon) { padding-inline: var(--p) var(--pad-label); column-gap: calc(var(--p) + 10px); }
+/* Carved pill: the icon circle stands apart from the pill. The pill body is
+   drawn on ::before and a round notch is cut out of it around the circle,
+   leaving an empty ring of width --carve between them. The notch shares the
+   circle's centre (concentric): notch radius = circle radius + carve. */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) {
+  --carve: var(--p);
+  --notch-x: calc(var(--h) / 2);
+  isolation: isolate;
+  background: transparent;
+  box-shadow: none;
+}
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon) { --notch-x: calc(100% - var(--h) / 2); }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--body);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  --notch-r: calc(var(--h) / 2 - var(--p) + var(--carve));
+  -webkit-mask: radial-gradient(circle at var(--notch-x) 50%, transparent var(--notch-r), #000 calc(var(--notch-r) + .75px));
+          mask: radial-gradient(circle at var(--notch-x) 50%, transparent var(--notch-r), #000 calc(var(--notch-r) + .75px));
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover { background: transparent; }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: color-mix(in oklab, var(--body) 90%, #fff); }
+.f5-btn--primary:has(> .f5-btn__icon)::before { box-shadow: none; }
+.f5-btn--ghost:has(> .f5-btn__icon)::before { box-shadow: none; }
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: rgba(255,255,255,.05); }
+.f5-btn--danger:has(> .f5-btn__icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
+.f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; column-gap: calc(var(--p) + 10px); }
 
 .f5-btn__icon {
   display: grid;
@@ -950,8 +981,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 /* ==========================================================================
    Announcement — a short "what's new" line that sits at the top left of a
    page, in the flow (Framework5 is headless: nothing is pinned to the top).
-   The accent icon circle stands apart from the info pill, same height,
-   both fully round.
+   Same carved shape as the button: the accent icon circle sits in a round
+   notch cut into the info pill, with an empty ring (--carve) between them.
    <a class="f5-announce" href="…">
      <span class="f5-announce__icon"><span class="f5-icon">bolt</span></span>
      <span class="f5-announce__body"><strong>New</strong> Weekly digests that write themselves
@@ -960,14 +991,16 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
    ========================================================================== */
 .f5-announce {
   --h: 40px;
+  --carve: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0;
   max-width: 100%;
   color: var(--f5-text, #f4f4f5);
   text-decoration: none;
 }
 .f5-announce__icon {
+  position: relative; z-index: 1;
   display: grid; place-items: center; flex: none;
   width: var(--h); height: var(--h); border-radius: 50%;
   background: var(--f5-accent, #ff6b1a);
@@ -977,9 +1010,12 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-announce__body {
   display: inline-flex; align-items: center; gap: 8px; min-width: 0;
   height: var(--h);
-  padding-inline: 18px 14px;
+  margin-inline-start: calc(var(--h) / -2);
+  padding-inline: calc(var(--h) / 2 + var(--carve) + 12px) 14px;
   border-radius: 999px;
   background: var(--f5-surface-2, #26262a);
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent calc(var(--h) / 2 + var(--carve)), #000 calc(var(--h) / 2 + var(--carve) + .75px));
+          mask: radial-gradient(circle at 0 50%, transparent calc(var(--h) / 2 + var(--carve)), #000 calc(var(--h) / 2 + var(--carve) + .75px));
   box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
   font-size: var(--f5-fs-sm, 16px);
   color: var(--f5-text-2, #a3a3ab);
