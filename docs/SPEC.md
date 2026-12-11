@@ -189,7 +189,7 @@ accent-2 circle), `--ghost`, `--danger`. Sizes `--sm`, `--lg`. Icon-only:
 **Floating navbar** — bottom, detached from edges, glass pill, icons only.
 On hover/focus of an item the pill grows upward (taller at the top only, the
 bottom edge stays put) and the hovered item's page name appears in that new
-top space; shape goes from pill to rounded rectangle (concentric radii with
+top space, centred on the bar (not above the icon); shape goes from pill to rounded rectangle (concentric radii with
 item highlight).
 
 ```html
