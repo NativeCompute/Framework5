@@ -28,3 +28,11 @@ pip install fonttools uharfbuzz
 curl -LO "https://raw.githubusercontent.com/google/fonts/main/ofl/urbanist/Urbanist%5Bwght%5D.ttf"
 python3 tools/build-logos.py "Urbanist[wght].ttf"
 ```
+
+## F5 type studies
+
+`preview-type.html` / `preview-type.png`: "F5" set in the framework's own fonts
+(Urbanist, Questrial, Numans) and six geometric families (Jost, Outfit, Sora,
+Lexend, Unbounded, Michroma), white F and accent 5, each with a lockup in the
+same family. SVGs are in `logos/type/`; rebuild with
+`python3 tools/build-logo-type.py <folder of Google Fonts TTFs>`.
