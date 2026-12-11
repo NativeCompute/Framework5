@@ -188,7 +188,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   --h: 48px;
   --p: 4px;
   --body: var(--f5-surface-2, #26262a);
-  --circle: var(--f5-surface-3, #333338);
+  /* icon circle: clearly lighter than the body so the icon reads as a target */
+  --circle: color-mix(in oklab, var(--f5-surface-3, #333338) 84%, #fff);
   --ink: var(--f5-text, #f4f4f5);
   --circle-ink: var(--f5-text, #f4f4f5);
   --pad-label: 22px;
@@ -274,15 +275,15 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 
 .f5-btn--ghost {
   --body: transparent;
-  --circle: var(--f5-surface-2, #26262a);
+  --circle: var(--f5-surface-3, #333338);
   box-shadow: none;
 }
 .f5-btn--ghost:hover { background: rgba(255,255,255,.05); }
-.f5-btn--ghost:hover .f5-btn__icon { background: var(--f5-surface-3, #333338); }
+.f5-btn--ghost:hover .f5-btn__icon { background: color-mix(in oklab, var(--f5-surface-3, #333338) 84%, #fff); }
 
 .f5-btn--danger {
   --body: color-mix(in oklab, var(--f5-danger, #e5484d) 20%, var(--f5-surface-2, #26262a));
-  --circle: color-mix(in oklab, var(--f5-danger, #e5484d) 38%, var(--f5-surface-2, #26262a));
+  --circle: color-mix(in oklab, var(--f5-danger, #e5484d) 58%, var(--f5-surface-2, #26262a));
   --ink: color-mix(in oklab, var(--f5-danger, #e5484d) 35%, #fff);
   --circle-ink: #fff;
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent);
