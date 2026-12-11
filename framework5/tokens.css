@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Framework5 — tokens.css
+   Every custom property lives here. Dark mode only (v1).
+   Contrast (WCAG 2.x, checked with a script):
+     --f5-text      on bg 17.4, surface-1 15.8, surface-2 13.7, surface-3 11.4
+     --f5-text-2    on bg 7.6,  surface-1 6.9,  surface-2 6.0,  surface-3 5.0
+     --f5-text-3    on bg 5.6,  surface-1 5.1,  inset 5.4  (was #6c6c75 = 3.7, raised)
+     --f5-on-accent on accent: orange 6.6, lime 15.1, blue 6.9, pink 6.2, yellow 13.4
+                    on accent-2: all >= 7.7
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --f5-bg: #0f0f11;
+  --f5-surface-1: #1a1a1d;      /* widget outer shell */
+  --f5-surface-inset: #121214;  /* indented inner rect (darker than shell) */
+  --f5-surface-2: #26262a;      /* default button, inputs, raised bits */
+  --f5-surface-3: #333338;      /* hover, button icon circle */
+  --f5-surface-4: #404046;      /* pressed / hover on surface-3 */
+  --f5-line: rgba(255, 255, 255, 0.07);
+  --f5-line-strong: rgba(255, 255, 255, 0.14);
+  --f5-tooltip-bg: #f4f4f5;
+  --f5-tooltip-text: #111113;
+  --f5-scrim: rgba(6, 6, 8, 0.62);   /* behind modals / sheets */
+
+  /* ---- Text -------------------------------------------------------------- */
+  --f5-text: #f4f4f5;
+  --f5-text-2: #a3a3ab;
+  --f5-text-3: #8a8a94;          /* tertiary, still >= 4.5:1 on bg / surface-1 */
+  --f5-text-disabled: #5c5c64;   /* disabled only (exempt from contrast rules) */
+
+  /* ---- Status (muted, never competing with the accent) ------------------- */
+  --f5-success: #4cc38a;
+  --f5-success-soft: rgba(76, 195, 138, 0.14);
+  --f5-danger: #ff6369;
+  --f5-danger-soft: rgba(255, 99, 105, 0.14);
+  --f5-warning: #e8b04a;
+  --f5-warning-soft: rgba(232, 176, 74, 0.14);
+
+  /* ---- Accent (default theme: orange; see themes below) ------------------ */
+  --f5-accent: #ff6b1a;
+  --f5-accent-2: #ff8a47;               /* lighter, for the icon circle */
+  --f5-on-accent: #111113;              /* text/icons on accent */
+  --f5-accent-soft: rgba(255, 107, 26, 0.14);
+  --f5-accent-rgb: 255 107 26;          /* for custom alphas: rgb(var(--f5-accent-rgb) / .3) */
+
+  /* ---- Glass (floating elements: navbar, sheets, toasts, top bar) -------- */
+  --f5-glass-bg: rgba(30, 30, 34, 0.62);
+  --f5-glass-bg-strong: rgba(30, 30, 34, 0.78);   /* modals / sheets: more opaque */
+  --f5-glass-bg-solid: #1e1e22;         /* fallback when backdrop-filter is missing */
+  --f5-glass-blur: 20px;
+  --f5-glass-saturate: 160%;
+  --f5-glass-filter: blur(var(--f5-glass-blur)) saturate(var(--f5-glass-saturate));
+  --f5-glass-line: rgba(255, 255, 255, 0.10);
+  --f5-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ---- Shadows (dark UI: borders first, soft shadows for floating only) -- */
+  --f5-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --f5-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --f5-shadow-float: 0 18px 48px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  /* ---- Radius scale + concentric defaults (pattern: see base.css top) ---- */
+  --f5-radius-xs: 6px;
+  --f5-radius-sm: 10px;
+  --f5-radius-md: 16px;
+  --f5-radius-lg: 24px;
+  --f5-radius-xl: 32px;      /* widgets */
+  --f5-radius-2xl: 40px;
+  --f5-radius-pill: 999px;
+  --f5-widget-r: var(--f5-radius-xl);
+  --f5-widget-p: 8px;        /* shell -> inset gap; inset radius = 32 - 8 = 24 = a 48px pill at the gap */
+  --f5-widget-p-nested: 6px;
+  --f5-widget-body-p: var(--f5-space-5);
+
+  /* ---- Typography -------------------------------------------------------- */
+  --f5-font: "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f5-font-display: var(--f5-font);
+  --f5-font-ui: "Questrial", var(--f5-font);       /* small UI text: captions, labels, nav labels */
+  --f5-font-eyebrow: "Numans", var(--f5-font-ui);  /* overlines / eyebrows (uppercase, tracked) */
+  --f5-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --f5-font-icon: "Material Symbols Rounded";
+
+  --f5-fs-xs: 13px;
+  --f5-fs-sm: 15px;
+  --f5-fs-md: 18px;                               /* body */
+  --f5-fs-lg: 22px;
+  --f5-fs-xl: clamp(24px, 1.2rem + 1vw, 28px);
+  --f5-fs-2xl: clamp(28px, 1.3rem + 1.6vw, 36px);
+  --f5-fs-3xl: clamp(34px, 1.4rem + 2.8vw, 48px);
+  --f5-fs-4xl: clamp(40px, 1.2rem + 4.6vw, 64px);
+  --f5-fs-5xl: clamp(48px, 0.8rem + 7vw, 88px);
+
+  --f5-fw-regular: 400;
+  --f5-fw-medium: 500;
+  --f5-fw-semibold: 600;
+  --f5-fw-bold: 700;
+  --f5-fw-black: 800;
+
+  --f5-lh-body: 1.55;
+  --f5-lh-snug: 1.3;
+  --f5-lh-tight: 1.05;
+  --f5-tracking-tight: -0.025em;
+  --f5-tracking-snug: -0.01em;
+  --f5-tracking-wide: 0.14em;
+  --f5-measure: 68ch;
+
+  /* ---- Spacing (4/8 rhythm) ---------------------------------------------- */
+  --f5-space-1: 4px;
+  --f5-space-2: 8px;
+  --f5-space-3: 12px;
+  --f5-space-4: 16px;
+  --f5-space-5: 24px;
+  --f5-space-6: 32px;
+  --f5-space-7: 48px;
+  --f5-space-8: 64px;
+  --f5-space-9: 96px;
+  --f5-space-10: 128px;
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --f5-container: 1200px;
+  --f5-gutter: clamp(16px, 4vw, 32px);
+  --f5-navbar-gap: 20px;          /* floating navbar distance from the viewport bottom */
+  --f5-navbar-clearance: 120px;   /* .f5-page bottom padding: clears the floating navbar */
+  --f5-hit: 44px;                 /* minimum hit area (Fitts) */
+
+  /* ---- Motion (all < 400ms, Doherty) ------------------------------------- */
+  --f5-dur-fast: 120ms;
+  --f5-dur: 200ms;
+  --f5-dur-slow: 320ms;
+  --f5-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --f5-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Focus ------------------------------------------------------------- */
+  --f5-ring: var(--f5-surface-1);   /* separator ring (avatar groups) */
+  --f5-focus-width: 2px;
+  --f5-focus-offset: 3px;
+  --f5-focus-ring: 0 0 0 var(--f5-focus-offset) var(--f5-bg),
+                   0 0 0 calc(var(--f5-focus-offset) + var(--f5-focus-width)) var(--f5-accent);
+
+  /* ---- Z-index ----------------------------------------------------------- */
+  --f5-z-header: 50;
+  --f5-z-navbar: 60;
+  --f5-z-overlay: 80;
+  --f5-z-modal: 90;
+  --f5-z-toast: 100;
+}
+
+/* ---- Accent themes: <html data-f5-accent="..."> --------------------------
+   One accent per page, reserved for the one thing the page wants you to do.
+   Each theme sets: --f5-accent, --f5-accent-2 (lighter, icon circle),
+   --f5-on-accent (dark text), --f5-accent-soft (~14% alpha), --f5-accent-rgb. */
+
+:root,
+:root[data-f5-accent="orange"] {
+  --f5-accent: #ff6b1a;
+  --f5-accent-2: #ff8a47;
+  --f5-on-accent: #111113;
+  --f5-accent-soft: rgba(255, 107, 26, 0.14);
+  --f5-accent-rgb: 255 107 26;
+}
+
+:root[data-f5-accent="lime"] {
+  --f5-accent: #9dff3a;          /* neon green */
+  --f5-accent-2: #b8ff70;
+  --f5-on-accent: #111113;
+  --f5-accent-soft: rgba(157, 255, 58, 0.14);
+  --f5-accent-rgb: 157 255 58;
+}
+
+:root[data-f5-accent="blue"] {
+  --f5-accent: #4d9fff;
+  --f5-accent-2: #75b6ff;
+  --f5-on-accent: #0b0f17;
+  --f5-accent-soft: rgba(77, 159, 255, 0.14);
+  --f5-accent-rgb: 77 159 255;
+}
+
+:root[data-f5-accent="pink"] {
+  --f5-accent: #ff4fa3;
+  --f5-accent-2: #ff78ba;
+  --f5-on-accent: #140a10;
+  --f5-accent-soft: rgba(255, 79, 163, 0.14);
+  --f5-accent-rgb: 255 79 163;
+}
+
+:root[data-f5-accent="yellow"] {
+  --f5-accent: #ffd60a;
+  --f5-accent-2: #ffe14d;
+  --f5-on-accent: #111113;
+  --f5-accent-soft: rgba(255, 214, 10, 0.14);
+  --f5-accent-rgb: 255 214 10;
+}

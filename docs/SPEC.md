@@ -1,0 +1,173 @@
+# Framework5 — shared build spec
+
+This is the contract every part of Framework5 is built against. Token names and
+class names here are fixed so tokens, components and mockups can be built in
+parallel. If you need to change or add something, append it to
+`docs/coordination.md` (see bottom) instead of silently diverging.
+
+Plain CSS, no build step. Pages include one stylesheet: `framework5/framework5.css`
+(which `@import`s the rest) plus the Google Fonts link (see Typography).
+One tiny optional JS file is allowed (`framework5/framework5.js`) only for things
+CSS cannot do; everything in the spec must work without it.
+
+## Files and owners
+
+| File | Owner |
+| --- | --- |
+| `framework5/tokens.css` — all custom properties, accent themes | tokens agent |
+| `framework5/base.css` — reset, typography, layout utilities, icons | tokens agent |
+| `framework5/components.css` — every component below | components agent |
+| `framework5/framework5.css` — `@import` of the three above, in order | tokens agent |
+| `docs/laws-of-ux.md` — every law from lawsofux.com, in depth | laws agent |
+| `docs/principles.md` — how Framework5 applies the laws (rules + numbers) | laws agent |
+| `docs/components.html` — living showcase of every component | components agent |
+| `mockups/*.html` — example pages | mockups agent |
+
+## Global rule: concentric corners
+
+Any rounded shape nested inside another rounded shape shares its corner
+pivot: **inner radius = outer radius − the gap between them**, floored at 0.
+Never eyeball an inner radius.
+
+Mechanism (fixed): a container that holds nested shapes sets two properties,
+
+```css
+--f5-r: 32px;            /* its own radius */
+--f5-p: 10px;            /* gap from its edge to its children */
+border-radius: var(--f5-r);
+padding: var(--f5-p);
+--f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+```
+
+and a nested child uses `border-radius: var(--f5-inner-r)`. A child that is
+itself a container sets its own `--f5-r: var(--f5-inner-r)` value via a
+helper class `.f5-nest` (tokens agent defines it in base.css; because of
+custom-property cycles, `.f5-nest` must compute from a parent-provided value,
+e.g. parent exposes `--f5-child-r` and `.f5-nest { --f5-r: var(--f5-child-r) }`;
+tokens agent picks the exact working pattern and documents it in base.css
+and coordination.md). Pills are the special case: radius = height/2, so an
+icon circle inset by `p` inside a pill of height `h` has diameter `h − 2p` and is
+automatically concentric.
+
+## Color
+
+Dark mode only for v1. Background is a plain, very dark gray; text is near-white.
+(The brief said "white text (most likely #333)". #333 is a dark gray, so we read
+it as: near-white text, with #333-ish used as the lighter surface tone.)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--f5-bg` | `#0f0f11` | page background |
+| `--f5-surface-1` | `#1a1a1d` | widget outer shell |
+| `--f5-surface-inset` | `#121214` | indented inner rect (darker than shell) |
+| `--f5-surface-2` | `#26262a` | default button, inputs, raised bits |
+| `--f5-surface-3` | `#333338` | hover / lighter tone, button icon circle |
+| `--f5-line` | `rgba(255,255,255,.07)` | hairlines |
+| `--f5-text` | `#f4f4f5` | primary text |
+| `--f5-text-2` | `#a3a3ab` | secondary text |
+| `--f5-text-3` | `#6c6c75` | tertiary / disabled |
+| `--f5-accent` | per theme | the single attention color |
+| `--f5-accent-2` | per theme | accent icon-circle (slightly lighter than accent) |
+| `--f5-on-accent` | per theme | text on accent (dark) |
+| `--f5-accent-soft` | accent at ~14% alpha | tints, focus halos |
+| `--f5-glass-bg`, `--f5-glass-blur`, `--f5-glass-line` | | glassmorphism for floating elements |
+| `--f5-success`, `--f5-danger` | muted, never competing with accent | status only |
+
+Accent themes via attribute on `<html>`: `data-f5-accent="orange"` (default,
+saturated orange ~`#ff6b1a`), `"lime"` (neon green ~`#9dff3a` or `#3dff8f`),
+`"blue"`, `"pink"`, `"yellow"`. One accent per page. Accent is reserved for the
+one thing the page wants you to do/see (Von Restorff); never decorative.
+
+## Typography
+
+Fonts (Google Fonts): **Urbanist** primary for display and body. Questrial for
+small UI text where Urbanist gets thin (captions, labels, navbar labels) is
+allowed. Numans optional for overlines/eyebrows. **Orbit is dropped** unless the
+tokens agent finds a strong reason (it is a Korean retro display face and
+clashes with Urbanist's geometric tone). Tokens agent makes the final call and
+records it.
+
+Big type: base body size 18px, line-height 1.55. Scale tokens
+`--f5-fs-xs` … `--f5-fs-5xl` (roughly 13, 15, 18, 22, 28, 36, 48, 64, 88px;
+use `clamp()` for the top sizes). Headings tight (line-height ~1.05, slight
+negative tracking). Classes: `.f5-display`, `.f5-h1`…`.f5-h4`, `.f5-body`,
+`.f5-small`, `.f5-eyebrow`, `.f5-muted`, `.f5-num` (tabular numbers).
+
+## Spacing, motion, layout
+
+`--f5-space-1`…`--f5-space-10` on a 4/8px rhythm (4, 8, 12, 16, 24, 32, 48, 64, 96, 128).
+Motion: `--f5-dur-fast: 120ms`, `--f5-dur: 200ms`, `--f5-dur-slow: 320ms`,
+`--f5-ease: cubic-bezier(.2,.8,.2,1)`. Everything under 400ms (Doherty).
+Honor `prefers-reduced-motion`.
+Layout utilities in base.css: `.f5-container` (max ~1200px, side padding),
+`.f5-stack` (vertical gap), `.f5-row` (horizontal gap, wrap), `.f5-grid` with
+`.f5-grid--2/3/4` and responsive collapse, `.f5-page` (bottom padding so content
+clears the floating navbar).
+
+## Icons
+
+Rounded, filled by default: **Material Symbols Rounded** with `FILL 1`.
+`<span class="f5-icon" aria-hidden="true">home</span>`; `.f5-icon--outline` sets FILL 0.
+Sizes `.f5-icon--sm/--lg`.
+
+## Components (class API — components agent implements)
+
+**Widget / container** — big rounded rect with an indented darker rect inside.
+
+```html
+<section class="f5-widget">
+  <header class="f5-widget__head">            <!-- optional; when present the -->
+    <h3 class="f5-widget__title">Revenue</h3>  <!-- inset rect starts lower and -->
+    <div class="f5-widget__actions">…</div>    <!-- the title sits in the gap up top -->
+  </header>
+  <div class="f5-widget__body">…</div>          <!-- the darker inset rect, concentric -->
+</section>
+```
+Variants: `--flush` (no inset, content directly on shell), `--accent` (accent
+shell), `--glass`. Widgets nest; corners stay concentric.
+
+**Button** — pill, with a lighter circle on the left or right holding the icon.
+
+```html
+<button class="f5-btn f5-btn--primary">
+  <span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span>
+  <span class="f5-btn__label">Get started</span>
+</button>
+```
+Icon side: `.f5-btn--icon-end` puts the circle on the right. Variants:
+default (surface-2 body, surface-3 circle), `--primary` (accent body,
+accent-2 circle), `--ghost`, `--danger`. Sizes `--sm`, `--lg`. Icon-only:
+`.f5-btn--icon` (just the circle). Plain label-only allowed. Min hit area 44px (Fitts).
+
+**Floating navbar** — bottom, detached from edges, glass pill, icons only.
+On hover/focus of an item the pill grows upward (taller at the top only, the
+bottom edge stays put) and the hovered item's page name appears in that new
+top space; shape goes from pill to rounded rectangle (concentric radii with
+item highlight).
+
+```html
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="#" aria-current="page">
+    <span class="f5-navbar__label">Home</span>
+    <span class="f5-icon">home</span>
+  </a>
+  …
+</nav>
+```
+Must work with keyboard (`:focus-visible`), touch (current item label can show),
+reduced motion, and labels must remain accessible names. Max ~5–7 items (Hick, Miller).
+
+**Also needed** (components agent names them `f5-*` and documents in
+components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
+`.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,
+segmented control, chip/badge, stat (big number + label + delta), list rows,
+avatar, progress bar (concentric track/fill), tabs, toast, modal/sheet (glass),
+top glass header bar (optional, for floating title), table, tooltip, divider.
+
+## Coordination
+
+`docs/coordination.md` is the shared channel between agents. Before starting,
+read it. When you make a decision others depend on (a token name, a pattern,
+a dropped font, a new class), append a dated line under your agent's heading.
+Before finishing, read it again and reconcile anything others posted that
+affects you.

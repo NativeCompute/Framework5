@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Overview · Kestrel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Page layout only. Components are untouched. */
+    .dash { display: flex; flex-direction: column; gap: var(--f5-space-5); }
+
+    /* Greeting */
+    .greet { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--f5-space-5); padding-block: var(--f5-space-7) var(--f5-space-4); }
+    .greet h1 { margin: 6px 0 0; }
+    .greet p { margin: 10px 0 0; max-width: 52ch; }
+    .greet__actions { display: flex; flex-wrap: wrap; gap: var(--f5-space-3); }
+
+    /* Stat tiles */
+    .tile__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tile__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--f5-surface-2); color: var(--f5-text-2); }
+    .spark { display: block; width: 100%; height: 36px; margin-top: var(--f5-space-4); overflow: visible; }
+    .spark polyline { fill: none; stroke: var(--f5-text-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+    /* Chart */
+    .chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--f5-space-4); margin-bottom: var(--f5-space-5); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-family: var(--f5-font-ui); font-size: var(--f5-fs-xs); color: var(--f5-text-2); }
+    .legend li { display: inline-flex; align-items: center; gap: 8px; }
+    .legend i { width: 14px; height: 4px; border-radius: 2px; background: currentColor; }
+    .legend .k-a i { background: var(--f5-accent); }
+    .legend .k-b i { background: #8a8a94; }
+    .legend .k-c i { background: none; border-top: 2px dashed #5c5c64; height: 0; }
+
+    .rev-body { display: flex; flex-direction: column; }
+    .chart { margin: 0; flex: 1; display: flex; flex-direction: column; }
+    .chart__plot { flex: 1; display: grid; grid-template-columns: 44px 1fr; min-height: 240px; }
+    .chart__y { position: relative; font-family: var(--f5-font-ui); font-size: 12px; color: var(--f5-text-3); font-variant-numeric: tabular-nums; }
+    .chart__y span { position: absolute; left: 0; top: var(--y); translate: 0 -50%; }
+    .chart__area { position: relative; }
+    .chart__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .chart__grid line { stroke: rgba(255,255,255,.06); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .chart__grid line.base { stroke: rgba(255,255,255,.14); }
+    .s-a { fill: none; stroke: var(--f5-accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .s-a-fill { fill: url(#fillA); stroke: none; }
+    .s-b { fill: none; stroke: #8a8a94; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .s-c { fill: none; stroke: #5c5c64; stroke-width: 2; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .chart__guide { position: absolute; top: 11.6%; bottom: 0; left: 100%; width: 0; border-left: 1px dashed rgba(255,255,255,.18); }
+    .chart__dot { position: absolute; left: 100%; top: 11.6%; width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; background: var(--f5-accent); box-shadow: 0 0 0 3px var(--f5-surface-inset), 0 0 0 7px var(--f5-accent-soft); }
+    .chart__callout { position: absolute; right: 18px; top: 11.6%; translate: 0 -50%; padding: 6px 12px; border-radius: 999px; background: var(--f5-surface-2); font-size: var(--f5-fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .chart__callout span { color: var(--f5-text-2); font-weight: 500; margin-inline-start: 6px; }
+    .chart__x { display: grid; grid-template-columns: 44px repeat(12, 1fr); margin-top: 12px; font-family: var(--f5-font-ui); font-size: 12px; color: var(--f5-text-3); }
+    .chart__x span { text-align: center; }
+    .chart__x span:nth-child(2) { text-align: left; }
+    .chart__x span:last-child { text-align: right; }
+
+    /* Goals: nested widgets (32 -> 24 -> 16 -> 10) */
+    .goal__name { display: flex; align-items: center; gap: 8px; color: var(--f5-text); font-weight: 600; font-size: var(--f5-fs-sm); }
+    .goal__name .f5-icon { font-size: 20px; color: var(--f5-text-2); }
+    .goal__foot { margin: 10px 0 0; font-family: var(--f5-font-ui); font-size: 13px; color: var(--f5-text-3); }
+
+    .f5-toast-region { top: 100px; }
+    .span-2 { grid-column: span 2; }
+
+    @media (max-width: 1024px) {
+      .row-main { --f5-cols: 1; }
+      .row-main > .span-2 { grid-column: auto; }
+    }
+    @media (max-width: 640px) {
+      .span-2 { grid-column: auto; }
+      .greet { padding-block: var(--f5-space-5) var(--f5-space-2); }
+      .chart__plot { min-height: 200px; grid-template-columns: 36px 1fr; }
+      .chart__x { grid-template-columns: 36px repeat(6, 1fr); }
+      .chart__x span:nth-child(odd):not(:first-child) { display: none; }
+      .chart__x span:nth-child(2) { text-align: center; }
+      .f5-toast-region { top: auto; bottom: 108px; }
+      .tiles .f5-widget__body { display: grid; grid-template-columns: 1fr minmax(0, 120px); align-items: end; gap: 16px; }
+      .tiles .tile__icon { display: none; }
+      .tiles .spark { margin: 0 0 6px; }
+    }
+  </style>
+</head>
+<body class="f5-page">
+<a class="f5-skip-link" href="#main">Skip to content</a>
+
+<div class="f5-container">
+  <header class="f5-topbar">
+    <div class="f5-topbar__lead">
+      <span class="f5-avatar" aria-hidden="true"><span class="f5-icon">flutter_dash</span></span>
+    </div>
+    <p class="f5-topbar__title">Kestrel</p>
+    <div class="f5-topbar__actions">
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Search" aria-describedby="tip-search"><span class="f5-btn__icon"><span class="f5-icon">search</span></span></button>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-search">Search <kbd>⌘K</kbd></span>
+      </span>
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Notifications, 3 unread" aria-describedby="tip-notif"><span class="f5-btn__icon"><span class="f5-icon">notifications</span></span></button>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-notif">Notifications</span>
+      </span>
+      <span class="f5-avatar" role="img" aria-label="Maya Reyes">MR</span>
+    </div>
+  </header>
+
+  <main id="main" class="dash">
+    <section class="greet" aria-labelledby="greet-title">
+      <div>
+        <p class="f5-eyebrow">Thursday, 11 December</p>
+        <h1 class="f5-h1" id="greet-title">Good morning, Maya</h1>
+        <p class="f5-lead f5-muted">Revenue is up for the third week running. Two goals need a push before the quarter closes.</p>
+      </div>
+      <div class="greet__actions">
+        <fieldset class="f5-segmented" aria-label="Date range">
+          <label class="f5-segmented__item"><input type="radio" name="range" value="7d">7 days</label>
+          <label class="f5-segmented__item"><input type="radio" name="range" value="30d" checked>30 days</label>
+          <label class="f5-segmented__item"><input type="radio" name="range" value="12m">12 months</label>
+        </fieldset>
+        <button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">Export</span></button>
+      </div>
+    </section>
+
+    <!-- Stat row -->
+    <section class="f5-grid f5-grid--4 tiles" aria-label="Key numbers">
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <div class="tile__top">
+            <div class="f5-stat">
+              <span class="f5-stat__label">Revenue</span>
+              <span class="f5-stat__value">$48,210</span>
+              <span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>12.4%</span><span>vs Nov</span></span>
+            </div>
+            <span class="tile__icon" aria-hidden="true"><span class="f5-icon">payments</span></span>
+          </div>
+          <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 9,22 18,23 27,19 36,20 45,16 54,17 63,13 72,14 81,9 90,8 100,3"/></svg>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <div class="tile__top">
+            <div class="f5-stat">
+              <span class="f5-stat__label">Active users</span>
+              <span class="f5-stat__value">8,412</span>
+              <span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>4.1%</span><span>vs Nov</span></span>
+            </div>
+            <span class="tile__icon" aria-hidden="true"><span class="f5-icon">group</span></span>
+          </div>
+          <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,18 9,17 18,19 27,16 36,15 45,17 54,14 63,13 72,15 81,12 90,11 100,9"/></svg>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <div class="tile__top">
+            <div class="f5-stat">
+              <span class="f5-stat__label">Trial conversion</span>
+              <span class="f5-stat__value">3.8<small>%</small></span>
+              <span class="f5-stat__delta f5-stat__delta--down"><span class="f5-icon" aria-hidden="true">arrow_downward</span><span>0.2 pts</span><span>vs Nov</span></span>
+            </div>
+            <span class="tile__icon" aria-hidden="true"><span class="f5-icon">conversion_path</span></span>
+          </div>
+          <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,12 9,10 18,13 27,11 36,9 45,12 54,10 63,14 72,13 81,15 90,14 100,16"/></svg>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <div class="tile__top">
+            <div class="f5-stat">
+              <span class="f5-stat__label">Avg. session</span>
+              <span class="f5-stat__value">6<small>m</small> 12<small>s</small></span>
+              <span class="f5-stat__delta"><span class="f5-icon" aria-hidden="true">remove</span><span>flat</span><span>vs Nov</span></span>
+            </div>
+            <span class="tile__icon" aria-hidden="true"><span class="f5-icon">timer</span></span>
+          </div>
+          <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 9,14 18,16 27,15 36,13 45,15 54,16 63,14 72,15 81,14 90,16 100,15"/></svg>
+        </div>
+      </section>
+    </section>
+
+    <!-- Chart + goals -->
+    <div class="f5-grid f5-grid--3 row-main">
+      <section class="f5-widget span-2" aria-labelledby="rev-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="rev-title">Monthly revenue <span class="f5-widget__subtitle">January to December 2026</span></h2>
+          <div class="f5-widget__actions">
+            <span class="f5-tooltip-host">
+              <button class="f5-btn f5-btn--icon" aria-label="Revenue options" aria-describedby="tip-rev"><span class="f5-btn__icon"><span class="f5-icon">more_horiz</span></span></button>
+              <span class="f5-tooltip" role="tooltip" id="tip-rev">Options</span>
+            </span>
+          </div>
+        </header>
+        <div class="f5-widget__body rev-body">
+          <div class="chart-top">
+            <div class="f5-stat f5-stat--sm">
+              <span class="f5-stat__label">Subscriptions, December</span>
+              <span class="f5-stat__value">$44.2k</span>
+            </div>
+            <ul class="legend" aria-label="Legend">
+              <li class="k-a"><i></i>Subscriptions</li>
+              <li class="k-b"><i></i>Services</li>
+              <li class="k-c"><i></i>Subscriptions, 2025</li>
+            </ul>
+          </div>
+          <figure class="chart" role="img" aria-label="Line chart. Subscription revenue grew from $18k in January to $44.2k in December 2026, ahead of 2025's $29k. Services revenue grew from $12k to $23k.">
+            <div class="chart__plot">
+              <div class="chart__y" aria-hidden="true">
+                <span style="--y:0%">$50k</span><span style="--y:20%">$40k</span><span style="--y:40%">$30k</span><span style="--y:60%">$20k</span><span style="--y:80%">$10k</span><span style="--y:100%">0</span>
+              </div>
+              <div class="chart__area">
+                <svg viewBox="0 0 1100 300" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fillA" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--f5-accent)" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="var(--f5-accent)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="chart__grid">
+                    <line x1="0" x2="1100" y1="0" y2="0"/><line x1="0" x2="1100" y1="60" y2="60"/><line x1="0" x2="1100" y1="120" y2="120"/><line x1="0" x2="1100" y1="180" y2="180"/><line x1="0" x2="1100" y1="240" y2="240"/><line class="base" x1="0" x2="1100" y1="300" y2="300"/>
+                  </g>
+                  <path class="s-c" d="M0,216.0 C18.0,214.9 64.0,212.2 100,210.0 C136.0,207.8 164.0,206.2 200,204.0 C236.0,201.8 264.0,200.2 300,198.0 C336.0,195.8 364.0,194.2 400,192.0 C436.0,189.8 464.0,189.2 500,186.0 C536.0,182.8 564.0,177.2 600,174.0 C636.0,170.8 664.0,170.2 700,168.0 C736.0,165.8 764.0,165.2 800,162.0 C836.0,158.8 864.0,154.3 900,150.0 C936.0,145.7 964.0,142.3 1000,138.0 C1036.0,133.7 1082.0,128.2 1100,126.0"/>
+                  <path class="s-b" d="M0,228.0 C18.0,226.9 64.0,225.2 100,222.0 C136.0,218.8 164.0,211.1 200,210.0 C236.0,208.9 264.0,217.1 300,216.0 C336.0,214.9 364.0,208.3 400,204.0 C436.0,199.7 464.0,193.1 500,192.0 C536.0,190.9 564.0,199.1 600,198.0 C636.0,196.9 664.0,189.2 700,186.0 C736.0,182.8 764.0,180.0 800,180.0 C836.0,180.0 864.0,188.2 900,186.0 C936.0,183.8 964.0,172.3 1000,168.0 C1036.0,163.7 1082.0,163.1 1100,162.0"/>
+                  <path class="s-a-fill" d="M0,192.0 C18.0,188.8 64.0,176.2 100,174.0 C136.0,171.8 164.0,183.2 200,180.0 C236.0,176.8 264.0,163.6 300,156.0 C336.0,148.4 364.0,140.2 400,138.0 C436.0,135.8 464.0,147.2 500,144.0 C536.0,140.8 564.0,127.6 600,120.0 C636.0,112.4 664.0,103.1 700,102.0 C736.0,100.9 764.0,117.2 800,114.0 C836.0,110.8 864.0,93.7 900,84.0 C936.0,74.3 964.0,68.9 1000,60.0 C1036.0,51.1 1082.0,39.3 1100,34.8 L1100,300 L0,300 Z"/>
+                  <path class="s-a" d="M0,192.0 C18.0,188.8 64.0,176.2 100,174.0 C136.0,171.8 164.0,183.2 200,180.0 C236.0,176.8 264.0,163.6 300,156.0 C336.0,148.4 364.0,140.2 400,138.0 C436.0,135.8 464.0,147.2 500,144.0 C536.0,140.8 564.0,127.6 600,120.0 C636.0,112.4 664.0,103.1 700,102.0 C736.0,100.9 764.0,117.2 800,114.0 C836.0,110.8 864.0,93.7 900,84.0 C936.0,74.3 964.0,68.9 1000,60.0 C1036.0,51.1 1082.0,39.3 1100,34.8"/>
+                </svg>
+                <span class="chart__guide" aria-hidden="true"></span>
+                <span class="chart__dot" aria-hidden="true"></span>
+                <span class="chart__callout" aria-hidden="true">$44.2k<span>Dec</span></span>
+              </div>
+            </div>
+            <div class="chart__x" aria-hidden="true">
+              <span></span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="f5-widget" aria-labelledby="goals-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="goals-title">Q4 goals <span class="f5-widget__subtitle">2 of 4 on track · 20 days left</span></h2>
+        </header>
+        <div class="f5-widget__body f5-widget__body--tight f5-stack f5-gap-2">
+          <section class="f5-widget">
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span class="goal__name"><span class="f5-icon" aria-hidden="true">trending_up</span>New MRR</span><strong>$38.4k <span class="f5-muted">/ $45k</span></strong></div>
+              <div class="f5-progress" role="progressbar" aria-label="New MRR" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="--value:85%"><div class="f5-progress__fill"></div></div>
+              <p class="goal__foot">85% · on track</p>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span class="goal__name"><span class="f5-icon" aria-hidden="true">person_add</span>New customers</span><strong>212 <span class="f5-muted">/ 300</span></strong></div>
+              <div class="f5-progress" role="progressbar" aria-label="New customers" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" style="--value:71%"><div class="f5-progress__fill"></div></div>
+              <p class="goal__foot">71% · needs 88 more</p>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span class="goal__name"><span class="f5-icon" aria-hidden="true">support_agent</span>First reply &lt; 2 h</span><strong>64% <span class="f5-muted">/ 90%</span></strong></div>
+              <div class="f5-progress" role="progressbar" aria-label="First reply under 2 hours" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" style="--value:71%"><div class="f5-progress__fill"></div></div>
+              <p class="goal__foot">Behind · 26 pts to go</p>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span class="goal__name"><span class="f5-icon" aria-hidden="true">rocket_launch</span>Ship usage billing</span><strong>Done</strong></div>
+              <div class="f5-progress f5-progress--success" role="progressbar" aria-label="Ship usage billing" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value:100%"><div class="f5-progress__fill"></div></div>
+              <p class="goal__foot">Shipped 2 December</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- Activity + table -->
+    <div class="f5-grid f5-grid--3 row-main">
+      <section class="f5-widget" aria-labelledby="act-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="act-title">Activity</h2>
+          <div class="f5-widget__actions"><a class="f5-btn f5-btn--ghost" href="#act-title">See all</a></div>
+        </header>
+        <div class="f5-widget__body f5-widget__body--tight">
+          <ul class="f5-list f5-list--inset">
+            <li><a class="f5-list__item" href="#act-title"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">payments</span></span><span class="f5-list__body"><span class="f5-list__title">Payment from Northwind</span><span class="f5-list__meta">Annual plan · 4 min ago</span></span><span class="f5-list__trail f5-num">+$4,800</span></a></li>
+            <li><a class="f5-list__item" href="#act-title"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">upgrade</span></span><span class="f5-list__body"><span class="f5-list__title">Contoso upgraded</span><span class="f5-list__meta">Team → Business · 1 h ago</span></span><span class="f5-list__trail"><span class="f5-icon" aria-hidden="true">chevron_right</span></span></a></li>
+            <li><a class="f5-list__item" href="#act-title"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">mark_chat_unread</span></span><span class="f5-list__body"><span class="f5-list__title">3 tickets need a reply</span><span class="f5-list__meta">Oldest waiting 5 h</span></span><span class="f5-list__trail"><span class="f5-badge">3</span></span></a></li>
+            <li><a class="f5-list__item" href="#act-title"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">group_add</span></span><span class="f5-list__body"><span class="f5-list__title">Litware added 12 seats</span><span class="f5-list__meta">Yesterday</span></span><span class="f5-list__trail"><span class="f5-icon" aria-hidden="true">chevron_right</span></span></a></li>
+            <li><a class="f5-list__item" href="#act-title"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">sync_problem</span></span><span class="f5-list__body"><span class="f5-list__title">Card declined, Fabrikam</span><span class="f5-list__meta">We'll retry on 14 Dec</span></span><span class="f5-list__trail"><span class="f5-icon" aria-hidden="true">chevron_right</span></span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="f5-widget span-2" aria-labelledby="acc-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="acc-title">Top accounts <span class="f5-widget__subtitle">By monthly recurring revenue</span></h2>
+          <div class="f5-widget__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">filter_list</span></span><span class="f5-btn__label">Filter</span></button></div>
+        </header>
+        <div class="f5-widget__body f5-widget__body--tight">
+          <div class="f5-table-wrap">
+            <table class="f5-table f5-table--hover">
+              <thead><tr><th scope="col">Account</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col" class="f5-table__num">Seats</th><th scope="col" class="f5-table__num">MRR</th></tr></thead>
+              <tbody>
+                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind Traders</span></td><td class="f5-table__muted">Enterprise</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">240</td><td class="f5-table__num">$9,600</td></tr>
+                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">118</td><td class="f5-table__num">$5,310</td></tr>
+                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">96</td><td class="f5-table__num">$4,320</td></tr>
+                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--danger">Past due</span></td><td class="f5-table__num">72</td><td class="f5-table__num">$3,240</td></tr>
+                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">AD</span>Adventure Works</span></td><td class="f5-table__muted">Team</td><td><span class="f5-badge f5-badge--outline">Trial</span></td><td class="f5-table__num">40</td><td class="f5-table__num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="f5-toast-region" aria-live="polite">
+  <div class="f5-toast f5-toast--success" role="status">
+    <span class="f5-toast__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
+    <span class="f5-toast__body"><span class="f5-toast__title">Weekly report sent</span><span class="f5-toast__text">12 people on the Growth team got it.</span></span>
+    <button class="f5-toast__close" aria-label="Dismiss"><span class="f5-icon" aria-hidden="true">close</span></button>
+  </div>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="dashboard.html" aria-current="page"><span class="f5-navbar__label">Overview</span><span class="f5-icon" aria-hidden="true">home</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Analytics</span><span class="f5-icon" aria-hidden="true">insights</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Customers</span><span class="f5-icon" aria-hidden="true">group</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Inbox</span><span class="f5-icon" aria-hidden="true">inbox</span></a>
+  <a class="f5-navbar__item" href="settings.html"><span class="f5-navbar__label">Settings</span><span class="f5-icon" aria-hidden="true">settings</span></a>
+</nav>
+
+<script>
+  document.querySelectorAll('.f5-toast__close').forEach(b => b.addEventListener('click', () => b.closest('.f5-toast').remove()));
+</script>
+<script src="../framework5/framework5.js" defer></script>
+</body>
+</html>
