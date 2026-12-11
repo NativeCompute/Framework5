@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framework5 · Backgrounds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    .intro { padding-block: var(--f5-space-9) var(--f5-space-7); max-width: 60ch; }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--f5-space-3); margin-top: var(--f5-space-6); }
+    .gallery { --f5-cols: 2; }
+    .preview {
+      /* a widget body sized like a small screen; the preset fills it */
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .preview__card {
+      margin: var(--f5-space-5);
+      padding: var(--f5-space-3) var(--f5-space-4);
+      border-radius: var(--f5-radius-md);
+      background: var(--f5-glass-bg); backdrop-filter: var(--f5-glass-filter); -webkit-backdrop-filter: var(--f5-glass-filter);
+      box-shadow: inset 0 0 0 1px var(--f5-glass-line);
+      font-family: var(--f5-font-ui); font-size: var(--f5-fs-xs); color: var(--f5-text-2);
+    }
+    .preview__card code { color: var(--f5-text); }
+    @media (max-width: 860px) { .gallery { --f5-cols: 1; } }
+  </style>
+</head>
+<body class="f5-page">
+<main class="f5-container">
+  <section class="intro">
+    <p class="f5-eyebrow">Framework5 / backgrounds</p>
+    <h1 class="f5-display">Quiet shapes behind the page.</h1>
+    <p class="f5-lead f5-muted">Six abstract presets that sit at the edges and corners, so content stays calm and the page never fights the elements on it. Each is one colour: neutral by default, or the accent. Put <code>data-f5-bg</code> on <code>&lt;body&gt;</code> to fix it to the viewport, or on any element to fill only that element.</p>
+    <div class="controls">
+      <fieldset class="f5-segmented" aria-label="Tone" id="tone">
+        <label class="f5-segmented__item"><input type="radio" name="tone" value="" checked>Neutral</label>
+        <label class="f5-segmented__item"><input type="radio" name="tone" value="accent">Accent</label>
+      </fieldset>
+      <fieldset class="f5-segmented" aria-label="Accent theme" id="accent">
+        <label class="f5-segmented__item"><input type="radio" name="accent" value="orange" checked>Orange</label>
+        <label class="f5-segmented__item"><input type="radio" name="accent" value="lime">Lime</label>
+        <label class="f5-segmented__item"><input type="radio" name="accent" value="blue">Blue</label>
+        <label class="f5-segmented__item"><input type="radio" name="accent" value="pink">Pink</label>
+      </fieldset>
+      <fieldset class="f5-segmented" aria-label="Strength" id="strength">
+        <label class="f5-segmented__item"><input type="radio" name="strength" value="" checked>Default strength</label>
+        <label class="f5-segmented__item"><input type="radio" name="strength" value="3">Exaggerated</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <div class="f5-grid gallery f5-gap-5">
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Halftone<span class="f5-widget__subtitle">Dots grow from the top left and melt into each other toward the bottom right.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="halftone"><p class="preview__card"><code>data-f5-bg="halftone"</code></p></div>
+    </section>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Concentric<span class="f5-widget__subtitle">The corner rule as a pattern: every ring shares one centre.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="concentric"><p class="preview__card"><code>data-f5-bg="concentric"</code></p></div>
+    </section>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Waves<span class="f5-widget__subtitle">Slow contour lines drifting up from the bottom left.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="waves"><p class="preview__card"><code>data-f5-bg="waves"</code></p></div>
+    </section>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Orbits<span class="f5-widget__subtitle">Rings and a few small bodies around a point past the top right.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="orbits"><p class="preview__card"><code>data-f5-bg="orbits"</code></p></div>
+    </section>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Dots<span class="f5-widget__subtitle">A fine dot grid that fades out from the top.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="dots"><p class="preview__card"><code>data-f5-bg="dots"</code></p></div>
+    </section>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h2 class="f5-widget__title">Aurora<span class="f5-widget__subtitle">Two soft glows in opposite corners. Always in the accent.</span></h2></header>
+      <div class="f5-widget__body preview" data-f5-bg="aurora" data-f5-grain><p class="preview__card"><code>data-f5-bg="aurora" data-f5-grain</code></p></div>
+    </section>
+  </div>
+
+  <section class="f5-stack f5-gap-4" style="margin-top: var(--f5-space-8)">
+    <h2 class="f5-h3">Usage</h2>
+<pre class="f5-widget f5-widget--flush" style="padding: var(--f5-space-5); overflow-x: auto; font-size: var(--f5-fs-xs)"><code>&lt;body data-f5-bg="halftone"&gt;                      &lt;!-- fixed to the viewport --&gt;
+&lt;body data-f5-bg="waves" data-f5-bg-tone="accent"&gt;  &lt;!-- painted in the accent --&gt;
+&lt;section data-f5-bg="orbits"&gt;                     &lt;!-- fills only this element --&gt;
+&lt;body data-f5-bg="aurora" data-f5-grain&gt;          &lt;!-- add fine film grain --&gt;
+&lt;body data-f5-bg="concentric" style="--f5-bg-strength: .3"&gt;  &lt;!-- tune visibility --&gt;</code></pre>
+    <p class="f5-muted">Rules: one preset per page. Keep the default strength unless the page is mostly empty. Shapes live at the edges and corners, never behind dense text. Nothing animates.</p>
+  </section>
+</main>
+
+<nav class="f5-navbar" aria-label="Docs">
+  <a class="f5-navbar__item" href="foundations.html"><span class="f5-navbar__label">Foundations</span><span class="f5-icon" aria-hidden="true">palette</span></a>
+  <a class="f5-navbar__item" href="components.html"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="backgrounds.html" aria-current="page"><span class="f5-navbar__label">Backgrounds</span><span class="f5-icon" aria-hidden="true">texture</span></a>
+  <a class="f5-navbar__item" href="../mockups/landing.html"><span class="f5-navbar__label">Mockups</span><span class="f5-icon" aria-hidden="true">web</span></a>
+</nav>
+
+<script>
+  // Docs-only controls.
+  const previews = document.querySelectorAll('.preview');
+  document.getElementById('tone').addEventListener('change', e => previews.forEach(p => {
+    if (p.dataset.f5Bg === 'aurora') return;
+    e.target.value ? p.setAttribute('data-f5-bg-tone', 'accent') : p.removeAttribute('data-f5-bg-tone');
+  }));
+  document.getElementById('accent').addEventListener('change', e => document.documentElement.dataset.f5Accent = e.target.value);
+  document.getElementById('strength').addEventListener('change', e => previews.forEach(p => {
+    p.style.setProperty('--f5-bg-boost', e.target.value || '');
+    if (!e.target.value) p.style.removeProperty('--f5-bg-boost');
+  }));
+</script>
+</body>
+</html>

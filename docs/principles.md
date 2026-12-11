@@ -24,6 +24,10 @@ suggestions. Break one only on purpose, and write down why.
 - **Unsaved changes take over the navbar.** While a form is dirty, the navbar
   becomes the save/discard prompt, so leaving is never a silent data loss; it
   morphs back once the user chooses. *(Peak-End, Zeigarnik, Postel)*
+- **Backgrounds stay behind.** At most one background preset per page, at its
+  default low strength, with shapes at the edges and corners. If it ever
+  competes with content, lower `--f5-bg-strength` or remove it.
+  *(Selective Attention, Aesthetic-Usability)*
 - **Compact notifications.** A toast is no taller than its icon circle: a
   title and at most one short, small line.
 
