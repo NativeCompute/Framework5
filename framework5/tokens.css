@@ -75,6 +75,15 @@
   --f5-widget-head-pt: 16px;  /* breathing room above a widget title */
   --f5-widget-head-pb: 14px;  /* ...and between the title and the inset rect */
   --f5-widget-body-p: var(--f5-space-5);
+  /* widget bands (start / end / foot): breathing gap and size presets */
+  --f5-widget-band-gap: 16px;
+  --f5-widget-band-sm: 144px;
+  --f5-widget-band-md: 200px;
+  --f5-widget-band-lg: 280px;
+  --f5-widget-foot-sm: 56px;
+  --f5-widget-foot-md: 96px;
+  --f5-widget-foot-lg: 160px;
+  --f5-widget-media-h: 160px;   /* side media bands on phones */
 
   /* ---- Typography -------------------------------------------------------- */
   --f5-font: "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

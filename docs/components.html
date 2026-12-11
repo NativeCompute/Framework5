@@ -168,6 +168,65 @@
       </div>
     </div>
 
+    <span class="docs-label" style="margin-top:28px">Bands: extra shell space on the left (<code>__start</code>), right (<code>__end</code>) or bottom (<code>__foot</code>). Size with <code>--f5-band</code> or <code>.f5-band--sm / --md / --lg</code>; <code>.f5-band--media</code> fills a band with an image whose corners stay concentric.</span>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">Revenue <span class="f5-widget__subtitle">Last 30 days</span></h3>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Net revenue</span>
+            <span class="f5-stat__value">$48,210</span>
+          </div>
+        </div>
+        <footer class="f5-widget__foot">
+          <span>Source: Stripe</span>
+          <span>Updated 2 min ago</span>
+        </footer>
+      </section>
+
+      <section class="f5-widget">
+        <div class="f5-widget__start f5-band--media f5-band--md"><svg viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="240" fill="var(--f5-surface-3)"/><circle cx="60" cy="70" r="110" fill="var(--f5-accent)"/><circle cx="190" cy="200" r="90" fill="color-mix(in oklab, var(--f5-accent) 45%, var(--f5-surface-2))"/><circle cx="170" cy="60" r="34" fill="var(--f5-text)"/></svg></div>
+        <div class="f5-widget__body">
+          <p class="f5-eyebrow" style="margin:0 0 8px">Start band, media, --md</p>
+          <h3 class="f5-h3" style="margin:0 0 8px">Weekly digest</h3>
+          <p style="margin:0" class="f5-muted">The image sits in the shell's left band, 8px from the inset, with the inset's 24px radius, so every corner stays concentric.</p>
+        </div>
+      </section>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">Storage</h3>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Used</span>
+            <span class="f5-stat__value">68%</span>
+          </div>
+        </div>
+        <div class="f5-widget__end f5-band--sm">
+          <span>Plan</span>
+          <strong style="color:var(--f5-text)">Team</strong>
+          <span>Renews Jan 4</span>
+        </div>
+      </section>
+
+      <section class="f5-widget">
+        <div class="f5-widget__start" style="--f5-band: 88px; align-items:center; justify-content:center">
+          <span class="f5-avatar f5-avatar--lg" aria-hidden="true">MR</span>
+        </div>
+        <div class="f5-widget__body">
+          <h3 class="f5-h3" style="margin:0 0 4px">Maya Reyes</h3>
+          <p style="margin:0" class="f5-muted">Custom size: <code>style="--f5-band: 88px"</code>.</p>
+        </div>
+        <footer class="f5-widget__foot f5-band--sm">
+          <span>Design systems team</span>
+          <button class="f5-btn f5-btn--sm"><span class="f5-btn__icon"><span class="f5-icon">chat_bubble</span></span><span class="f5-btn__label">Message</span></button>
+        </footer>
+      </section>
+    </div>
+
     <span class="docs-label" style="margin-top:28px">Nested widgets: 32 → 24 → 16 → 10 (shell → body → nested shell → nested body)</span>
     <section class="f5-widget">
       <header class="f5-widget__head">

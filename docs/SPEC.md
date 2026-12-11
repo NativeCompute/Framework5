@@ -258,3 +258,23 @@ outlines. A soft tint is the colour mixed into an opaque surface
 (`color-mix(in oklab, colour N%, var(--f5-surface-1))`), never the colour at
 low alpha. Only glass (the neutral blurred body) is translucent.
 
+**Widget bands (Andrew).** Besides the title space on top, a widget's shell can
+reserve space on the left (`.f5-widget__start`), right (`.f5-widget__end`) and
+bottom (`.f5-widget__foot`) for text, images or controls. Size a band with
+`--f5-band` (width for start/end, min-height for the foot) or the presets
+`.f5-band--sm / --md / --lg` (tokens `--f5-widget-band-*`, `--f5-widget-foot-*`);
+left unset it fits its content. Text bands breathe like the title
+(`--f5-widget-band-gap`, 16px plus the shell gap); the foot mirrors the head
+and lines up with the inset's content. `.f5-band--media` fills a band with an
+image whose radius is r − p, so it is concentric with the shell, and sits one
+shell gap from the inset. On phones (≤ 640px) side bands stack above and
+below the inset.
+
+```html
+<section class="f5-widget">
+  <div class="f5-widget__start f5-band--media f5-band--md"><img src="…" alt=""></div>
+  <div class="f5-widget__body">…</div>
+  <footer class="f5-widget__foot"><span>Source: Stripe</span><span>2 min ago</span></footer>
+</section>
+```
+

@@ -138,6 +138,99 @@
 .f5-widget--flush > .f5-widget__head .f5-widget__actions { margin: 0; align-self: center; }
 .f5-widget--flush > .f5-widget__body { --f5-body-p: 0px; padding: 0; background: transparent; box-shadow: none; }
 
+/* Bands: extra shell space around the inset, like the title space but on the
+   other sides. A widget can hold any of:
+     .f5-widget__start  left band  (text, an image, a stat, controls)
+     .f5-widget__end    right band
+     .f5-widget__foot   bottom band (notes, sources, a timestamp, actions)
+   Their size is set with --f5-band (width for start/end, min-height for the
+   foot), or the presets --sm / --md / --lg; left unset, a band fits its
+   content. Text bands get the same breathing room as the title; --media
+   bands are filled edge to edge by an image whose corners are concentric
+   with the shell (radius = r - p, the same as the inset). */
+.f5-widget:has(> .f5-widget__start, > .f5-widget__end, > .f5-widget__foot) {
+  display: grid;
+  grid-template:
+    "head  head head" auto
+    "start body end"  1fr
+    "foot  foot foot" auto
+    / auto minmax(0, 1fr) auto;
+  gap: 0;
+}
+.f5-widget:has(> .f5-widget__start, > .f5-widget__end, > .f5-widget__foot) > .f5-widget__head { grid-area: head; margin-block-end: var(--f5-p); }
+.f5-widget:has(> .f5-widget__start, > .f5-widget__end, > .f5-widget__foot) > .f5-widget__body { grid-area: body; }
+
+.f5-widget__start, .f5-widget__end, .f5-widget__foot {
+  --f5-band-gap: var(--f5-widget-band-gap, 16px);   /* breathing room, like the title's */
+  display: flex;
+  flex-direction: column;
+  gap: var(--f5-space-2, 8px);
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--f5-text-2, #a3a3ab);
+  font-size: var(--f5-fs-sm, 15px);
+}
+.f5-widget__start, .f5-widget__end {
+  width: var(--f5-band, auto);
+  padding-block: var(--f5-band-gap);
+}
+.f5-widget__start { grid-area: start; padding-inline: var(--f5-band-gap) calc(var(--f5-band-gap) + var(--f5-p)); }
+.f5-widget__end   { grid-area: end;   padding-inline: calc(var(--f5-band-gap) + var(--f5-p)) var(--f5-band-gap); }
+/* the foot mirrors the head: its text lines up with the inset's content,
+   with the head's spacing turned upside down */
+.f5-widget__foot {
+  grid-area: foot;
+  min-height: var(--f5-band, auto);
+  padding-block: calc(var(--f5-head-pb, 14px) + var(--f5-p)) var(--f5-widget-head-pt, 16px);
+  padding-inline: var(--f5-widget-body-p, 24px);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--f5-space-4, 16px);
+}
+.f5-widget__foot { --f5-head-pb: var(--f5-widget-head-pb, 14px); }
+.f5-widget .f5-widget .f5-widget__foot { padding-block: calc(10px + var(--f5-p)) 12px; padding-inline: var(--f5-space-4, 16px); }
+.f5-widget .f5-widget :is(.f5-widget__start, .f5-widget__end) { --f5-band-gap: 12px; }
+
+/* size presets */
+:is(.f5-widget__start, .f5-widget__end).f5-band--sm { --f5-band: var(--f5-widget-band-sm, 144px); }
+:is(.f5-widget__start, .f5-widget__end).f5-band--md { --f5-band: var(--f5-widget-band-md, 200px); }
+:is(.f5-widget__start, .f5-widget__end).f5-band--lg { --f5-band: var(--f5-widget-band-lg, 280px); }
+.f5-widget__foot.f5-band--sm { --f5-band: var(--f5-widget-foot-sm, 56px); }
+.f5-widget__foot.f5-band--md { --f5-band: var(--f5-widget-foot-md, 96px); }
+.f5-widget__foot.f5-band--lg { --f5-band: var(--f5-widget-foot-lg, 160px); }
+
+/* media bands: the image fills the band, separated from the inset by the
+   shell gap p, its corners concentric with the shell */
+.f5-band--media { padding: 0; }
+.f5-widget__start.f5-band--media { margin-inline-end: var(--f5-p); }
+.f5-widget__end.f5-band--media   { margin-inline-start: var(--f5-p); }
+.f5-widget__foot.f5-band--media  { margin-block-start: var(--f5-p); }
+.f5-band--media > :is(img, video, picture, svg, canvas, .f5-media) {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: var(--f5-inner-r);
+}
+.f5-band--media > picture > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* phones: side bands stack above and below the inset */
+@media (max-width: 640px) {
+  .f5-widget:has(> .f5-widget__start, > .f5-widget__end, > .f5-widget__foot) {
+    grid-template: "head" auto "start" auto "body" 1fr "end" auto "foot" auto / minmax(0, 1fr);
+  }
+  .f5-widget__start, .f5-widget__end { width: auto; padding-inline: var(--f5-widget-body-p, 24px); }
+  .f5-widget__start { padding-block: 0 calc(var(--f5-band-gap) + var(--f5-p)); }
+  .f5-widget__end { padding-block: calc(var(--f5-band-gap) + var(--f5-p)) var(--f5-band-gap); }
+  .f5-widget__start.f5-band--media, .f5-widget__end.f5-band--media { height: var(--f5-widget-media-h, 160px); margin-inline: 0; padding: 0; }
+  .f5-widget__start.f5-band--media { margin-block-end: var(--f5-p); }
+  .f5-widget__end.f5-band--media { margin-block-start: var(--f5-p); }
+}
+
 /* --accent: the one widget that wants attention */
 .f5-widget--accent {
   background: var(--f5-accent, #ff6b1a);
