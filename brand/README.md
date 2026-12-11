@@ -1,13 +1,17 @@
 # Framework5 logo concepts
 
-Three directions, each in three variants and three accent themes. Open
-`preview.html` in a browser, or see `preview.png`.
+Six directions, each in three variants and three accent themes. Round 1 (A to C) is in
+`preview.html` / `preview.png`; the geometric round (D to F) is in
+`preview-geometric.html` / `preview-geometric.png`.
 
 | Concept | Idea |
 | --- | --- |
 | **A · Carve** | An F built from pills. The middle arm is carved around an accent circle, the same notch as the framework's buttons. |
 | **B · Monogram** | A 5 whose top half is an F: white F, accent bowl, split by a small gap. |
 | **C · Concentric** | Ring, gap, tile, each radius the outer one minus the gap. The 5 is cut out of the accent tile. |
+| **D · Grid** | A 5 on a 3 × 5 grid of squares and quarter discs; the cells that also spell an F are white, the bowl is the accent. |
+| **E · Facet** | The grid 5 cut with 45° facets instead of curves. |
+| **F · Ligature** | F and 5 as one block sharing the top bar; white F, accent 5. |
 
 Files: `logos/<concept>/<concept>-<variant>-<theme>.svg`
 
