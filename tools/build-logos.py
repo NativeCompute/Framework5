@@ -194,10 +194,102 @@ def word_concentric(accent, size, uid="c"):
     return body, defs, px + pw, ch
 
 
+# ---- geometric round: flat cells on a grid (squares + quarter discs) -----
+
+
+def qdisc(x, y, u, corner):
+    """Quarter disc filling the u x u cell at (x, y). `corner` (tl, tr, bl,
+    br) is where its centre sits; the curve faces the opposite corner."""
+    cx = x + (u if corner[1] == "r" else 0)
+    cy = y + (u if corner[0] == "b" else 0)
+    sx = -1 if corner[1] == "r" else 1
+    sy = -1 if corner[0] == "b" else 1
+    p1 = (cx + sx * u, cy)
+    p2 = (cx, cy + sy * u)
+    cross = (p1[0] - cx) * (p2[1] - cy) - (p1[1] - cy) * (p2[0] - cx)
+    sweep = 1 if cross > 0 else 0
+    return f"M{cx} {cy}L{p1[0]} {p1[1]}A{u} {u} 0 0 {sweep} {p2[0]} {p2[1]}Z"
+
+
+def cells(spec, u, ox, oy):
+    """spec: list of (col, row, kind) with kind 'sq' or a qdisc corner.
+    Squares are padded by a hair so neighbours fuse without seams."""
+    out = []
+    for c, r, k in spec:
+        x, y = ox + c * u, oy + r * u
+        if k == "sq":
+            out.append(f"M{x} {y}h{u}v{u}h{-u}Z")
+        else:
+            out.append(qdisc(x, y, u, k))
+    return "".join(out)
+
+
+def mark_grid(accent):
+    """Concept D: a 5 on a 3 x 5 grid of squares and quarter discs. The cells
+    that also spell an F (top bar, stem, middle arm) are white; the bowl that
+    turns the F into a 5 is the accent."""
+    u, ox, oy = 18, 23, 5
+    f = [(0, 0, "sq"), (1, 0, "sq"), (2, 0, "sq"),
+         (0, 1, "sq"), (0, 2, "sq"), (1, 2, "sq")]
+    five = [(2, 2, "bl"), (2, 3, "sq"), (2, 4, "tl"), (1, 4, "sq"), (0, 4, "tr")]
+    return (f'<path fill="{TEXT}" shape-rendering="geometricPrecision" d="{cells(f, u, ox, oy)}"/>'
+            f'<path fill="{accent}" d="{cells(five, u, ox, oy)}"/>'), ""
+
+
+def mark_ligature(accent):
+    """Concept E: F and 5 as one ligature on a 6 x 5 grid. They share the top
+    bar; the F is white, the 5 that hangs off the same bar is the accent."""
+    u, ox, oy = 16, 2, 10
+    f = [(c, 0, "sq") for c in range(3)] + [(0, r, "sq") for r in (1, 2, 3, 4)] + [(1, 2, "sq")]
+    five = ([(3, 0, "sq"), (4, 0, "sq"), (5, 0, "sq"), (3, 1, "sq"), (3, 2, "sq"),
+             (4, 2, "sq"), (5, 2, "bl"), (5, 3, "sq"), (5, 4, "tl"), (4, 4, "sq"), (3, 4, "tr")])
+    return (f'<path fill="{TEXT}" d="{cells(f, u, ox, oy)}"/>'
+            f'<path fill="{accent}" d="{cells(five, u, ox, oy)}"/>'), ""
+
+
+def tri(x, y, u, corner):
+    """Right triangle filling half the u x u cell, right angle at `corner`:
+    the faceted twin of qdisc."""
+    pts = {"tl": (x, y), "tr": (x + u, y), "bl": (x, y + u), "br": (x + u, y + u)}
+    c = pts[corner]
+    nx = pts[corner[0] + ("l" if corner[1] == "r" else "r")]
+    ny = pts[("t" if corner[0] == "b" else "b") + corner[1]]
+    return f"M{c[0]} {c[1]}L{nx[0]} {nx[1]}L{ny[0]} {ny[1]}Z"
+
+
+def mark_facet(accent):
+    """Concept F: the grid 5 cut with 45-degree facets instead of curves.
+    Same cells and colour split as D, so the two can be compared directly."""
+    u, ox, oy = 18, 23, 5
+
+    def draw(spec):
+        out = []
+        for c, r, k in spec:
+            x, y = ox + c * u, oy + r * u
+            out.append(f"M{x} {y}h{u}v{u}h{-u}Z" if k == "sq" else tri(x, y, u, k))
+        return "".join(out)
+
+    f = [(0, 0, "sq"), (1, 0, "sq"), (2, 0, "bl"),
+         (0, 1, "sq"), (0, 2, "sq"), (1, 2, "sq")]
+    five = [(2, 2, "bl"), (2, 3, "sq"), (2, 4, "tl"), (1, 4, "sq"), (0, 4, "tr")]
+    return (f'<path fill="{TEXT}" d="{draw(f)}"/>'
+            f'<path fill="{accent}" d="{draw(five)}"/>'), ""
+
+
+def word_geo(accent, size):
+    """Wordmark for the geometric round: bold, tight, accent 5."""
+    g, w = shape("Framework5", 700, size, -0.02)
+    body = "".join(f'<path fill="{accent if c == "5" else TEXT}" d="{d}"/>' for c, d in g)
+    return body, "", w, cap_height(700) * size
+
+
 CONCEPTS = {
     "carve": (mark_carve, word_carve),
     "monogram": (mark_monogram, word_monogram),
     "concentric": (mark_concentric, word_concentric),
+    "grid": (mark_grid, word_geo),
+    "ligature": (mark_ligature, word_geo),
+    "facet": (mark_facet, word_geo),
 }
 
 # ---------------------------------------------------------------- output ---
