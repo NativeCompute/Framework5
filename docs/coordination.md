@@ -85,3 +85,9 @@ others' entries. Format: `- [agent] decision / question / answer`.
 ## Lead (round 2, Andrew's feedback)
 - [lead] HEADLESS: no top bar anywhere. `.f5-topbar` is renamed `.f5-actionbar` and now docks at the bottom (sticky, above the navbar). Toasts moved to the bottom, above the navbar. New token `--f5-navbar-h: 64px`.
 - [lead] SPACE TO BREATHE: widget head now has 16px top / 14px bottom padding and 24px inline start (lines up with body content). Head actions keep their concentric spot via negative margin. Tokens `--f5-widget-head-pt/pb`.
+
+## Lead (round 3, Andrew's feedback)
+- [lead] CONTINUITY rule added (SPEC + principles): reuse/adapt an existing style before inventing one.
+- [lead] Navbar current item is now a solid accent fill (icon in --f5-on-accent).
+- [lead] Tabs are now a pill track like segmented/navbar; selected tab = solid surface-3 fill. `.f5-tabs--block` stretches it.
+- [lead] Toast height is fixed to icon (44) + 2 x 6px; subtext is one 12px line, both ellipsized.

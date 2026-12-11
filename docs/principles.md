@@ -17,6 +17,12 @@ suggestions. Break one only on purpose, and write down why.
   16px above and 14px below. Stay on the 4/8px scale. *(Aesthetic-Usability,
   Law of Proximity, Cognitive Load)*
 - **Concentric corners.** Inner radius = outer radius minus the gap.
+- **Continuity.** If an element has already been styled (a switch, a list, a
+  pill selector), reuse or adapt that style everywhere it appears. Tabs,
+  segmented controls and the navbar share one pill-track look; the selected
+  item is always a solid fill. *(Jakob's Law, Law of Similarity, Mental Model)*
+- **Compact notifications.** A toast is no taller than its icon circle: a
+  title and at most one short, small line.
 
 ## 1. Focus: one thing per view
 
@@ -216,6 +222,7 @@ Tick every line for each mockup or new component.
 - [ ] Nothing pinned to the top of the page; the bottom navbar is the only nav.
 - [ ] Nothing looks squashed: titles, labels and text all have air around them.
 - [ ] Every nested corner is concentric.
+- [ ] Nothing has a one-off style when an existing component already covers it.
 
 **Last pass**
 - [ ] Removed everything that does not serve the task.

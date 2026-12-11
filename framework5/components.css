@@ -374,12 +374,13 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 /* current page: accent, sparingly */
 .f5-navbar__item[aria-current="page"],
 .f5-navbar__item[aria-current="true"] {
-  color: var(--f5-accent, #ff6b1a);
-  background: var(--f5-accent-soft, rgba(255,107,26,.14));
+  color: var(--f5-on-accent, #111113);
+  background: var(--f5-accent, #ff6b1a);       /* solid fill: the current page */
 }
 .f5-navbar__item[aria-current]:hover,
 .f5-navbar__item[aria-current]:focus-visible {
-  background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 22%, transparent);
+  color: var(--f5-on-accent, #111113);
+  background: var(--f5-accent-2, #ff8a47);
 }
 
 /* label: always in the a11y tree (opacity, never display/visibility) */
@@ -898,24 +899,36 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-steps > li[aria-current] { background: var(--f5-accent, #ff6b1a); }
 
 /* ==========================================================================
-   12. Tabs — underline indicator, text tabs
+   12. Tabs — a long pill, same language as the navbar and segmented control
+   (continuity): pill track, pill items, the selected tab is a solid fill.
+   Track radius = item/2 + p, so item pills are concentric with the track.
    ========================================================================== */
 .f5-tabs {
+  --item: 48px;
+  --p: 6px;
   display: flex;
-  gap: var(--f5-space-1, 4px);
-  border-bottom: 1px solid var(--f5-line, rgba(255,255,255,.07));
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: var(--p);
+  border-radius: calc(var(--item) / 2 + var(--p));
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
   overflow-x: auto;
   scrollbar-width: none;
 }
+.f5-tabs--block { width: 100%; }
+.f5-tabs--block .f5-tab { flex: 1; justify-content: center; }
 .f5-tab {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 52px;
-  padding: 0 16px;
+  flex: none;
+  height: var(--item);
+  padding: 0 20px;
   border: 0;
-  border-radius: 14px 14px 0 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--f5-text-2, #a3a3ab);
   font: inherit;
@@ -924,23 +937,16 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--f5-dur-fast, 120ms) var(--f5-ease, ease), background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+  transition: color var(--f5-dur-fast, 120ms) var(--f5-ease, ease), background var(--f5-dur, 200ms) var(--f5-ease, ease);
 }
 .f5-tab .f5-icon { font-size: 22px; }
 .f5-tab .f5-badge { margin-inline-start: 2px; }
-.f5-tab::after {
-  content: "";
-  position: absolute;
-  left: 16px; right: 16px; bottom: -1px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--f5-text, #f4f4f5);
-  scale: 0 1;
-  transition: scale var(--f5-dur, 200ms) var(--f5-ease, ease);
+.f5-tab:hover { color: var(--f5-text, #f4f4f5); background: rgba(255,255,255,.05); }
+.f5-tab[aria-selected="true"], .f5-tab[aria-current="page"], .f5-tab.is-active {
+  color: var(--f5-text, #f4f4f5);
+  background: var(--f5-surface-3, #333338);
+  box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
 }
-.f5-tab:hover { color: var(--f5-text, #f4f4f5); background: rgba(255,255,255,.03); }
-.f5-tab[aria-selected="true"], .f5-tab[aria-current="page"], .f5-tab.is-active { color: var(--f5-text, #f4f4f5); }
-.f5-tab[aria-selected="true"]::after, .f5-tab[aria-current="page"]::after, .f5-tab.is-active::after { scale: 1 1; }
 .f5-tab:focus-visible { outline-offset: -3px; }
 .f5-tabpanel { padding-top: var(--f5-space-5, 24px); }
 .f5-tabpanel[hidden] { display: none; }
@@ -963,14 +969,14 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 .f5-toast-region > * { pointer-events: auto; }
 .f5-toast {
-  --p: 8px;
-  --icon: 40px;
+  --p: 6px;
+  --icon: 44px;
   display: flex;
   align-items: center;
   gap: var(--f5-space-3, 12px);
-  width: 100%;
-  max-width: 480px;
-  min-height: calc(var(--icon) + 2 * var(--p));
+  width: fit-content;
+  max-width: 100%;
+  height: calc(var(--icon) + 2 * var(--p));   /* never taller than the icon circle */
   padding: var(--p) var(--p) var(--p) var(--p);
   border-radius: calc(var(--icon) / 2 + var(--p));
   background: var(--f5-glass-bg, rgba(28,28,32,.55));
@@ -985,15 +991,16 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   width: var(--icon); height: var(--icon); border-radius: 50%;
   background: var(--f5-surface-3, #333338);
   color: var(--f5-text, #f4f4f5);
-  align-self: flex-start;
 }
 .f5-toast__icon .f5-icon { font-size: 22px; }
-.f5-toast__body { flex: 1; min-width: 0; padding-block: 6px; line-height: 1.35; }
-.f5-toast__title { display: block; font-weight: 700; font-size: var(--f5-fs-sm, 16px); }
-.f5-toast__text { display: block; font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); }
-.f5-toast > .f5-btn { --h: 40px; align-self: flex-start; }
+/* Title + optional one-line note, both sized to fit inside the icon's height. */
+.f5-toast__body { flex: 1; min-width: 0; padding-inline-end: 4px; line-height: 1.2; }
+.f5-toast__title, .f5-toast__text { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f5-toast__title { font-weight: 700; font-size: var(--f5-fs-sm, 16px); }
+.f5-toast__text { margin-top: 1px; font-family: var(--f5-font-ui, inherit); font-size: 12px; color: var(--f5-text-2, #a3a3ab); }
+.f5-toast > .f5-btn { --h: var(--icon); }
 .f5-toast__close {
-  display: grid; place-items: center; flex: none; align-self: flex-start;
+  display: grid; place-items: center; flex: none;
   width: var(--icon); height: var(--icon);
   border: 0; border-radius: 50%; background: transparent; color: var(--f5-text-2, #a3a3ab); cursor: pointer;
   transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
@@ -1003,7 +1010,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-toast--danger .f5-toast__icon { background: color-mix(in oklab, var(--f5-danger, #e5484d) 24%, transparent); color: color-mix(in oklab, var(--f5-danger, #e5484d) 75%, #fff); }
 .f5-toast--accent .f5-toast__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
 .f5-toast--static { animation: none; }
-@keyframes f5-toast-in { from { opacity: 0; translate: 0 -8px; scale: .98; } }
+@keyframes f5-toast-in { from { opacity: 0; translate: 0 8px; scale: .98; } }
 
 /* ==========================================================================
    14. Modal / sheet (glass)
@@ -1227,7 +1234,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   .f5-btn, .f5-btn__icon, .f5-btn__icon .f5-icon,
   .f5-navbar, .f5-navbar__item, .f5-navbar__item .f5-icon, .f5-navbar__label,
   .f5-switch, .f5-switch::before, .f5-check::after, .f5-radio::after,
-  .f5-segmented__item, .f5-tab::after, .f5-progress__fill, .f5-tooltip {
+  .f5-segmented__item, .f5-tab, .f5-progress__fill, .f5-tooltip {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
