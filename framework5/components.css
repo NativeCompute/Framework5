@@ -644,9 +644,9 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-segmented__item[aria-pressed="true"],
 .f5-segmented__item[aria-selected="true"],
 .f5-segmented__item.is-active {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
-  box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  /* continuity: selected = solid accent, same as the navbar's current item */
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #111113);
 }
 .f5-segmented__item:has(> input:focus-visible) { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 1px; }
 .f5-segmented--sm { --h: 40px; }
@@ -900,7 +900,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 
 /* ==========================================================================
    12. Tabs — a long pill, same language as the navbar and segmented control
-   (continuity): pill track, pill items, the selected tab is a solid fill.
+   (continuity): pill track, pill items, the selected tab is solid accent.
    Track radius = item/2 + p, so item pills are concentric with the track.
    ========================================================================== */
 .f5-tabs {
@@ -943,9 +943,13 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-tab .f5-badge { margin-inline-start: 2px; }
 .f5-tab:hover { color: var(--f5-text, #f4f4f5); background: rgba(255,255,255,.05); }
 .f5-tab[aria-selected="true"], .f5-tab[aria-current="page"], .f5-tab.is-active {
-  color: var(--f5-text, #f4f4f5);
-  background: var(--f5-surface-3, #333338);
-  box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  /* continuity: selected = solid accent, same as the navbar's current item */
+  color: var(--f5-on-accent, #111113);
+  background: var(--f5-accent, #ff6b1a);
+}
+.f5-tab:is([aria-selected="true"], [aria-current="page"], .is-active) .f5-badge {
+  background: color-mix(in oklab, var(--f5-on-accent, #111113) 18%, transparent);
+  color: var(--f5-on-accent, #111113);
 }
 .f5-tab:focus-visible { outline-offset: -3px; }
 .f5-tabpanel { padding-top: var(--f5-space-5, 24px); }

@@ -91,3 +91,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [lead] Navbar current item is now a solid accent fill (icon in --f5-on-accent).
 - [lead] Tabs are now a pill track like segmented/navbar; selected tab = solid surface-3 fill. `.f5-tabs--block` stretches it.
 - [lead] Toast height is fixed to icon (44) + 2 x 6px; subtext is one 12px line, both ellipsized.
+- [lead] (round 4) Selected states are solid accent everywhere: navbar current item, selected tab, selected segment. One-accent rule now counts actions only.

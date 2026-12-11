@@ -20,15 +20,16 @@ suggestions. Break one only on purpose, and write down why.
 - **Continuity.** If an element has already been styled (a switch, a list, a
   pill selector), reuse or adapt that style everywhere it appears. Tabs,
   segmented controls and the navbar share one pill-track look; the selected
-  item is always a solid fill. *(Jakob's Law, Law of Similarity, Mental Model)*
+  item is always a solid accent fill. *(Jakob's Law, Law of Similarity, Mental Model)*
 - **Compact notifications.** A toast is no taller than its icon circle: a
   title and at most one short, small line.
 
 ## 1. Focus: one thing per view
 
-1. **One accent element per view.** At most one accent-filled element (one
-   `--primary` button or one `--accent` widget) on screen at a time, plus the
-   navbar's current-item marker. Accent is never decoration. *(Von Restorff,
+1. **One accent action per view.** At most one accent-filled action (one
+   `--primary` button or one `--accent` widget) on screen at a time. Selected
+   states (navbar current page, selected tab, selected segment) also use solid
+   accent, because they mark "you are here". Accent is never decoration. *(Von Restorff,
    Selective Attention)*
 2. **Not by color alone.** The focal element also differs by icon, size,
    position or weight, so it still stands out for color-blind users. *(Von
