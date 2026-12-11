@@ -1,0 +1,1230 @@
+/* ==========================================================================
+   Framework5 — components.css
+   Every component in docs/SPEC.md. Plain CSS, no build step.
+   Tokens come from tokens.css; fallbacks here keep things legible if a
+   token is missing. Concentric corners everywhere: inner radius =
+   outer radius − gap (see SPEC "Global rule: concentric corners").
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Shared bits
+   -------------------------------------------------------------------------- */
+:where(.f5-btn, .f5-navbar__item, .f5-segmented__item, .f5-tab, .f5-chip,
+       .f5-list__item, .f5-input, .f5-textarea, .f5-select, .f5-switch,
+       .f5-check, .f5-radio) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One focus language: accent ring with a dark gap, follows border-radius. */
+:where(.f5-btn, .f5-navbar__item, .f5-segmented__item, .f5-tab, .f5-chip,
+       .f5-list__item, .f5-switch, .f5-check, .f5-radio, .f5-widget,
+       .f5-toast__close):focus-visible {
+  outline: 2px solid var(--f5-accent, #ff6b1a);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   1. Widget
+   Shell (surface-1) + indented darker body (surface-inset).
+   Concentric chain, cycle-free because names alternate by element:
+     .f5-widget        sets --f5-r / --f5-p, exposes --f5-inner-r
+     .f5-widget__body  reads --f5-inner-r, sets --f5-body-r / --f5-body-p,
+                       exposes --f5-child-r to whatever sits inside it
+     nested .f5-widget reads --f5-child-r as its own --f5-r
+   ========================================================================== */
+.f5-widget {
+  --f5-r: var(--f5-child-r, var(--f5-widget-r, 32px));
+  --f5-p: var(--f5-widget-p, 8px);
+  --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--f5-p);
+  min-width: 0;
+  padding: var(--f5-p);
+  border-radius: var(--f5-r);
+  background: var(--f5-surface-1, #1a1a1d);
+  /* hairline drawn as inset shadow so it never shifts the padding box
+     (a real border would break the r − p arithmetic by 1px) */
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  color: var(--f5-text, #f4f4f5);
+}
+
+.f5-widget__head {
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-3, 12px);
+  min-height: 48px;               /* = default button height, see actions */
+  padding-inline: var(--f5-space-4, 16px) 0;
+}
+.f5-widget__head:not(:has(.f5-widget__actions)) { padding-inline-end: var(--f5-space-4, 16px); }
+
+.f5-widget__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--f5-fs-lg, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.f5-widget__title .f5-icon { vertical-align: -0.15em; margin-inline-end: 6px; color: var(--f5-text-2, #a3a3ab); }
+.f5-widget__subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--f5-fs-sm, 15px);
+  font-weight: 500;
+  color: var(--f5-text-2, #a3a3ab);
+  letter-spacing: 0;
+}
+
+.f5-widget__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-2, 8px);
+  margin-inline-start: auto;
+  align-self: flex-start;
+}
+/* A 48px pill at gap p from the shell edge has radius 24 = 32 − 8:
+   concentric with the shell corner. Smaller buttons sit 4px further in
+   (gap 12, radius 20 = 32 − 12) so they stay concentric too. */
+.f5-widget__actions:has(.f5-btn--sm) { margin: 4px 4px 0 0; }
+
+.f5-widget__body {
+  --f5-body-r: var(--f5-inner-r);
+  --f5-body-p: var(--f5-widget-body-p, var(--f5-space-5, 24px));
+  --f5-child-r: max(calc(var(--f5-body-r) - var(--f5-body-p)), 0px);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: var(--f5-body-p);
+  border-radius: var(--f5-body-r);
+  background: var(--f5-surface-inset, #121214);
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25);
+}
+/* Holding nested shapes? Use the shell gap so nested corners keep a
+   healthy radius (24 − 8 = 16). Automatic for direct child widgets. */
+.f5-widget__body--tight,
+.f5-widget__body:has(> .f5-widget, > .f5-grid > .f5-widget, > .f5-row > .f5-widget) {
+  --f5-body-p: var(--f5-p);
+}
+.f5-widget__body--tight > .f5-grid,
+.f5-widget__body:has(> .f5-grid > .f5-widget) > .f5-grid { gap: var(--f5-p); }
+
+/* Nested widgets: smaller gap so the chain lasts a few levels. */
+.f5-widget .f5-widget { --f5-p: var(--f5-widget-p-nested, 6px); }
+.f5-widget .f5-widget .f5-widget__head { min-height: 40px; padding-inline-start: var(--f5-space-3, 12px); }
+.f5-widget .f5-widget .f5-widget__title { font-size: var(--f5-fs-md, 18px); }
+.f5-widget .f5-widget .f5-widget__body { --f5-body-p: var(--f5-space-4, 16px); }
+
+/* --flush: no inset, content directly on the shell. A __body is optional;
+   when present it is transparent with no padding, so nested shapes get
+   radius r − 24 (shell padding). */
+.f5-widget--flush {
+  --f5-p: var(--f5-space-5, 24px);
+  gap: var(--f5-space-4, 16px);
+}
+.f5-widget .f5-widget--flush { --f5-p: var(--f5-space-4, 16px); }
+.f5-widget .f5-widget--flush > .f5-widget__head { padding-inline: 0; }
+.f5-widget--flush > .f5-widget__head { padding-inline: 0; min-height: 0; }
+.f5-widget--flush > .f5-widget__head .f5-widget__actions { margin: 0; align-self: center; }
+.f5-widget--flush > .f5-widget__body { --f5-body-p: 0px; padding: 0; background: transparent; box-shadow: none; }
+
+/* --accent: the one widget that wants attention */
+.f5-widget--accent {
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #160b04);
+  box-shadow: none;
+}
+.f5-widget--accent .f5-widget__subtitle,
+.f5-widget--accent .f5-widget__title .f5-icon { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 70%, transparent); }
+.f5-widget--accent > .f5-widget__body {
+  background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 82%, #000);
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.18);
+  color: var(--f5-on-accent, #160b04);
+}
+.f5-widget--accent .f5-muted, .f5-widget--accent .f5-stat__label { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 72%, transparent); }
+
+/* buttons on an accent shell: translucent ink instead of grey surfaces */
+.f5-widget--accent .f5-btn:not(.f5-btn--primary) {
+  --body: color-mix(in oklab, var(--f5-on-accent, #111113) 12%, transparent);
+  --circle: color-mix(in oklab, var(--f5-on-accent, #111113) 16%, transparent);
+  --ink: var(--f5-on-accent, #111113);
+  --circle-ink: var(--f5-on-accent, #111113);
+  box-shadow: none;
+}
+
+/* --glass: floating over imagery or color */
+.f5-widget--glass {
+  background: var(--f5-glass-bg, rgba(28,28,32,.55));
+  -webkit-backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  box-shadow: inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)),
+              var(--f5-shadow-float, 0 18px 50px -12px rgba(0,0,0,.6));
+}
+.f5-widget--glass > .f5-widget__body {
+  background: rgba(0,0,0,.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* Interactive widget (a whole card is a link) */
+a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms) var(--f5-ease, ease); }
+a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d) 85%, #fff); }
+
+/* ==========================================================================
+   2. Button
+   Pill of height h with an icon circle inset by p: circle diameter h − 2p,
+   so it shares the pill's corner pivot automatically.
+   ========================================================================== */
+.f5-btn {
+  --h: 48px;
+  --p: 4px;
+  --body: var(--f5-surface-2, #26262a);
+  --circle: var(--f5-surface-3, #333338);
+  --ink: var(--f5-text, #f4f4f5);
+  --circle-ink: var(--f5-text, #f4f4f5);
+  --pad-label: 22px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--h);
+  min-width: var(--h);
+  padding: 0 var(--pad-label);
+  border: 0;
+  border-radius: 999px;
+  background: var(--body);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--f5-fs-sm, 16px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    transform var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+/* hit area never under 44px (Fitts) even for --sm */
+.f5-btn::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--h) - 44px) / 2));
+  border-radius: inherit;
+}
+.f5-btn:has(> .f5-btn__icon) { padding-inline: var(--p) var(--pad-label); }
+.f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; }
+
+.f5-btn__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--h) - 2 * var(--p));
+  height: calc(var(--h) - 2 * var(--p));
+  border-radius: 50%;
+  background: var(--circle);
+  color: var(--circle-ink);
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    transform var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-btn__icon .f5-icon { font-size: calc((var(--h) - 2 * var(--p)) * 0.55); transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease); }
+.f5-btn__label { padding-block: 2px; }
+
+/* hover: body lifts a touch, circle brightens, icon nudges toward the label's direction */
+.f5-btn:hover { background: color-mix(in oklab, var(--body) 92%, #fff); }
+.f5-btn:hover .f5-btn__icon { background: color-mix(in oklab, var(--circle) 86%, #fff); }
+.f5-btn:hover .f5-btn__icon .f5-icon { transform: translateX(2px); }
+.f5-btn--icon-end:hover .f5-btn__icon .f5-icon { transform: translateX(2px); }
+.f5-btn:active { transform: scale(.97); }
+.f5-btn:active .f5-btn__icon { transform: scale(.94); }
+
+.f5-btn:disabled, .f5-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .42;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Variants */
+.f5-btn--primary {
+  --body: var(--f5-accent, #ff6b1a);
+  --circle: var(--f5-accent-2, #ff8a47);
+  --ink: var(--f5-on-accent, #160b04);
+  --circle-ink: var(--f5-on-accent, #160b04);
+  box-shadow: none;
+}
+.f5-btn--primary:hover { background: color-mix(in oklab, var(--body) 90%, #fff); }
+.f5-btn--primary:hover .f5-btn__icon { background: color-mix(in oklab, var(--circle) 80%, #fff); }
+
+.f5-btn--ghost {
+  --body: transparent;
+  --circle: var(--f5-surface-2, #26262a);
+  box-shadow: none;
+}
+.f5-btn--ghost:hover { background: rgba(255,255,255,.05); }
+.f5-btn--ghost:hover .f5-btn__icon { background: var(--f5-surface-3, #333338); }
+
+.f5-btn--danger {
+  --body: color-mix(in oklab, var(--f5-danger, #e5484d) 20%, var(--f5-surface-2, #26262a));
+  --circle: color-mix(in oklab, var(--f5-danger, #e5484d) 38%, var(--f5-surface-2, #26262a));
+  --ink: color-mix(in oklab, var(--f5-danger, #e5484d) 35%, #fff);
+  --circle-ink: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent);
+}
+
+/* Sizes (radius stays h/2, circle stays h − 2p: always concentric) */
+.f5-btn--sm { --h: 40px; --p: 4px; --pad-label: 16px; font-size: var(--f5-fs-xs, 14px); gap: 8px; }
+.f5-btn--lg { --h: 60px; --p: 6px; --pad-label: 28px; font-size: var(--f5-fs-md, 18px); gap: 12px; }
+
+/* Icon-only: just the circle (needs aria-label) */
+.f5-btn--icon { padding: var(--p); width: var(--h); }
+.f5-btn--icon:has(> .f5-btn__icon) { padding: var(--p); }
+.f5-btn--icon:hover .f5-btn__icon .f5-icon { transform: none; }
+/* Icon-only, quiet: no ring, the circle is the button */
+.f5-btn--icon.f5-btn--ghost { --circle: transparent; }
+.f5-btn--icon.f5-btn--ghost:hover .f5-btn__icon { background: var(--f5-surface-2, #26262a); }
+
+.f5-btn--block { display: flex; width: 100%; }
+.f5-btn--block:has(> .f5-btn__icon) .f5-btn__label { flex: 1; text-align: center; padding-inline-end: calc(var(--h) - 2 * var(--p) - var(--pad-label) + var(--p)); }
+
+.f5-btn-group { display: inline-flex; flex-wrap: wrap; gap: var(--f5-space-2, 8px); align-items: center; }
+
+/* ==========================================================================
+   3. Floating navbar
+   Fixed, bottom-anchored glass pill. It grows by adding padding at the top
+   only, so the bottom edge never moves (it is pinned with `bottom`).
+   The hovered/focused item's label fades into that new top strip.
+   Radii: bar r = item/2 + p, item highlight = item/2 → concentric, and the
+   bar keeps the same r when it becomes a rounded rectangle.
+   ========================================================================== */
+.f5-navbar {
+  --item: 52px;
+  --p: 6px;
+  --strip: 30px;                       /* height of the label strip */
+  --r: calc(var(--item) / 2 + var(--p));
+  position: fixed;
+  z-index: var(--f5-z-navbar, 60);
+  left: 50%;
+  bottom: max(var(--f5-navbar-gap, 20px), env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: calc(100vw - 2 * var(--f5-navbar-gap, 20px));
+  padding: var(--p);
+  border-radius: var(--r);
+  background: var(--f5-glass-bg, rgba(28,28,32,.55));
+  -webkit-backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  box-shadow:
+    inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)),
+    inset 0 1px 0 rgba(255,255,255,.06),
+    var(--f5-shadow-float, 0 18px 50px -12px rgba(0,0,0,.65));
+  transition: padding-top var(--f5-dur-slow, 320ms) var(--f5-ease, cubic-bezier(.2,.8,.2,1));
+}
+/* Static placement for docs/demos */
+.f5-navbar--static { position: relative; left: auto; bottom: auto; translate: none; }
+
+/* grow upward */
+.f5-navbar:has(.f5-navbar__item:hover),
+.f5-navbar:has(.f5-navbar__item:focus-visible),
+.f5-navbar.is-open {
+  padding-top: calc(var(--p) + var(--strip));
+}
+
+.f5-navbar__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--item);
+  height: var(--item);
+  border-radius: 50%;
+  color: var(--f5-text-2, #a3a3ab);
+  text-decoration: none;
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-navbar__item .f5-icon { font-size: 26px; transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease); }
+.f5-navbar__item:hover,
+.f5-navbar__item:focus-visible {
+  background: rgba(255,255,255,.08);
+  color: var(--f5-text, #f4f4f5);
+}
+.f5-navbar__item:active .f5-icon { transform: scale(.9); }
+.f5-navbar__item:focus-visible { outline-offset: -2px; }
+
+/* current page: accent, sparingly */
+.f5-navbar__item[aria-current="page"],
+.f5-navbar__item[aria-current="true"] {
+  color: var(--f5-accent, #ff6b1a);
+  background: var(--f5-accent-soft, rgba(255,107,26,.14));
+}
+.f5-navbar__item[aria-current]:hover,
+.f5-navbar__item[aria-current]:focus-visible {
+  background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 22%, transparent);
+}
+
+/* label: always in the a11y tree (opacity, never display/visibility) */
+.f5-navbar__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--p));
+  height: var(--strip);
+  display: flex;
+  align-items: center;
+  translate: -50% 6px;
+  font-family: var(--f5-font-ui, "Questrial", var(--f5-font, "Urbanist", system-ui, sans-serif));
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--f5-text, #f4f4f5);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--f5-dur, 200ms) var(--f5-ease, ease),
+    translate var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
+}
+.f5-navbar__item[aria-current] .f5-navbar__label { color: var(--f5-accent, #ff6b1a); }
+/* edge items: keep long labels inside the bar */
+.f5-navbar__item:first-child .f5-navbar__label { left: 0; translate: 0 6px; }
+.f5-navbar__item:last-child .f5-navbar__label { left: auto; right: 0; translate: 0 6px; }
+.f5-navbar__item:first-child .f5-navbar__label,
+.f5-navbar__item:last-child .f5-navbar__label { padding-inline: 6px; }
+
+.f5-navbar__item:hover .f5-navbar__label,
+.f5-navbar__item:focus-visible .f5-navbar__label,
+.f5-navbar.is-open .f5-navbar__item[aria-current] .f5-navbar__label {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 60ms, 0ms;
+}
+.f5-navbar__item:first-child:hover .f5-navbar__label,
+.f5-navbar__item:first-child:focus-visible .f5-navbar__label,
+.f5-navbar__item:last-child:hover .f5-navbar__label,
+.f5-navbar__item:last-child:focus-visible .f5-navbar__label,
+.f5-navbar.is-open .f5-navbar__item[aria-current]:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+/* While another item is hovered, hide the "always on" current label */
+.f5-navbar.is-open:has(.f5-navbar__item:not([aria-current]):hover) .f5-navbar__item[aria-current]:not(:hover) .f5-navbar__label { opacity: 0; }
+
+/* Separator between groups of items */
+.f5-navbar__sep { align-self: center; width: 1px; height: 24px; margin-inline: 4px; background: var(--f5-glass-line, rgba(255,255,255,.12)); }
+
+/* Touch screens: no hover, so show the current page's name (Jakob) */
+@media (hover: none) {
+  .f5-navbar:has(.f5-navbar__item[aria-current]) { padding-top: calc(var(--p) + var(--strip)); }
+  .f5-navbar__item[aria-current] .f5-navbar__label { opacity: 1; translate: -50% 0; }
+  .f5-navbar__item[aria-current]:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+  .f5-navbar__item:not([aria-current]):hover { background: transparent; color: var(--f5-text-2, #a3a3ab); }
+  .f5-navbar__item:not([aria-current]):hover .f5-navbar__label { opacity: 0; }
+}
+@media (max-width: 420px) {
+  .f5-navbar { --item: 48px; --p: 5px; gap: 2px; }
+}
+
+/* ==========================================================================
+   4. Forms: field, label, input, textarea, select, hint, error
+   ========================================================================== */
+.f5-field { display: flex; flex-direction: column; gap: var(--f5-space-2, 8px); min-width: 0; }
+.f5-label {
+  font-family: var(--f5-font-ui, inherit);
+  font-size: var(--f5-fs-xs, 14px);
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--f5-text-2, #a3a3ab);
+  padding-inline-start: 4px;
+}
+.f5-label__opt { color: var(--f5-text-3, #6c6c75); font-weight: 500; }
+.f5-hint, .f5-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 4px;
+  font-size: var(--f5-fs-xs, 14px);
+  line-height: 1.4;
+  color: var(--f5-text-3, #8a8a93);
+}
+.f5-error { color: color-mix(in oklab, var(--f5-danger, #e5484d) 70%, #fff); }
+.f5-error .f5-icon, .f5-hint .f5-icon { font-size: 18px; margin-top: -1px; }
+
+.f5-input, .f5-textarea, .f5-select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--f5-surface-2, #26262a);
+  color: var(--f5-text, #f4f4f5);
+  font: inherit;
+  font-size: var(--f5-fs-md, 18px);
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  transition: box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease), background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.f5-input::placeholder, .f5-textarea::placeholder { color: var(--f5-text-3, #6c6c75); }
+.f5-input:hover, .f5-textarea:hover, .f5-select:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.f5-input:focus, .f5-textarea:focus, .f5-select:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--f5-accent, #ff6b1a), 0 0 0 4px var(--f5-accent-soft, rgba(255,107,26,.14));
+}
+.f5-input[aria-invalid="true"], .f5-textarea[aria-invalid="true"], .f5-select[aria-invalid="true"],
+.f5-field--error :is(.f5-input, .f5-textarea, .f5-select) {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--f5-danger, #e5484d) 75%, transparent);
+}
+.f5-input:disabled, .f5-textarea:disabled, .f5-select:disabled { opacity: .45; cursor: not-allowed; }
+
+.f5-textarea { min-height: 128px; padding: 14px 18px; resize: vertical; line-height: 1.5; }
+
+.f5-select {
+  padding-inline-end: 52px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23a3a3ab' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 22px;
+}
+.f5-select option { background: var(--f5-surface-2, #26262a); color: var(--f5-text, #f4f4f5); }
+
+/* Input with a leading icon: <div class="f5-input-wrap"><span class="f5-icon">…</span><input class="f5-input"></div> */
+.f5-input-wrap { position: relative; display: block; }
+.f5-input-wrap > .f5-icon {
+  position: absolute; left: 16px; top: 50%; translate: 0 -50%;
+  font-size: 22px; color: var(--f5-text-3, #6c6c75); pointer-events: none;
+}
+.f5-input-wrap > .f5-input { padding-inline-start: 50px; }
+/* Pill search input */
+.f5-input--pill { border-radius: 999px; }
+
+/* ==========================================================================
+   5. Switch, checkbox, radio
+   Inputs styled directly (appearance:none). Wrap in .f5-choice for a 44px+
+   hit area with its label.
+   ========================================================================== */
+.f5-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--f5-space-3, 12px);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--f5-fs-md, 18px);
+  color: var(--f5-text, #f4f4f5);
+}
+.f5-choice:has(:disabled) { cursor: not-allowed; color: var(--f5-text-disabled, #5c5c64); }
+.f5-choice__text { display: flex; flex-direction: column; line-height: 1.3; }
+.f5-choice__hint { font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); }
+.f5-choice--between { display: flex; justify-content: space-between; width: 100%; }
+
+.f5-switch, .f5-check, .f5-radio {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  margin: 0;
+  cursor: inherit;
+  background: var(--f5-surface-3, #333338);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  transition: background var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+/* Switch: pill track 52×32, thumb 24 inset 4 → concentric */
+.f5-switch { width: 52px; height: 32px; border-radius: 999px; }
+.f5-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px; left: 4px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--f5-text-2, #a3a3ab);
+  box-shadow: 0 1px 3px rgba(0,0,0,.35);
+  transition: translate var(--f5-dur, 200ms) var(--f5-ease, ease), background var(--f5-dur, 200ms) var(--f5-ease, ease), width var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-switch:active::before { width: 28px; }
+.f5-switch:checked { background: var(--f5-accent, #ff6b1a); box-shadow: none; }
+.f5-switch:checked::before { translate: 20px 0; background: var(--f5-on-accent, #160b04); }
+.f5-switch:checked:active::before { translate: 16px 0; }
+.f5-switch:disabled { opacity: .4; }
+
+/* Checkbox: 24px, radius 8 */
+.f5-check { width: 24px; height: 24px; border-radius: 8px; }
+.f5-check::after {
+  content: "";
+  position: absolute;
+  left: 8px; top: 3.5px;
+  width: 6px; height: 12px;
+  border: solid var(--f5-on-accent, #160b04);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  scale: 0;
+  transition: scale var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-check:checked { background: var(--f5-accent, #ff6b1a); box-shadow: none; }
+.f5-check:checked::after { scale: 1; }
+.f5-check:indeterminate { background: var(--f5-accent, #ff6b1a); }
+.f5-check:indeterminate::after { rotate: 0deg; left: 6px; top: 10.75px; width: 12px; height: 0; border-width: 0 0 2.5px 0; scale: 1; }
+.f5-check:disabled, .f5-radio:disabled { opacity: .4; }
+
+/* Radio: 24px circle, 10px dot */
+.f5-radio { width: 24px; height: 24px; border-radius: 50%; }
+.f5-radio::after {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%;
+  background: var(--f5-on-accent, #160b04); scale: 0;
+  transition: scale var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-radio:checked { background: var(--f5-accent, #ff6b1a); box-shadow: none; }
+.f5-radio:checked::after { scale: 1; }
+
+/* ==========================================================================
+   6. Segmented control
+   Track pill (p = 4) with a pill thumb of h − 2p: concentric. Works with
+   radio inputs (no JS) or buttons with aria-pressed / aria-selected.
+   ========================================================================== */
+.f5-segmented {
+  --h: 48px;
+  --p: 4px;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  height: var(--h);
+  padding: var(--p);
+  border: 0;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  max-width: 100%;
+  min-inline-size: 0;   /* fieldset defaults to min-content */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.f5-segmented__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--f5-text-2, #a3a3ab);
+  font: inherit;
+  font-size: var(--f5-fs-sm, 16px);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--f5-dur, 200ms) var(--f5-ease, ease), color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-segmented__item .f5-icon { font-size: 20px; }
+.f5-segmented__item > input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; border-radius: inherit; }
+.f5-segmented__item:hover { color: var(--f5-text, #f4f4f5); }
+.f5-segmented__item:has(> input:checked),
+.f5-segmented__item[aria-pressed="true"],
+.f5-segmented__item[aria-selected="true"],
+.f5-segmented__item.is-active {
+  background: var(--f5-surface-3, #333338);
+  color: var(--f5-text, #f4f4f5);
+  box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.f5-segmented__item:has(> input:focus-visible) { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 1px; }
+.f5-segmented--sm { --h: 40px; }
+.f5-segmented--sm .f5-segmented__item { padding: 0 14px; font-size: var(--f5-fs-xs, 14px); }
+.f5-segmented--block { display: flex; width: 100%; }
+.f5-segmented--block .f5-segmented__item { flex: 1; }
+
+/* ==========================================================================
+   7. Chip and badge
+   ========================================================================== */
+.f5-chip {
+  --h: 36px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--f5-surface-2, #26262a);
+  color: var(--f5-text, #f4f4f5);
+  font: inherit;
+  font-size: var(--f5-fs-xs, 14px);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-chip .f5-icon { font-size: 18px; color: var(--f5-text-2, #a3a3ab); }
+.f5-chip:has(> .f5-icon:first-child) { padding-inline-start: 10px; }
+.f5-chip:has(> .f5-avatar:first-child) { padding-inline-start: 4px; }
+.f5-chip > .f5-avatar { --size: 28px; }
+/* interactive chips (button/a/label) get a 44px hit area */
+:is(button, a, label).f5-chip { cursor: pointer; }
+:is(button, a, label).f5-chip::after { content: ""; position: absolute; inset: -4px 0; }
+:is(button, a, label).f5-chip:hover { background: var(--f5-surface-3, #333338); }
+.f5-chip[aria-pressed="true"], .f5-chip:has(> input:checked), .f5-chip.is-selected {
+  background: var(--f5-text, #f4f4f5);
+  color: var(--f5-bg, #0f0f11);
+  box-shadow: none;
+}
+.f5-chip[aria-pressed="true"] .f5-icon, .f5-chip:has(> input:checked) .f5-icon, .f5-chip.is-selected .f5-icon { color: inherit; }
+.f5-chip > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.f5-chip:has(> input:focus-visible) { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 3px; }
+.f5-chip--accent { background: var(--f5-accent-soft, rgba(255,107,26,.14)); color: var(--f5-accent, #ff6b1a); box-shadow: none; }
+.f5-chip--accent .f5-icon { color: inherit; }
+.f5-chip__remove {
+  display: grid; place-items: center;
+  width: 24px; height: 24px; margin-inline: 2px -8px;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--f5-text-2, #a3a3ab); cursor: pointer;
+}
+.f5-chip__remove:hover { background: rgba(255,255,255,.1); color: var(--f5-text, #f4f4f5); }
+
+.f5-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--f5-surface-3, #333338);
+  color: var(--f5-text, #f4f4f5);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+  justify-content: center;
+}
+.f5-badge .f5-icon { font-size: 14px; }
+.f5-badge--accent { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
+.f5-badge--success { background: color-mix(in oklab, var(--f5-success, #3fb57a) 18%, transparent); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
+.f5-badge--danger { background: color-mix(in oklab, var(--f5-danger, #e5484d) 18%, transparent); color: color-mix(in oklab, var(--f5-danger, #e5484d) 72%, #fff); }
+.f5-badge--outline { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); color: var(--f5-text-2, #a3a3ab); }
+.f5-badge--dot { width: 10px; min-width: 0; height: 10px; padding: 0; background: var(--f5-accent, #ff6b1a); }
+.f5-badge--dot.f5-badge--success { background: var(--f5-success, #3fb57a); }
+.f5-badge--dot.f5-badge--danger { background: var(--f5-danger, #e5484d); }
+
+/* ==========================================================================
+   8. Stat — big number, label, delta
+   ========================================================================== */
+.f5-stat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.f5-stat__label {
+  font-family: var(--f5-font-ui, inherit);
+  font-size: var(--f5-fs-xs, 14px);
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--f5-text-2, #a3a3ab);
+}
+.f5-stat__value {
+  font-size: var(--f5-fs-3xl, clamp(36px, 4vw, 48px));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.f5-stat__value small { font-size: .45em; font-weight: 600; letter-spacing: 0; color: var(--f5-text-2, #a3a3ab); margin-inline-start: 4px; }
+.f5-stat--lg .f5-stat__value { font-size: var(--f5-fs-4xl, clamp(44px, 6vw, 64px)); }
+.f5-stat--sm .f5-stat__value { font-size: var(--f5-fs-xl, 28px); }
+.f5-stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  align-self: flex-start;
+  font-size: var(--f5-fs-xs, 14px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--f5-text-2, #a3a3ab);
+}
+.f5-stat__delta .f5-icon { font-size: 18px; }
+.f5-stat__delta--up { color: color-mix(in oklab, var(--f5-success, #3fb57a) 85%, #fff); }
+.f5-stat__delta--down { color: color-mix(in oklab, var(--f5-danger, #e5484d) 75%, #fff); }
+.f5-stat__delta span:not(.f5-icon) + span { color: var(--f5-text-3, #6c6c75); font-weight: 500; margin-inline-start: 4px; }
+
+/* ==========================================================================
+   9. List rows
+   ========================================================================== */
+.f5-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.f5-list > li { display: contents; }
+.f5-list__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-4, 16px);
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: max(calc(var(--f5-child-r, 20px) - 2px), 14px);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-list > li + li > .f5-list__item::before,
+.f5-list__item + .f5-list__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px; right: 14px;
+  border-top: 1px solid var(--f5-line, rgba(255,255,255,.07));
+}
+.f5-list--inset > li + li > .f5-list__item::before,
+.f5-list--inset .f5-list__item + .f5-list__item::before { left: 70px; }
+:is(a, button, label).f5-list__item { cursor: pointer; border: 0; background: transparent; font: inherit; text-align: start; width: 100%; }
+:is(a, button, label).f5-list__item:hover { background: rgba(255,255,255,.04); }
+:is(a, button, label).f5-list__item:hover::before,
+.f5-list > li:has(> :is(a, button, label).f5-list__item:hover) + li > .f5-list__item::before { opacity: 0; }
+.f5-list__item[aria-current], .f5-list__item.is-selected { background: rgba(255,255,255,.06); }
+
+.f5-list__lead {
+  display: grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--f5-surface-2, #26262a);
+  color: var(--f5-text-2, #a3a3ab);
+}
+.f5-list__lead .f5-icon { font-size: 22px; }
+.f5-list__lead--accent { background: var(--f5-accent-soft, rgba(255,107,26,.14)); color: var(--f5-accent, #ff6b1a); }
+.f5-list__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.f5-list__title { font-size: var(--f5-fs-md, 18px); font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f5-list__meta { font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f5-list__trail { flex: none; display: flex; align-items: center; gap: var(--f5-space-2, 8px); color: var(--f5-text-2, #a3a3ab); font-size: var(--f5-fs-sm, 16px); font-variant-numeric: tabular-nums; }
+.f5-list__trail > .f5-icon { color: var(--f5-text-3, #6c6c75); }
+/* full-bleed rows inside a widget body: pull rows to the body's padding edge */
+.f5-widget__body > .f5-list--bleed { margin: calc(var(--f5-body-p) * -1 + 6px); }
+
+/* ==========================================================================
+   10. Avatar
+   ========================================================================== */
+.f5-avatar {
+  --size: 40px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--f5-surface-3, #333338);
+  color: var(--f5-text, #f4f4f5);
+  font-size: calc(var(--size) * .38);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.f5-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+.f5-avatar--sm { --size: 32px; }
+.f5-avatar--lg { --size: 56px; }
+.f5-avatar--xl { --size: 80px; }
+.f5-avatar--accent { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
+/* status dot: overflow-safe wrapper */
+.f5-avatar-wrap { position: relative; display: inline-flex; flex: none; }
+.f5-avatar-wrap > .f5-badge--dot {
+  position: absolute; right: 0; bottom: 0;
+  box-shadow: 0 0 0 3px var(--f5-ring, var(--f5-surface-1, #1a1a1d));
+}
+.f5-avatar-group { display: inline-flex; align-items: center; }
+.f5-avatar-group > .f5-avatar { box-shadow: 0 0 0 3px var(--f5-ring, var(--f5-surface-1, #1a1a1d)); }
+.f5-avatar-group > .f5-avatar + .f5-avatar { margin-inline-start: calc(var(--size) * -0.12); }
+/* small overlap + slightly smaller initials so two-letter initials stay readable */
+.f5-avatar-group > .f5-avatar { font-size: calc(var(--size) * 0.34); }
+
+/* ==========================================================================
+   11. Progress — track pill with a fill pill inset by p (concentric)
+   <div class="f5-progress" role="progressbar" aria-valuenow="60"
+        aria-valuemin="0" aria-valuemax="100" style="--value: 60%">
+     <div class="f5-progress__fill"></div></div>
+   ========================================================================== */
+.f5-progress {
+  --h: 14px;
+  --p: 3px;
+  --value: 0%;
+  display: block;
+  width: 100%;
+  height: var(--h);
+  padding: var(--p);
+  border-radius: 999px;
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  overflow: hidden;
+}
+.f5-widget__body .f5-progress { background: var(--f5-surface-2, #26262a); }
+.f5-progress__fill {
+  height: 100%;
+  width: var(--value);
+  min-width: calc(var(--h) - 2 * var(--p));
+  border-radius: 999px;
+  background: var(--f5-text, #f4f4f5);
+  transition: width var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
+}
+.f5-progress--accent .f5-progress__fill { background: var(--f5-accent, #ff6b1a); }
+.f5-progress--success .f5-progress__fill { background: var(--f5-success, #3fb57a); }
+.f5-progress--lg { --h: 24px; --p: 4px; }
+.f5-progress--sm { --h: 8px; --p: 2px; }
+.f5-progress--indeterminate .f5-progress__fill { width: 35%; animation: f5-indeterminate 1.4s var(--f5-ease, ease) infinite; }
+@keyframes f5-indeterminate { from { translate: -110% 0; } to { translate: 300% 0; } }
+.f5-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); }
+.f5-progress-meta strong { color: var(--f5-text, #f4f4f5); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Steps (goal-gradient): <ol class="f5-steps"><li class="is-done">… */
+.f5-steps { --p: 3px; display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.f5-steps > li { flex: 1; height: 8px; border-radius: 999px; background: var(--f5-surface-3, #333338); }
+.f5-steps > li.is-done { background: var(--f5-text, #f4f4f5); }
+.f5-steps > li[aria-current] { background: var(--f5-accent, #ff6b1a); }
+
+/* ==========================================================================
+   12. Tabs — underline indicator, text tabs
+   ========================================================================== */
+.f5-tabs {
+  display: flex;
+  gap: var(--f5-space-1, 4px);
+  border-bottom: 1px solid var(--f5-line, rgba(255,255,255,.07));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.f5-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: transparent;
+  color: var(--f5-text-2, #a3a3ab);
+  font: inherit;
+  font-size: var(--f5-fs-md, 18px);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--f5-dur-fast, 120ms) var(--f5-ease, ease), background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-tab .f5-icon { font-size: 22px; }
+.f5-tab .f5-badge { margin-inline-start: 2px; }
+.f5-tab::after {
+  content: "";
+  position: absolute;
+  left: 16px; right: 16px; bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--f5-text, #f4f4f5);
+  scale: 0 1;
+  transition: scale var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-tab:hover { color: var(--f5-text, #f4f4f5); background: rgba(255,255,255,.03); }
+.f5-tab[aria-selected="true"], .f5-tab[aria-current="page"], .f5-tab.is-active { color: var(--f5-text, #f4f4f5); }
+.f5-tab[aria-selected="true"]::after, .f5-tab[aria-current="page"]::after, .f5-tab.is-active::after { scale: 1 1; }
+.f5-tab:focus-visible { outline-offset: -3px; }
+.f5-tabpanel { padding-top: var(--f5-space-5, 24px); }
+.f5-tabpanel[hidden] { display: none; }
+
+/* ==========================================================================
+   13. Toast — glass, icon circle, message, action
+   ========================================================================== */
+.f5-toast-region {
+  position: fixed;
+  z-index: var(--f5-z-toast, 100);
+  left: 50%;
+  top: var(--f5-space-5, 24px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--f5-space-2, 8px);
+  width: min(480px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.f5-toast-region > * { pointer-events: auto; }
+.f5-toast {
+  --p: 8px;
+  --icon: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-3, 12px);
+  width: 100%;
+  max-width: 480px;
+  min-height: calc(var(--icon) + 2 * var(--p));
+  padding: var(--p) var(--p) var(--p) var(--p);
+  border-radius: calc(var(--icon) / 2 + var(--p));
+  background: var(--f5-glass-bg, rgba(28,28,32,.55));
+  -webkit-backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  box-shadow: inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)), var(--f5-shadow-float, 0 18px 50px -12px rgba(0,0,0,.65));
+  color: var(--f5-text, #f4f4f5);
+  animation: f5-toast-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
+}
+.f5-toast__icon {
+  display: grid; place-items: center; flex: none;
+  width: var(--icon); height: var(--icon); border-radius: 50%;
+  background: var(--f5-surface-3, #333338);
+  color: var(--f5-text, #f4f4f5);
+  align-self: flex-start;
+}
+.f5-toast__icon .f5-icon { font-size: 22px; }
+.f5-toast__body { flex: 1; min-width: 0; padding-block: 6px; line-height: 1.35; }
+.f5-toast__title { display: block; font-weight: 700; font-size: var(--f5-fs-sm, 16px); }
+.f5-toast__text { display: block; font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); }
+.f5-toast > .f5-btn { --h: 40px; align-self: flex-start; }
+.f5-toast__close {
+  display: grid; place-items: center; flex: none; align-self: flex-start;
+  width: var(--icon); height: var(--icon);
+  border: 0; border-radius: 50%; background: transparent; color: var(--f5-text-2, #a3a3ab); cursor: pointer;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-toast__close:hover { background: rgba(255,255,255,.08); color: var(--f5-text, #f4f4f5); }
+.f5-toast--success .f5-toast__icon { background: color-mix(in oklab, var(--f5-success, #3fb57a) 24%, transparent); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
+.f5-toast--danger .f5-toast__icon { background: color-mix(in oklab, var(--f5-danger, #e5484d) 24%, transparent); color: color-mix(in oklab, var(--f5-danger, #e5484d) 75%, #fff); }
+.f5-toast--accent .f5-toast__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
+.f5-toast--static { animation: none; }
+@keyframes f5-toast-in { from { opacity: 0; translate: 0 -8px; scale: .98; } }
+
+/* ==========================================================================
+   14. Modal / sheet (glass)
+   Works on <dialog class="f5-modal"> (showModal) and on any element with
+   the `popover` attribute + popovertarget buttons (no JS needed).
+   ========================================================================== */
+.f5-modal {
+  --f5-r: 32px;
+  --f5-p: 8px;
+  --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+  --f5-child-r: var(--f5-inner-r);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  height: fit-content;
+  padding: var(--f5-p);
+  border: 0;
+  border-radius: var(--f5-r);
+  background: var(--f5-glass-bg-strong, rgba(30,30,34,.78));
+  -webkit-backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  box-shadow: inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)), 0 30px 80px -20px rgba(0,0,0,.8);
+  color: var(--f5-text, #f4f4f5);
+  overflow: auto;
+}
+.f5-modal:not([open]):not(:popover-open) { display: none; }
+.f5-modal[open], .f5-modal:popover-open { display: flex; flex-direction: column; gap: var(--f5-p); }
+.f5-modal::backdrop { background: var(--f5-scrim, rgba(6,6,8,.62)); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.f5-modal__head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px 0 4px 20px;
+}
+.f5-modal__head > .f5-btn { margin: -16px 0 0 auto; }  /* 48px circle at gap 8 → radius 24 = 32 − 8 */
+.f5-modal__title { margin: 0; font-size: var(--f5-fs-xl, 28px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.f5-modal__desc { margin: 6px 0 0; color: var(--f5-text-2, #a3a3ab); font-size: var(--f5-fs-sm, 16px); }
+.f5-modal__body {
+  padding: 20px;
+  border-radius: var(--f5-inner-r);
+  background: rgba(0,0,0,.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  --f5-child-r: max(calc(var(--f5-inner-r) - 20px), 0px);
+}
+.f5-modal__body--plain { background: transparent; box-shadow: none; padding-block: 4px 8px; }
+.f5-modal__foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--f5-space-2, 8px); }
+/* foot buttons sit at gap p from the shell bottom corners: 48px pills → radius 24 = 32 − 8 */
+
+/* Sheet: bottom-anchored on narrow screens and with .f5-modal--sheet */
+.f5-modal--sheet {
+  margin: auto auto var(--f5-space-3, 12px);
+  width: min(640px, calc(100vw - 24px));
+}
+.f5-modal--sheet::before {
+  content: ""; align-self: center; width: 40px; height: 5px; margin-top: 2px;
+  border-radius: 999px; background: rgba(255,255,255,.22); flex: none;
+}
+@media (max-width: 560px) {
+  .f5-modal { margin: auto auto 12px; width: calc(100vw - 24px); }
+}
+.f5-modal[open], .f5-modal:popover-open { animation: f5-modal-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both; }
+.f5-modal[open]::backdrop, .f5-modal:popover-open::backdrop { animation: f5-fade-in var(--f5-dur, 200ms) linear both; }
+@keyframes f5-modal-in { from { opacity: 0; translate: 0 16px; scale: .98; } }
+@keyframes f5-fade-in { from { opacity: 0; } }
+
+/* ==========================================================================
+   15. Top glass bar — floating, detached, pill
+   ========================================================================== */
+.f5-topbar {
+  --h: 48px;
+  --p: 6px;
+  position: sticky;
+  z-index: var(--f5-z-header, 50);
+  top: var(--f5-space-3, 12px);
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-3, 12px);
+  min-height: calc(var(--h) + 2 * var(--p));
+  padding: var(--p);
+  border-radius: calc(var(--h) / 2 + var(--p));
+  background: var(--f5-glass-bg, rgba(28,28,32,.55));
+  -webkit-backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  backdrop-filter: var(--f5-glass-filter, blur(20px) saturate(160%));
+  box-shadow: inset 0 0 0 1px var(--f5-glass-line, rgba(255,255,255,.12)), var(--f5-shadow-float, 0 18px 50px -12px rgba(0,0,0,.65));
+}
+.f5-topbar__lead { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: none; }
+.f5-topbar__title { flex: 1; min-width: 0; margin: 0; padding-inline: 10px; font-size: var(--f5-fs-md, 18px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f5-topbar__lead:empty + .f5-topbar__title, .f5-topbar > .f5-topbar__title:first-child { padding-inline-start: 16px; }
+.f5-topbar__actions { display: flex; align-items: center; gap: var(--f5-space-2, 8px); flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
+.f5-topbar__actions > * { flex: none; }
+.f5-topbar__actions > .f5-segmented { flex: 0 1 auto; }
+/* Default 48px buttons/avatars inside sit at gap p → radius 24 = (h/2 + p) − p */
+.f5-topbar .f5-avatar { --size: var(--h); }
+
+/* ==========================================================================
+   16. Table
+   ========================================================================== */
+.f5-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.f5-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--f5-fs-sm, 16px);
+  font-variant-numeric: tabular-nums;
+}
+.f5-table th, .f5-table td { padding: 14px 16px; text-align: start; vertical-align: middle; }
+.f5-table thead th {
+  font-family: var(--f5-font-ui, inherit);
+  font-size: var(--f5-fs-xs, 13px);
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--f5-text-3, #8a8a93);
+  border-bottom: 1px solid var(--f5-line, rgba(255,255,255,.07));
+  white-space: nowrap;
+}
+.f5-table tbody td { border-bottom: 1px solid var(--f5-line, rgba(255,255,255,.07)); }
+.f5-table tbody tr:last-child td { border-bottom: 0; }
+.f5-table tbody tr { transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease); }
+.f5-table--hover tbody tr:hover td { background: rgba(255,255,255,.03); }
+.f5-table--hover tbody tr:hover td:first-child { border-radius: 14px 0 0 14px; }
+.f5-table--hover tbody tr:hover td:last-child { border-radius: 0 14px 14px 0; }
+.f5-table :is(th, td).f5-table__num { text-align: end; }
+.f5-table__muted { color: var(--f5-text-2, #a3a3ab); }
+.f5-table__cell { display: flex; align-items: center; gap: 12px; }
+.f5-table--compact :is(th, td) { padding: 10px 12px; }
+
+/* ==========================================================================
+   17. Tooltip
+   <span class="f5-tooltip-host">
+     <button class="f5-btn f5-btn--icon" aria-label="Copy" aria-describedby="t1">…</button>
+     <span class="f5-tooltip" role="tooltip" id="t1">Copy link</span>
+   </span>
+   ========================================================================== */
+.f5-tooltip-host { position: relative; display: inline-flex; }
+.f5-tooltip {
+  position: absolute;
+  z-index: var(--f5-z-toast, 100);
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 4px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--f5-tooltip-bg, #f4f4f5);
+  color: var(--f5-tooltip-text, #111113);
+  font-size: var(--f5-fs-sm, 15px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--f5-dur-fast, 120ms) var(--f5-ease, ease), translate var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-tooltip::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 10px; height: 10px; translate: -50% -5px; rotate: 45deg;
+  border-radius: 0 0 3px 0;
+  background: inherit;
+}
+.f5-tooltip kbd { margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.1); font: inherit; font-size: 12px; }
+.f5-tooltip--below { bottom: auto; top: calc(100% + 10px); translate: -50% -4px; }
+.f5-tooltip--below::after { top: auto; bottom: 100%; translate: -50% 5px; border-radius: 3px 0 0 0; }
+.f5-tooltip-host:hover > .f5-tooltip,
+.f5-tooltip-host:focus-within > .f5-tooltip { opacity: 1; translate: -50% 0; transition-delay: 300ms, 300ms; }
+.f5-tooltip-host:focus-within > .f5-tooltip { transition-delay: 0ms; }
+
+/* ==========================================================================
+   18. Divider
+   ========================================================================== */
+.f5-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--f5-space-3, 12px);
+  width: 100%;
+  height: 0;
+  margin: var(--f5-space-4, 16px) 0;
+  border: 0;
+  border-top: 1px solid var(--f5-line, rgba(255,255,255,.07));
+  color: var(--f5-text-3, #6c6c75);
+  font-size: var(--f5-fs-xs, 13px);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.f5-divider:not(:empty) { height: auto; border-top: 0; }
+.f5-divider:not(:empty)::before, .f5-divider:not(:empty)::after { content: ""; flex: 1; border-top: 1px solid var(--f5-line, rgba(255,255,255,.07)); }
+.f5-divider--vertical { display: inline-block; width: 0; height: auto; min-height: 24px; align-self: stretch; margin: 0 var(--f5-space-2, 8px); border-top: 0; border-left: 1px solid var(--f5-line, rgba(255,255,255,.07)); }
+
+/* ==========================================================================
+   19. Kbd (used by tooltips and shortcut hints)
+   ========================================================================== */
+.f5-kbd {
+  display: inline-grid; place-items: center;
+  min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 7px;
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.4), inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  color: var(--f5-text-2, #a3a3ab);
+  font: 600 12px/1 var(--f5-font-ui, inherit);
+}
+
+/* ==========================================================================
+   Glass fallbacks: no backdrop-filter, or the user asks for less transparency
+   ========================================================================== */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .f5-navbar, .f5-topbar, .f5-toast, .f5-modal, .f5-widget--glass { background: var(--f5-glass-bg-solid, #1e1e22); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .f5-navbar, .f5-topbar, .f5-toast, .f5-modal, .f5-widget--glass {
+    background: var(--f5-glass-bg-solid, #1e1e22);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion: keep state changes, drop movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .f5-btn, .f5-btn__icon, .f5-btn__icon .f5-icon,
+  .f5-navbar, .f5-navbar__item, .f5-navbar__item .f5-icon, .f5-navbar__label,
+  .f5-switch, .f5-switch::before, .f5-check::after, .f5-radio::after,
+  .f5-segmented__item, .f5-tab::after, .f5-progress__fill, .f5-tooltip {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .f5-btn:active, .f5-btn:active .f5-btn__icon, .f5-navbar__item:active .f5-icon { transform: none; }
+  .f5-btn:hover .f5-btn__icon .f5-icon { transform: none; }
+  .f5-navbar__label { translate: -50% 0; }
+  .f5-navbar__item:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+  .f5-toast, .f5-modal[open], .f5-modal:popover-open, .f5-modal::backdrop { animation: none !important; }
+  .f5-progress--indeterminate .f5-progress__fill { animation: none; width: 100%; opacity: .5; }
+}

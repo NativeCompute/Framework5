@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-f5-accent="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings · Kestrel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Page layout only. Components are untouched. */
+    .intro { padding-block: var(--f5-space-7) var(--f5-space-5); }
+    .intro h1 { margin: 6px 0 0; }
+    .intro p { margin: 10px 0 0; max-width: 56ch; }
+    .section-tabs { margin-bottom: var(--f5-space-6); }
+
+    .settings { display: flex; flex-direction: column; gap: var(--f5-space-5); }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--f5-space-5) var(--f5-space-5); }
+    .fields .full { grid-column: 1 / -1; }
+
+    .photo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--f5-space-4) var(--f5-space-5); }
+    .photo__text { flex: 1 1 200px; min-width: 0; }
+    .photo__name { margin: 0; font-size: var(--f5-fs-lg); font-weight: 700; line-height: 1.2; }
+    .photo__meta { margin: 4px 0 0; }
+    .photo__actions { display: flex; flex-wrap: wrap; gap: var(--f5-space-2); }
+
+    .group-label { margin: 0 0 var(--f5-space-2); }
+    .choices { display: flex; flex-direction: column; gap: 8px; }
+    .choices + .group-label { margin-top: var(--f5-space-5); }
+    .pref-fields { display: flex; flex-direction: column; gap: var(--f5-space-5); }
+
+    .danger-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--f5-space-3) var(--f5-space-5); }
+    .danger-row + .danger-row { margin-top: var(--f5-space-5); padding-top: var(--f5-space-5); border-top: 1px solid var(--f5-line); }
+    .danger-row h3 { margin: 0; font-size: var(--f5-fs-md); font-weight: 700; }
+    .danger-row p { margin: 4px 0 0; max-width: 60ch; }
+
+    /* Save bar: the top bar component, docked above the navbar instead of the top */
+    .save-bar { top: auto; bottom: calc(var(--f5-navbar-gap) + 64px + 12px); margin-top: var(--f5-space-6); }
+    .save-bar__status { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding-inline-start: 14px; color: var(--f5-text-2); font-size: var(--f5-fs-sm); }
+    .save-bar__status strong { color: var(--f5-text); }
+
+    @media (max-width: 640px) {
+      .intro { padding-block: var(--f5-space-5) var(--f5-space-4); }
+      .fields { grid-template-columns: minmax(0, 1fr); }
+      .section-tabs { overflow-x: auto; scrollbar-width: none; }
+      .save-bar__status .long { display: none; }
+      .save-bar .discard, .save-bar__status > .f5-icon { display: none; }
+    }
+  </style>
+</head>
+<body class="f5-page">
+<a class="f5-skip-link" href="#main">Skip to content</a>
+
+<div class="f5-container">
+  <header class="f5-topbar">
+    <div class="f5-topbar__lead">
+      <span class="f5-tooltip-host">
+        <a class="f5-btn f5-btn--ghost f5-btn--icon" href="dashboard.html" aria-label="Back to overview" aria-describedby="tip-back"><span class="f5-btn__icon"><span class="f5-icon">arrow_back</span></span></a>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-back">Back to overview</span>
+      </span>
+    </div>
+    <p class="f5-topbar__title">Kestrel</p>
+    <div class="f5-topbar__actions">
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Help" aria-describedby="tip-help"><span class="f5-btn__icon"><span class="f5-icon">help</span></span></button>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-help">Help</span>
+      </span>
+      <span class="f5-avatar" role="img" aria-label="Maya Reyes">MR</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p class="f5-eyebrow">Kestrel workspace</p>
+      <h1 class="f5-h1">Settings</h1>
+      <p class="f5-lead f5-muted">Your profile, how we reach you, and how numbers look across the workspace.</p>
+    </section>
+
+    <nav class="f5-tabs section-tabs" aria-label="Settings sections">
+      <a class="f5-tab" href="settings.html" aria-current="page"><span class="f5-icon" aria-hidden="true">tune</span>General</a>
+      <a class="f5-tab" href="#">Members <span class="f5-badge">14</span></a>
+      <a class="f5-tab" href="#">Billing</a>
+      <a class="f5-tab" href="#">Security</a>
+      <a class="f5-tab" href="#">Integrations</a>
+    </nav>
+
+    <form class="settings" action="#" novalidate>
+      <!-- Profile -->
+      <section class="f5-widget" aria-labelledby="profile-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="profile-title">Profile <span class="f5-widget__subtitle">Shown to your team on comments, goals and reports</span></h2>
+        </header>
+        <div class="f5-widget__body">
+          <div class="photo">
+            <span class="f5-avatar f5-avatar--xl" aria-hidden="true">MR</span>
+            <div class="photo__text">
+              <p class="photo__name">Maya Reyes</p>
+              <p class="photo__meta f5-small f5-muted">PNG or JPG, at least 256 × 256 px</p>
+            </div>
+            <div class="photo__actions">
+              <button type="button" class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">photo_camera</span></span><span class="f5-btn__label">Upload photo</span></button>
+              <button type="button" class="f5-btn f5-btn--ghost">Remove</button>
+            </div>
+          </div>
+          <hr class="f5-divider">
+          <div class="fields">
+            <div class="f5-field">
+              <label class="f5-label" for="name">Full name</label>
+              <input class="f5-input" id="name" name="name" type="text" autocomplete="name" value="Maya Reyes">
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="handle">Display name</label>
+              <input class="f5-input" id="handle" name="handle" type="text" autocomplete="nickname" value="maya" aria-describedby="handle-hint">
+              <p class="f5-hint" id="handle-hint">Used in @mentions. Letters, numbers and dots.</p>
+            </div>
+            <div class="f5-field f5-field--error">
+              <label class="f5-label" for="email">Work email</label>
+              <input class="f5-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" value="maya.reyes@kestrel" aria-invalid="true" aria-describedby="email-err">
+              <p class="f5-error" id="email-err"><span class="f5-icon" aria-hidden="true">error</span>Add the domain ending, like maya.reyes@kestrel.app.</p>
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="phone">Phone <span class="f5-label__opt">(optional)</span></label>
+              <input class="f5-input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 415 555 0132" aria-describedby="phone-hint">
+              <p class="f5-hint" id="phone-hint">Only for SMS alerts. Spaces and dashes are fine.</p>
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="title">Job title</label>
+              <input class="f5-input" id="title" name="title" type="text" autocomplete="organization-title" value="Head of Growth">
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="tz">Time zone</label>
+              <select class="f5-select" id="tz" name="tz">
+                <option>Pacific Time (UTC−08:00)</option>
+                <option>Mountain Time (UTC−07:00)</option>
+                <option>Central Time (UTC−06:00)</option>
+                <option selected>Eastern Time (UTC−05:00)</option>
+                <option>London (UTC+00:00)</option>
+                <option>Berlin (UTC+01:00)</option>
+              </select>
+            </div>
+            <div class="f5-field full">
+              <label class="f5-label" for="bio">Bio <span class="f5-label__opt">(optional)</span></label>
+              <textarea class="f5-textarea" id="bio" name="bio" rows="3" maxlength="160" aria-describedby="bio-hint">Growth lead. Ask me about trial funnels and the Monday metrics review.</textarea>
+              <p class="f5-hint" id="bio-hint">91 of 160 characters left.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="f5-grid f5-grid--2 f5-gap-5">
+        <!-- Notifications -->
+        <section class="f5-widget" aria-labelledby="notif-title">
+          <header class="f5-widget__head">
+            <h2 class="f5-widget__title" id="notif-title">Notifications <span class="f5-widget__subtitle">What we tell you about, and where</span></h2>
+          </header>
+          <div class="f5-widget__body">
+            <p class="f5-label group-label" id="topics-label">Topics</p>
+            <div class="choices" role="group" aria-labelledby="topics-label">
+              <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Weekly report<span class="f5-choice__hint">Mondays at 8:00, your time zone</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-weekly" checked></label>
+              <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Mentions and replies<span class="f5-choice__hint">When someone @mentions you</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-mentions" checked></label>
+              <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Goal alerts<span class="f5-choice__hint">When a goal falls behind its pace</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-goals" checked></label>
+              <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Product news<span class="f5-choice__hint">New features, about once a month</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-news"></label>
+            </div>
+            <p class="f5-label group-label" id="channels-label">Send to</p>
+            <div class="choices" role="group" aria-labelledby="channels-label">
+              <label class="f5-choice"><input class="f5-check" type="checkbox" name="c-email" checked><span>Email</span></label>
+              <label class="f5-choice"><input class="f5-check" type="checkbox" name="c-push" checked><span>Push, on this device</span></label>
+              <label class="f5-choice"><input class="f5-check" type="checkbox" name="c-sms"><span class="f5-choice__text">SMS<span class="f5-choice__hint">Needs a phone number in your profile</span></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preferences -->
+        <section class="f5-widget" aria-labelledby="pref-title">
+          <header class="f5-widget__head">
+            <h2 class="f5-widget__title" id="pref-title">Regional format <span class="f5-widget__subtitle">How dates and numbers appear for you</span></h2>
+          </header>
+          <div class="f5-widget__body pref-fields">
+            <div class="f5-field">
+              <label class="f5-label" for="lang">Language</label>
+              <select class="f5-select" id="lang" name="lang">
+                <option selected>English (United States)</option>
+                <option>English (United Kingdom)</option>
+                <option>Deutsch</option>
+                <option>Español</option>
+                <option>Français</option>
+              </select>
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="datefmt">Date format</label>
+              <select class="f5-select" id="datefmt" name="datefmt" aria-describedby="datefmt-hint">
+                <option selected>Dec 11, 2026</option>
+                <option>11 Dec 2026</option>
+                <option>2026-12-11</option>
+              </select>
+              <p class="f5-hint" id="datefmt-hint">Reports you export use the same format.</p>
+            </div>
+            <div class="f5-field">
+              <label class="f5-label" for="currency">Reporting currency</label>
+              <select class="f5-select" id="currency" name="currency">
+                <option selected>US dollar ($)</option>
+                <option>Euro (€)</option>
+                <option>British pound (£)</option>
+              </select>
+            </div>
+            <div class="f5-field">
+              <span class="f5-label" id="week-label">Week starts on</span>
+              <fieldset class="f5-segmented f5-segmented--block" aria-labelledby="week-label">
+                <label class="f5-segmented__item"><input type="radio" name="week" value="mon" checked>Monday</label>
+                <label class="f5-segmented__item"><input type="radio" name="week" value="sun">Sunday</label>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Danger zone -->
+      <section class="f5-widget" aria-labelledby="danger-title">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title" id="danger-title"><span class="f5-icon" aria-hidden="true">warning</span>Danger zone</h2>
+        </header>
+        <div class="f5-widget__body">
+          <div class="danger-row">
+            <div>
+              <h3>Export workspace data</h3>
+              <p class="f5-small f5-muted">A ZIP of every report, goal and customer record as CSV. We email you a link when it's ready.</p>
+            </div>
+            <button type="button" class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">Export data</span></button>
+          </div>
+          <div class="danger-row">
+            <div>
+              <h3>Delete workspace</h3>
+              <p class="f5-small f5-muted">Removes Kestrel for all 14 members. You can restore it for 30 days, then it's gone for good.</p>
+            </div>
+            <button type="button" class="f5-btn f5-btn--danger"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete workspace</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save bar -->
+      <div class="f5-topbar save-bar" role="region" aria-label="Save changes">
+        <p class="save-bar__status" aria-live="polite"><span class="f5-icon" aria-hidden="true">edit_note</span><span><strong>2 unsaved<span class="long"> changes</span></strong><span class="long"> · 1 field needs a fix</span></span></p>
+        <div class="f5-topbar__actions">
+          <button type="reset" class="f5-btn f5-btn--ghost discard">Discard</button>
+          <button type="submit" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="dashboard.html"><span class="f5-navbar__label">Overview</span><span class="f5-icon" aria-hidden="true">home</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Analytics</span><span class="f5-icon" aria-hidden="true">insights</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Customers</span><span class="f5-icon" aria-hidden="true">group</span></a>
+  <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Inbox</span><span class="f5-icon" aria-hidden="true">inbox</span></a>
+  <a class="f5-navbar__item" href="settings.html" aria-current="page"><span class="f5-navbar__label">Settings</span><span class="f5-icon" aria-hidden="true">settings</span></a>
+</nav>
+
+<script src="../framework5/framework5.js" defer></script>
+</body>
+</html>

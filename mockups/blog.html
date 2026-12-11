@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-f5-accent="lime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How we cut deploys from 14 minutes to 90 seconds · Halden Journal</title>
+  <meta name="description" content="Field notes from the Halden platform team on caching, parallel builds and deleting things.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Page layout only. Components are used as-is from Framework5. */
+    html { overflow-x: clip; }
+    .page-top { padding-top: var(--f5-space-3); }
+    .brand-mark { background: var(--f5-surface-3); }
+    .brand-mark .f5-icon { font-size: 26px; }
+
+    /* Reading column: ~68ch measure */
+    .col { width: 100%; max-width: calc(var(--f5-measure) + 2 * var(--f5-gutter)); margin-inline: auto; padding-inline: var(--f5-gutter); }
+    .col-wide { width: 100%; max-width: calc(920px + 2 * var(--f5-gutter)); margin-inline: auto; padding-inline: var(--f5-gutter); }
+
+    /* Article header */
+    .article-head { padding-top: var(--f5-space-8); }
+    .article-head .f5-h1 { margin-top: var(--f5-space-4); }
+    .article-head .f5-lead { margin-top: var(--f5-space-5); }
+    .byline { display: flex; align-items: center; gap: var(--f5-space-3); margin-top: var(--f5-space-6); }
+    .byline strong { display: block; font-size: var(--f5-fs-md); line-height: 1.3; }
+    .byline .f5-caption .f5-icon { font-size: 16px; vertical-align: -0.2em; }
+    .tags { margin-top: var(--f5-space-5); }
+    .article-rule { margin-top: var(--f5-space-6); }
+
+    /* Figure */
+    .figure { margin-top: var(--f5-space-7); }
+    .chart { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: var(--f5-space-3); height: 220px; }
+    .chart > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--f5-space-2); height: 100%; }
+    .chart .bar { width: min(100%, 28px); min-height: 8px; border-radius: var(--f5-radius-xs); background: var(--f5-surface-3); }
+    .chart > div:last-child .bar { background: var(--f5-text); }
+    .chart .v { font-size: var(--f5-fs-xs); font-family: var(--f5-font-ui); color: var(--f5-text-2); }
+    .chart > div:last-child .v { color: var(--f5-text); font-weight: 600; }
+    .chart-axis { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--f5-space-3); margin-top: var(--f5-space-3); padding-top: var(--f5-space-3); border-top: 1px solid var(--f5-line); text-align: center; }
+    .figcap { padding: var(--f5-space-1) var(--f5-space-4) var(--f5-space-2); }
+
+    /* Prose */
+    .prose { padding-top: var(--f5-space-7); font-size: 19px; line-height: 1.7; }
+    .prose > * + * { margin-top: 1.1em; }
+    .prose h2 { font-size: var(--f5-fs-2xl); margin-top: 1.9em; }
+    .prose h2 + p { margin-top: 0.7em; }
+    .prose p, .prose li { color: #d6d6db; }
+    .prose strong { color: var(--f5-text); font-weight: 700; }
+    .prose ul { padding-left: 1.2em; }
+    .prose li + li { margin-top: 0.5em; }
+    .prose li::marker { color: var(--f5-text-3); }
+    .prose a { color: var(--f5-text); text-decoration: underline; text-decoration-color: rgb(var(--f5-accent-rgb) / .7); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+    .prose a:hover { text-decoration-color: var(--f5-accent); }
+    .prose :not(pre) > code { font-family: var(--f5-font-mono); font-size: .84em; padding: 2px 7px; border-radius: var(--f5-radius-xs); background: var(--f5-surface-2); color: var(--f5-text); }
+    .pullquote { margin-block: 2em; padding: var(--f5-space-2) 0 var(--f5-space-2) var(--f5-space-6); border-left: 3px solid var(--f5-line-strong); }
+    .pullquote p { font-size: var(--f5-fs-2xl); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--f5-text); text-wrap: balance; }
+    .pullquote cite { display: block; margin-top: var(--f5-space-4); font-style: normal; }
+    .prose > .f5-widget { margin-block: 2em; }
+
+    /* Code block inside a widget body */
+    .code { margin: 0; overflow-x: auto; font: 15px/1.7 var(--f5-font-mono); color: var(--f5-text-2); tab-size: 2; }
+    .code .k { color: var(--f5-text); font-weight: 600; }
+    .code .s { color: #e3c98a; }
+    .code .c { color: var(--f5-text-3); font-style: italic; }
+    .code .n { color: #9cc7ff; }
+
+    /* After the article */
+    .end { padding-top: var(--f5-space-8); }
+    .author-card .f5-widget__body { display: flex; gap: var(--f5-space-4); align-items: flex-start; }
+    .author-card p { color: var(--f5-text-2); font-size: var(--f5-fs-sm); margin-top: var(--f5-space-1); }
+
+    .section { padding-top: var(--f5-space-9); }
+    .section-head { margin-bottom: var(--f5-space-6); }
+    .section-head .f5-h2 { margin-top: var(--f5-space-3); }
+    .related .f5-widget__body { display: flex; flex-direction: column; gap: var(--f5-space-4); }
+    .related .f5-widget__body p { color: var(--f5-text-2); font-size: var(--f5-fs-sm); }
+    .related .meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .related .meta .f5-icon { color: var(--f5-text-3); }
+    .related .f5-widget__title { font-size: var(--f5-fs-lg); }
+
+    .newsletter-form { display: grid; grid-template-columns: 1fr auto; gap: var(--f5-space-3); align-items: end; }
+    .newsletter-form .f5-hint { grid-column: 1 / -1; margin-top: calc(var(--f5-space-1) * -1); }
+    .newsletter .f5-widget__body { padding: var(--f5-space-6); }
+    .newsletter-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--f5-space-7); align-items: center; }
+    .newsletter-grid .f5-h3 + p { margin-top: var(--f5-space-3); }
+
+    .footer { margin-top: var(--f5-space-9); padding-top: var(--f5-space-5); border-top: 1px solid var(--f5-line); }
+
+    @media (max-width: 860px) {
+      .newsletter-grid { grid-template-columns: 1fr; gap: var(--f5-space-5); }
+    }
+    @media (max-width: 640px) {
+      .prose { font-size: 18px; }
+      .chart, .chart-axis { gap: var(--f5-space-2); }
+      .chart { height: 170px; }
+      .chart .v { font-size: 11px; }
+      .newsletter-form { grid-template-columns: 1fr; }
+      .newsletter .f5-widget__body { padding: var(--f5-space-5); }
+      .pullquote { padding-left: var(--f5-space-4); }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body class="f5-page">
+<a class="f5-skip-link" href="#article">Skip to article</a>
+
+<div class="f5-container page-top">
+  <header class="f5-topbar">
+    <div class="f5-topbar__lead">
+      <a class="f5-btn f5-btn--icon f5-btn--ghost" href="landing.html" aria-label="Back to Halden home"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">arrow_back</span></span></a>
+    </div>
+    <p class="f5-topbar__title">Halden Journal</p>
+    <div class="f5-topbar__actions">
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--icon" type="button" aria-label="Copy link to article" aria-describedby="tt-share"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">link</span></span></button>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tt-share">Copy link</span>
+      </span>
+      <a class="f5-btn hide-sm" href="#newsletter">
+        <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">mail</span></span>
+        <span class="f5-btn__label">Subscribe</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <article id="article" aria-labelledby="post-title">
+    <header class="article-head col">
+      <p class="f5-eyebrow">Engineering · Field notes</p>
+      <h1 class="f5-h1" id="post-title">How we cut deploys from 14 minutes to 90 seconds</h1>
+      <p class="f5-lead">No new infrastructure, no heroics. Mostly caching, a bit of parallelism, and deleting the steps nobody could explain.</p>
+      <div class="byline">
+        <span class="f5-avatar f5-avatar--lg" aria-hidden="true">PN</span>
+        <div>
+          <strong>Priya Natarajan</strong>
+          <span class="f5-caption">Platform engineer · <time datetime="2026-12-04">Dec 4, 2026</time> · <span class="f5-icon" aria-hidden="true">schedule</span> 8 min read</span>
+        </div>
+      </div>
+      <ul class="f5-row f5-gap-2 tags" role="list" aria-label="Tags">
+        <li><a class="f5-chip" href="#tag-ci"><span class="f5-icon" aria-hidden="true">tag</span>CI/CD</a></li>
+        <li><a class="f5-chip" href="#tag-perf"><span class="f5-icon" aria-hidden="true">tag</span>Performance</a></li>
+        <li><a class="f5-chip" href="#tag-platform"><span class="f5-icon" aria-hidden="true">tag</span>Platform</a></li>
+      </ul>
+    </header>
+
+    <div class="col-wide">
+      <figure class="f5-widget figure">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title">Median deploy time <span class="f5-widget__subtitle">Minutes per release, last 8 sprints</span></h2>
+        </header>
+        <div class="f5-widget__body">
+          <div class="chart" role="img" aria-label="Bar chart: deploy time fell from 14.2 minutes in sprint 1 to 1.5 minutes in sprint 8.">
+            <div><span class="v f5-num">14.2</span><span class="bar" style="height:100%"></span></div>
+            <div><span class="v f5-num">13.8</span><span class="bar" style="height:97%"></span></div>
+            <div><span class="v f5-num">9.6</span><span class="bar" style="height:68%"></span></div>
+            <div><span class="v f5-num">7.1</span><span class="bar" style="height:50%"></span></div>
+            <div><span class="v f5-num">5.4</span><span class="bar" style="height:38%"></span></div>
+            <div><span class="v f5-num">3.0</span><span class="bar" style="height:21%"></span></div>
+            <div><span class="v f5-num">2.2</span><span class="bar" style="height:15%"></span></div>
+            <div><span class="v f5-num">1.5</span><span class="bar" style="height:11%"></span></div>
+          </div>
+          <div class="chart-axis f5-caption" aria-hidden="true"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span></div>
+        </div>
+        <figcaption class="figcap f5-caption">Figure 1. The two big drops are the dependency cache (S3) and splitting the test suite (S6).</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose col">
+      <p>Fourteen minutes doesn't sound like much until you multiply it. Our team deploys about forty times a week, and every one of those deploys had someone watching a progress spinner instead of doing the next thing. That's <strong>nine hours a week</strong> of attention spent waiting.</p>
+      <p>We didn't set out to rebuild the pipeline. We set out to find out where the time went, and it turned out most of it went to work we had already done the day before.</p>
+
+      <h2>Step one: measure before you touch anything</h2>
+      <p>We added a timestamp at the start and end of every pipeline step and shipped the numbers to the same dashboard we use for product metrics. A week later the picture was clear:</p>
+      <ul>
+        <li><strong>Installing dependencies</strong> took 5 minutes 40 seconds, every time, even when the lockfile hadn't changed.</li>
+        <li><strong>The test suite</strong> ran 2,180 tests in one process for 4 minutes 10 seconds.</li>
+        <li><strong>Three legacy steps</strong> took 1 minute 50 seconds combined, and nobody on the team could say what they did.</li>
+      </ul>
+
+      <blockquote class="pullquote">
+        <p>The fastest step in a pipeline is the one you delete. The second fastest is the one you already ran yesterday.</p>
+        <cite class="f5-caption">Priya Natarajan</cite>
+      </blockquote>
+
+      <h2>Step two: cache by lockfile, not by branch</h2>
+      <p>Our old cache key included the branch name, so every new branch started cold. Keying the cache on a hash of the lockfile meant almost every run got a warm hit. The change was four lines:</p>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">description</span>.ci/deploy.yml</h3>
+          <div class="f5-widget__actions">
+            <span class="f5-tooltip-host">
+              <button class="f5-btn f5-btn--icon f5-btn--ghost" type="button" aria-label="Copy code" aria-describedby="tt-copy"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+              <span class="f5-tooltip" role="tooltip" id="tt-copy">Copy code</span>
+            </span>
+          </div>
+        </header>
+        <div class="f5-widget__body">
+<pre class="code"><code><span class="k">cache</span>:
+  <span class="c"># before: key: deps-${{ branch }}</span>
+  <span class="k">key</span>: <span class="s">deps-${{ hashFiles('package-lock.json') }}</span>
+  <span class="k">paths</span>: [<span class="s">node_modules</span>, <span class="s">.build-cache</span>]
+  <span class="k">restore-keys</span>: <span class="s">deps-</span>
+<span class="k">test</span>:
+  <span class="k">parallel</span>: <span class="n">6</span>   <span class="c"># split by timing data, not file count</span></code></pre>
+        </div>
+      </section>
+
+      <p>Install time dropped from 5:40 to 22 seconds on a warm cache. On a cold cache it's unchanged, but cold caches now happen about once a week.</p>
+
+      <h2>Step three: split tests by how long they take</h2>
+      <p>Splitting the suite into six shards by file count helped less than we hoped, because one shard always got the slow integration tests. Splitting by <a href="#timing">recorded timing data</a> instead gave six shards that finish within four seconds of each other.</p>
+      <p>And the three mystery steps? We turned them off for a week behind a flag. Nothing broke. We deleted them. If you want to try the same audit, our <code>pipeline-timer</code> script is on the <a href="#oss">open-source page</a>.</p>
+    </div>
+  </article>
+
+  <!-- About the author -->
+  <div class="end col">
+    <section class="f5-widget author-card" aria-label="About the author">
+      <div class="f5-widget__body">
+        <span class="f5-avatar f5-avatar--lg" aria-hidden="true">PN</span>
+        <div>
+          <strong>Written by Priya Natarajan</strong>
+          <p>Priya works on Halden's build and release tooling. Before that she spent six years keeping a payments pipeline green.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Related posts -->
+  <section class="section f5-container" aria-labelledby="related-title">
+    <div class="section-head">
+      <p class="f5-eyebrow">Keep reading</p>
+      <h2 class="f5-h2" id="related-title">More field notes</h2>
+    </div>
+    <div class="f5-grid f5-grid--3 f5-gap-5 related">
+      <a class="f5-widget" href="#post-1">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">The case against the daily standup</h3></header>
+        <div class="f5-widget__body">
+          <p>We replaced a 15-minute daily call with three written questions. Here's what we learned after a year.</p>
+          <div class="meta"><span class="f5-caption">Culture · 6 min read</span><span class="f5-icon" aria-hidden="true">arrow_outward</span></div>
+        </div>
+      </a>
+      <a class="f5-widget" href="#post-2">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Designing a navbar people notice once</h3></header>
+        <div class="f5-widget__body">
+          <p>Why our app's navigation floats at the bottom, shows only icons, and still tests well with new users.</p>
+          <div class="meta"><span class="f5-caption">Design · 9 min read</span><span class="f5-icon" aria-hidden="true">arrow_outward</span></div>
+        </div>
+      </a>
+      <a class="f5-widget" href="#post-3">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Postgres, partitions and a very long Tuesday</h3></header>
+        <div class="f5-widget__body">
+          <p>A migration that should have taken an hour, the four things that went wrong, and the runbook we wrote after.</p>
+          <div class="meta"><span class="f5-caption">Engineering · 11 min read</span><span class="f5-icon" aria-hidden="true">arrow_outward</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section f5-container" id="newsletter" aria-labelledby="nl-title">
+    <div class="f5-widget newsletter">
+      <div class="f5-widget__body">
+        <div class="newsletter-grid">
+          <div>
+            <h2 class="f5-h3" id="nl-title">Field notes, once a month</h2>
+            <p class="f5-muted">One email with our best engineering and design write-ups. No launches, no promos.</p>
+          </div>
+          <form class="newsletter-form" action="#" onsubmit="return false">
+            <div class="f5-field">
+              <label class="f5-label" for="nl-email">Email</label>
+              <input class="f5-input" id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required aria-describedby="nl-hint">
+            </div>
+            <button class="f5-btn f5-btn--primary" type="submit" style="--h: 52px; --p: 4px">
+              <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">mail</span></span>
+              <span class="f5-btn__label">Subscribe</span>
+            </button>
+            <p class="f5-hint" id="nl-hint"><span class="f5-icon" aria-hidden="true">info</span>Unsubscribe with one click, any time.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer f5-container f5-row f5-spread">
+  <p class="f5-caption">© 2026 Halden Labs. A fictional product for the Framework5 demo.</p>
+  <p class="f5-caption"><a href="#rss">RSS</a> · <a href="landing.html">halden.example</a></p>
+</footer>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="landing.html"><span class="f5-navbar__label">Home</span><span class="f5-icon" aria-hidden="true">home</span></a>
+  <a class="f5-navbar__item" href="landing.html#features"><span class="f5-navbar__label">Features</span><span class="f5-icon" aria-hidden="true">auto_awesome</span></a>
+  <a class="f5-navbar__item" href="landing.html#pricing"><span class="f5-navbar__label">Pricing</span><span class="f5-icon" aria-hidden="true">sell</span></a>
+  <a class="f5-navbar__item" href="blog.html" aria-current="page"><span class="f5-navbar__label">Journal</span><span class="f5-icon" aria-hidden="true">article</span></a>
+  <a class="f5-navbar__item" href="landing.html#signin"><span class="f5-navbar__label">Account</span><span class="f5-icon" aria-hidden="true">person</span></a>
+</nav>
+</body>
+</html>

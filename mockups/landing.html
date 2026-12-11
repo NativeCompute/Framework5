@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Halden · Calm planning for teams that ship</title>
+  <meta name="description" content="Halden turns scattered plans, meetings and status updates into one calm weekly rhythm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Page layout only. Components are used as-is from Framework5. */
+    html { overflow-x: clip; }
+    .page-top { padding-top: var(--f5-space-3); }
+
+    /* Top bar */
+    .brand-mark { background: var(--f5-surface-3); }
+    .brand-mark .f5-icon { font-size: 26px; }
+    .topnav { display: flex; gap: var(--f5-space-1); }
+
+    /* Sections */
+    .section { padding-top: var(--f5-space-9); }
+    .section-head { max-width: 640px; margin-bottom: var(--f5-space-7); }
+    .section-head .f5-h2 { margin-top: var(--f5-space-3); }
+    .section-head .f5-lead { margin-top: var(--f5-space-4); }
+    .section-head--center { margin-inline: auto; text-align: center; }
+
+    /* Hero */
+    .hero { padding-top: var(--f5-space-8); text-align: center; }
+    .hero .f5-display { max-width: 12ch; margin: var(--f5-space-5) auto 0; }
+    .hero .f5-lead { max-width: 56ch; margin: var(--f5-space-5) auto 0; }
+    .hero-ctas { justify-content: center; margin-top: var(--f5-space-7); gap: var(--f5-space-3); }
+    .hero-note { margin-top: var(--f5-space-4); }
+    .hero-note .f5-icon { vertical-align: -0.2em; margin-inline-end: 4px; font-size: 18px; }
+
+    /* Product preview under the hero (shows the glass navbar blur) */
+    .preview { margin-top: var(--f5-space-7); text-align: start; }
+    .preview-grid { display: grid; gap: var(--f5-widget-p); grid-template-columns: 1fr 1.25fr 1.25fr; }
+    .preview-grid > .f5-widget { min-height: 100%; }
+    .spark { display: flex; align-items: flex-end; justify-content: space-between; height: 84px; margin-top: var(--f5-space-5); }
+    .spark > span { width: 14px; border-radius: var(--f5-radius-pill); background: var(--f5-surface-3); }
+    .spark > span:last-child { background: var(--f5-text); }
+    .spark-axis { display: flex; justify-content: space-between; margin-top: var(--f5-space-2); }
+    .cycle-row + .cycle-row { margin-top: var(--f5-space-5); }
+
+    /* Features */
+    .feature p { color: var(--f5-text-2); }
+    .feature-visual { margin-top: var(--f5-space-5); }
+    .kbd-row { display: flex; align-items: center; gap: 6px; color: var(--f5-text-3); }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stats > .f5-stat { padding: var(--f5-space-2) var(--f5-space-5); }
+    .stats > .f5-stat + .f5-stat { border-left: 1px solid var(--f5-line); }
+
+    /* Pricing */
+    .pricing .f5-widget__body { display: flex; flex-direction: column; }
+    .price { display: flex; align-items: baseline; gap: 6px; }
+    .price strong { font-size: var(--f5-fs-4xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .plan-list { list-style: none; padding: 0; margin: var(--f5-space-5) 0 var(--f5-space-6); display: grid; gap: var(--f5-space-3); }
+    .plan-list li { display: flex; gap: var(--f5-space-3); align-items: flex-start; font-size: var(--f5-fs-sm); line-height: 1.4; }
+    .plan-list .f5-icon { font-size: 20px; color: var(--f5-text-2); }
+    .pricing .f5-btn--block { margin-top: auto; }
+    .billing { display: flex; justify-content: center; margin-bottom: var(--f5-space-6); }
+
+    /* Testimonials */
+    .quote { font-size: var(--f5-fs-lg); line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; }
+    .quote-mark { color: var(--f5-text-3); }
+    .person { display: flex; align-items: center; gap: var(--f5-space-3); margin-top: auto; padding-top: var(--f5-space-5); }
+    .person strong { display: block; font-size: var(--f5-fs-sm); }
+    .testimonial { justify-content: flex-start; }
+    .testimonial .f5-widget__body { display: flex; flex-direction: column; gap: var(--f5-space-4); }
+
+    /* Final CTA */
+    .final { text-align: center; padding-block: var(--f5-space-8); }
+    .final .f5-h1 { max-width: 16ch; margin: var(--f5-space-4) auto 0; }
+    .final .f5-lead { max-width: 46ch; margin: var(--f5-space-4) auto 0; }
+    .final .f5-row { justify-content: center; margin-top: var(--f5-space-6); }
+
+    /* Footer */
+    .footer { margin-top: var(--f5-space-9); padding-top: var(--f5-space-7); border-top: 1px solid var(--f5-line); }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--f5-space-6); }
+    .footer h2 { font-family: var(--f5-font-ui); font-size: var(--f5-fs-xs); font-weight: 600; letter-spacing: .04em; color: var(--f5-text-3); margin-bottom: var(--f5-space-3); }
+    .footer ul { list-style: none; padding: 0; display: grid; gap: 2px; }
+    .footer ul a { display: inline-flex; align-items: center; min-height: 36px; color: var(--f5-text-2); text-decoration: none; font-size: var(--f5-fs-sm); }
+    .footer ul a:hover { color: var(--f5-text); }
+    .footer-base { margin-top: var(--f5-space-7); padding-top: var(--f5-space-5); border-top: 1px solid var(--f5-line); }
+
+    @media (max-width: 1024px) {
+      .preview-grid { grid-template-columns: 1fr 1fr; }
+      .preview-grid > :first-child { grid-column: 1 / -1; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--f5-space-5); }
+      .stats > .f5-stat:nth-child(3) { border-left: 0; }
+    }
+    @media (max-width: 760px) {
+      .topnav { display: none; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: var(--f5-space-8); }
+      .section { padding-top: var(--f5-space-8); }
+      .hero-ctas .f5-btn { width: 100%; justify-content: flex-start; }
+      .hero-ctas .f5-btn__label { flex: 1; text-align: center; padding-inline-end: 48px; }
+      .stats > .f5-stat { padding-inline: var(--f5-space-3); }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body class="f5-page">
+<a class="f5-skip-link" href="#main">Skip to content</a>
+
+<div class="f5-container page-top">
+  <header class="f5-topbar">
+    <div class="f5-topbar__lead">
+      <span class="f5-avatar brand-mark" aria-hidden="true"><span class="f5-icon">waves</span></span>
+    </div>
+    <p class="f5-topbar__title">Halden</p>
+    <div class="f5-topbar__actions">
+      <nav class="topnav" aria-label="Sections">
+        <a class="f5-btn f5-btn--ghost" href="#features">Features</a>
+        <a class="f5-btn f5-btn--ghost" href="#pricing">Pricing</a>
+        <a class="f5-btn f5-btn--ghost" href="blog.html">Journal</a>
+      </nav>
+      <a class="f5-btn" href="#signin">Sign in</a>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero f5-container" aria-labelledby="hero-title">
+    <span class="f5-chip"><span class="f5-icon" aria-hidden="true">bolt</span>New: weekly digests that write themselves</span>
+    <h1 class="f5-display" id="hero-title">Plan less. Ship what matters.</h1>
+    <p class="f5-lead">Halden turns scattered plans, meetings and status pings into one calm weekly rhythm, so your team spends its hours on the work itself.</p>
+    <div class="f5-row hero-ctas">
+      <a class="f5-btn f5-btn--primary f5-btn--lg" href="#start">
+        <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+        <span class="f5-btn__label">Start free</span>
+      </a>
+      <a class="f5-btn f5-btn--lg" href="#tour">
+        <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">play_arrow</span></span>
+        <span class="f5-btn__label">Watch the 2-minute tour</span>
+      </a>
+    </div>
+    <p class="hero-note f5-small f5-subtle"><span class="f5-icon" aria-hidden="true">credit_card_off</span>Free for teams up to 10. No card needed.</p>
+
+    <!-- Product preview built from real widgets -->
+    <section class="f5-widget preview" aria-label="Product preview">
+      <header class="f5-widget__head">
+        <h2 class="f5-widget__title">Week 46 <span class="f5-widget__subtitle">Design systems team · 8 people</span></h2>
+        <div class="f5-widget__actions">
+          <span class="f5-avatar-group hide-sm" aria-label="8 members">
+            <span class="f5-avatar">MO</span>
+            <span class="f5-avatar">JR</span>
+            <span class="f5-avatar">AK</span>
+            <span class="f5-avatar">+5</span>
+          </span>
+          <button class="f5-btn f5-btn--icon" type="button" aria-label="Share week"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">ios_share</span></span></button>
+        </div>
+      </header>
+      <div class="f5-widget__body f5-widget__body--tight">
+        <div class="preview-grid">
+          <section class="f5-widget">
+            <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">self_improvement</span>Focus time</h3></header>
+            <div class="f5-widget__body">
+              <div class="f5-stat">
+                <span class="f5-stat__value f5-num">26.5<small>h</small></span>
+                <span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span>4.2h<span>vs last week</span></span>
+              </div>
+              <div class="spark" aria-hidden="true">
+                <span style="height:38%"></span><span style="height:52%"></span><span style="height:44%"></span><span style="height:68%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:94%"></span>
+              </div>
+              <div class="spark-axis f5-caption" aria-hidden="true"><span>Mon</span><span>Sun</span></div>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">flag</span>Goals this cycle</h3></header>
+            <div class="f5-widget__body">
+              <div class="cycle-row">
+                <div class="f5-progress-meta"><span>Token audit</span><strong>9 of 10</strong></div>
+                <div class="f5-progress" role="progressbar" aria-label="Token audit" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="--value:90%"><div class="f5-progress__fill"></div></div>
+              </div>
+              <div class="cycle-row">
+                <div class="f5-progress-meta"><span>Navbar v2</span><strong>6 of 10</strong></div>
+                <div class="f5-progress" role="progressbar" aria-label="Navbar v2" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value:60%"><div class="f5-progress__fill"></div></div>
+              </div>
+              <div class="cycle-row">
+                <div class="f5-progress-meta"><span>Docs migration</span><strong>3 of 10</strong></div>
+                <div class="f5-progress" role="progressbar" aria-label="Docs migration" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="--value:30%"><div class="f5-progress__fill"></div></div>
+              </div>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">event_upcoming</span>Up next</h3></header>
+            <div class="f5-widget__body">
+              <ul class="f5-list f5-list--bleed" role="list">
+                <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">groups</span></span><span class="f5-list__body"><span class="f5-list__title">Cycle review</span><span class="f5-list__meta">Thu · 25 min · async-first</span></span></div></li>
+                <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">edit_note</span></span><span class="f5-list__body"><span class="f5-list__title">Write weekly digest</span><span class="f5-list__meta">Drafted for you · 2 edits</span></span></div></li>
+                <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">rocket_launch</span></span><span class="f5-list__body"><span class="f5-list__title">Ship Navbar v2</span><span class="f5-list__meta">Fri · 4 tasks left</span></span></div></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Features -->
+  <section class="section f5-container" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <p class="f5-eyebrow">Why teams switch</p>
+      <h2 class="f5-h2" id="features-title">Everything your week needs. Nothing it doesn't.</h2>
+      <p class="f5-lead">Six tools you already juggle, folded into one quiet place. Each one does a single job well.</p>
+    </div>
+    <div class="f5-grid f5-grid--3 f5-gap-5">
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">calendar_view_week</span>Weekly rhythm</h3></header>
+        <div class="f5-widget__body">
+          <p>Plan Monday, check in Wednesday, wrap Friday. Halden runs the cadence so you don't have to.</p>
+          <ol class="f5-steps feature-visual" aria-label="Week progress: 3 of 5 days">
+            <li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li></li><li></li>
+          </ol>
+        </div>
+      </section>
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">auto_awesome</span>Digests</h3></header>
+        <div class="f5-widget__body">
+          <p>Every Friday, a two-paragraph summary of what shipped and what slipped, drafted from your actual work.</p>
+          <div class="f5-row feature-visual f5-gap-2"><span class="f5-badge f5-badge--success">12 shipped</span><span class="f5-badge f5-badge--outline">2 slipped</span></div>
+        </div>
+      </section>
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">do_not_disturb_on</span>Focus guard</h3></header>
+        <div class="f5-widget__body">
+          <p>Protects two deep-work blocks a day and quietly declines meetings that land on them.</p>
+          <div class="f5-row feature-visual f5-gap-2"><span class="f5-chip"><span class="f5-icon" aria-hidden="true">schedule</span>9:00 to 11:30</span><span class="f5-chip"><span class="f5-icon" aria-hidden="true">schedule</span>14:00 to 16:00</span></div>
+        </div>
+      </section>
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">forum</span>Async check-ins</h3></header>
+        <div class="f5-widget__body">
+          <p>Three questions, answered whenever suits you. Standups become a two-minute read.</p>
+          <div class="f5-row feature-visual f5-gap-3">
+            <span class="f5-avatar-group" aria-hidden="true"><span class="f5-avatar">LP</span><span class="f5-avatar">DN</span><span class="f5-avatar">SY</span></span>
+            <span class="f5-small f5-muted">7 of 8 checked in</span>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">keyboard</span>Keyboard first</h3></header>
+        <div class="f5-widget__body">
+          <p>Every action is two keys away. Capture a task from anywhere without leaving what you're doing.</p>
+          <div class="kbd-row feature-visual f5-small"><kbd class="f5-kbd">⌘</kbd><kbd class="f5-kbd">K</kbd><span>to open anything</span></div>
+        </div>
+      </section>
+      <section class="f5-widget feature">
+        <header class="f5-widget__head"><h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">sync_alt</span>Plays well with others</h3></header>
+        <div class="f5-widget__body">
+          <p>Two-way sync with your issue tracker, calendar and chat. Halden fills gaps; it doesn't replace tools.</p>
+          <div class="f5-row feature-visual f5-gap-2"><span class="f5-chip">Issues</span><span class="f5-chip">Calendar</span><span class="f5-chip">Chat</span><span class="f5-chip">+14</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="section f5-container" aria-label="Halden in numbers">
+    <div class="f5-widget">
+      <div class="f5-widget__body">
+        <div class="stats">
+          <div class="f5-stat f5-stat--lg"><span class="f5-stat__label">Fewer status meetings</span><span class="f5-stat__value f5-num">38%</span></div>
+          <div class="f5-stat f5-stat--lg"><span class="f5-stat__label">Focus time won back</span><span class="f5-stat__value f5-num">2.4<small>h / day</small></span></div>
+          <div class="f5-stat f5-stat--lg"><span class="f5-stat__label">Teams planning weekly</span><span class="f5-stat__value f5-num">12,400</span></div>
+          <div class="f5-stat f5-stat--lg"><span class="f5-stat__label">Uptime, last 12 months</span><span class="f5-stat__value f5-num">99.98%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section f5-container" id="pricing" aria-labelledby="pricing-title">
+    <div class="section-head section-head--center">
+      <p class="f5-eyebrow">Pricing</p>
+      <h2 class="f5-h2" id="pricing-title">Simple plans that grow with you</h2>
+      <p class="f5-lead">Start free. Upgrade when your team does. Cancel in two clicks.</p>
+    </div>
+    <div class="billing">
+      <fieldset class="f5-segmented" aria-label="Billing period">
+        <label class="f5-segmented__item"><input type="radio" name="billing" value="monthly">Monthly</label>
+        <label class="f5-segmented__item"><input type="radio" name="billing" value="yearly" checked>Yearly · 2 months free</label>
+      </fieldset>
+    </div>
+    <div class="f5-grid f5-grid--3 f5-gap-5 pricing">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Starter <span class="f5-widget__subtitle">For small teams finding their rhythm</span></h3></header>
+        <div class="f5-widget__body">
+          <p class="price"><strong class="f5-num">$0</strong><span class="f5-muted">up to 10 people</span></p>
+          <ul class="plan-list">
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Weekly plans and check-ins</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>3 integrations</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>30 days of history</li>
+          </ul>
+          <a class="f5-btn f5-btn--block" href="#start"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">arrow_forward</span></span><span class="f5-btn__label">Start free</span></a>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Team <span class="f5-widget__subtitle">Most teams pick this</span></h3><div class="f5-widget__actions"><span class="f5-badge f5-badge--outline recommended">Recommended</span></div></header>
+        <div class="f5-widget__body">
+          <p class="price"><strong class="f5-num">$8</strong><span class="f5-muted">per person / month</span></p>
+          <ul class="plan-list">
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Everything in Starter</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Digests and focus guard</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Unlimited integrations and history</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Priority support, 4h response</li>
+          </ul>
+          <a class="f5-btn f5-btn--primary f5-btn--block" href="#start"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">arrow_forward</span></span><span class="f5-btn__label">Try Team free for 14 days</span></a>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Scale <span class="f5-widget__subtitle">For orgs with many teams</span></h3></header>
+        <div class="f5-widget__body">
+          <p class="price"><strong class="f5-num">$14</strong><span class="f5-muted">per person / month</span></p>
+          <ul class="plan-list">
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Everything in Team</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>SSO, SCIM and audit log</li>
+            <li><span class="f5-icon" aria-hidden="true">check_circle</span>Cross-team roadmaps</li>
+          </ul>
+          <a class="f5-btn f5-btn--block" href="#sales"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">chat</span></span><span class="f5-btn__label">Talk to us</span></a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section f5-container" aria-labelledby="quotes-title">
+    <div class="section-head">
+      <p class="f5-eyebrow">From the teams</p>
+      <h2 class="f5-h2" id="quotes-title">Quieter weeks, louder results</h2>
+    </div>
+    <div class="f5-grid f5-grid--3 f5-gap-5">
+      <figure class="f5-widget testimonial">
+        <div class="f5-widget__body">
+          <span class="f5-icon f5-icon--lg quote-mark" aria-hidden="true">format_quote</span>
+          <blockquote class="quote">We dropped two recurring meetings in the first week. Nobody asked for them back.</blockquote>
+          <figcaption class="person"><span class="f5-avatar">MO</span><span><strong>Mara Okafor</strong><span class="f5-caption">Engineering lead, Brightloom</span></span></figcaption>
+        </div>
+      </figure>
+      <figure class="f5-widget testimonial">
+        <div class="f5-widget__body">
+          <span class="f5-icon f5-icon--lg quote-mark" aria-hidden="true">format_quote</span>
+          <blockquote class="quote">The Friday digest is the only status report I actually read, and I didn't have to write it.</blockquote>
+          <figcaption class="person"><span class="f5-avatar">JR</span><span><strong>Jonas Riedel</strong><span class="f5-caption">Head of product, Northfold</span></span></figcaption>
+        </div>
+      </figure>
+      <figure class="f5-widget testimonial">
+        <div class="f5-widget__body">
+          <span class="f5-icon f5-icon--lg quote-mark" aria-hidden="true">format_quote</span>
+          <blockquote class="quote">Focus guard gave my designers their mornings back. Output went up; overtime went down.</blockquote>
+          <figcaption class="person"><span class="f5-avatar">AK</span><span><strong>Aiko Kimura</strong><span class="f5-caption">Design director, Parallel Co.</span></span></figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section f5-container" id="start" aria-labelledby="final-title">
+    <div class="f5-widget">
+      <div class="f5-widget__body final">
+        <p class="f5-eyebrow">Ready when you are</p>
+        <h2 class="f5-h1" id="final-title">Give your team its week back.</h2>
+        <p class="f5-lead">Set up takes four minutes. Your first digest lands this Friday.</p>
+        <div class="f5-row f5-gap-3">
+          <a class="f5-btn f5-btn--primary f5-btn--lg" href="#signup">
+            <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+            <span class="f5-btn__label">Start free</span>
+          </a>
+          <a class="f5-btn f5-btn--ghost f5-btn--lg" href="#sales">
+            <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">chat</span></span>
+            <span class="f5-btn__label">Talk to sales</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer f5-container">
+  <div class="footer-grid">
+    <div class="f5-stack f5-gap-3">
+      <div class="f5-row f5-gap-3"><span class="f5-avatar brand-mark" aria-hidden="true"><span class="f5-icon">waves</span></span><strong class="f5-h4">Halden</strong></div>
+      <p class="f5-small f5-muted" style="max-width: 34ch">Calm planning for teams that ship. Made by a small, remote team across four time zones.</p>
+    </div>
+    <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#status">Status</a></li></ul></nav>
+    <nav aria-labelledby="f-company"><h2 id="f-company">Company</h2><ul><li><a href="#about">About</a></li><li><a href="blog.html">Journal</a></li><li><a href="#careers">Careers</a></li></ul></nav>
+    <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms</a></li><li><a href="#security">Security</a></li></ul></nav>
+  </div>
+  <div class="footer-base f5-row f5-spread">
+    <p class="f5-caption">© 2026 Halden Labs. A fictional product for the Framework5 demo.</p>
+    <p class="f5-caption">Built with Framework5</p>
+  </div>
+</footer>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="landing.html" aria-current="page"><span class="f5-navbar__label">Home</span><span class="f5-icon" aria-hidden="true">home</span></a>
+  <a class="f5-navbar__item" href="#features"><span class="f5-navbar__label">Features</span><span class="f5-icon" aria-hidden="true">auto_awesome</span></a>
+  <a class="f5-navbar__item" href="#pricing"><span class="f5-navbar__label">Pricing</span><span class="f5-icon" aria-hidden="true">sell</span></a>
+  <a class="f5-navbar__item" href="blog.html"><span class="f5-navbar__label">Journal</span><span class="f5-icon" aria-hidden="true">article</span></a>
+  <a class="f5-navbar__item" href="#signin"><span class="f5-navbar__label">Account</span><span class="f5-icon" aria-hidden="true">person</span></a>
+</nav>
+</body>
+</html>
