@@ -289,7 +289,11 @@ and spinner are solid. Reduced motion: the spinner turns slowly. Scale everythin
 `.f5-error--warning` (not that bad): a solid amber warning triangle on a
 backing that follows the triangle (gap 8, concentric corners).
 `.f5-error--critical` (bad): a solid red circle with an X on a round backing.
-Each melts into a pill (corner r 26) holding `__title` and an optional
-`__text`; the pill grows with its text, never narrower than its join needs.
+Emblems are big (triangle 136px wide, circle 112px). Each melts into a pill
+(corner r 26) holding `__title` and an optional `__text`; the pill hugs its
+text (20px side padding). A title-only error whose title fits gets
+`--compact` (added by framework5.js, or by hand): a fixed pill narrower than
+the emblem, joined to it at its corners, so a short word never sits on a
+wide, empty pill.
 Outlines and the 1px hairline are vector paths from `tools/build-errors.py`.
 Use `role="status"` for warnings and `role="alert"` for critical errors.

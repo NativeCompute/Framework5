@@ -2,132 +2,179 @@
 """Solve the outlines of Framework5's error states and write them into
 framework5/components.css between the BEGIN/END build-errors markers.
 
-Both states are an emblem on a backing that hugs it, melted into a message
-pill below by concave fillets (the loader's idea):
-  warning   rounded triangle backing, solid amber rounded triangle inside
+An emblem on a backing that hugs it, melted into a message pill below by
+concave fillets (the loader's idea):
+  warning   rounded-triangle backing, solid amber rounded triangle inside
   critical  round backing, solid red circle with an X inside
-The pill is a rounded rectangle (corner r 26) that grows with its text; the
-emblem is centred, so every x is 50% +- a fixed offset. Units: --u (1px).
-Run from the repo root: python3 tools/build-errors.py
+Two pill fits:
+  default   the pill hugs its text and is wider than the emblem; fillets
+            join the emblem to the pill's top edge (independent of width)
+  compact   short titles: the pill is a fixed width narrower than the
+            emblem's join, so fillets join the emblem to the pill's corners
+Units: --u (1px). Run from the repo root: python3 tools/build-errors.py
 """
 import math, re
 
-RR = 26          # pill corner radius
-F = 12           # melt fillet radius
-GAP = 8          # backing -> emblem gap (concentric)
+RR = 26        # pill corner radius
+F = 10         # fillet radius
+GAP = 8        # backing -> emblem gap (all corners concentric)
 
-def X(x):
-    return f"calc(50% {'+' if x >= 0 else '-'} {abs(x):.3f} * var(--u))"
-def U(v):
-    return f"calc({v:.3f} * var(--u))"
+def X(x): return f"calc(50% {'+' if x >= 0 else '-'} {abs(x):.3f} * var(--u))"
+def U(v): return f"calc({v:.3f} * var(--u))"
+def dist(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
+def toward(c, p, r):   # point on circle (c, r) toward p
+    d = dist(c, p); return (c[0] + (p[0] - c[0]) * r / d, c[1] + (p[1] - c[1]) * r / d)
+def circ_circ_fillet(c1, r1, c2, r2, f, pick):
+    """centre of a circle of radius f externally tangent to both circles"""
+    a_r, b_r = r1 + f, r2 + f
+    d = dist(c1, c2); a = (a_r ** 2 - b_r ** 2 + d * d) / (2 * d); h = math.sqrt(a_r ** 2 - a * a)
+    ex = ((c2[0] - c1[0]) / d, (c2[1] - c1[1]) / d); m = (c1[0] + a * ex[0], c1[1] + a * ex[1])
+    cands = [(m[0] - h * ex[1], m[1] + h * ex[0]), (m[0] + h * ex[1], m[1] - h * ex[0])]
+    return max(cands, key=pick)
+def circ_line_fillet(c, r, y0, f):
+    """centre of a circle of radius f above the line y = y0, tangent to it,
+    externally tangent to circle (c, r), on the right"""
+    py = y0 - f
+    return (c[0] + math.sqrt((r + f) ** 2 - (py - c[1]) ** 2), py)
 
-def pill(y0, t, left_tangent_x):
-    """From the right fillet's line tangent, around the pill, back to the
-    left fillet's line tangent. t = hairline inset (0 outer, 1 inner)."""
+# ---------- emblems ----------
+# critical: circle
+R = 64
+CC = (0.0, R)
+# warning: triangle (60 deg corners). Backing apex r RA, base corners r RB,
+# inner amber triangle GAP inside with radii RA - GAP / RB - GAP.
+RA, RB = 24, 24
+YA = -RA                                    # sharp apex, so the top is at y = 0
+CA = (0.0, YA + 2 * RA)
+N = (math.sin(math.radians(60)), -math.cos(math.radians(60)))   # right side's outward normal
+HI = 118                                    # inner triangle height (sharp)
+Y_IN_APEX = YA + 2 * GAP                    # inner sharp apex
+Y_IN_BASE = Y_IN_APEX + HI
+Y_BK_BASE = Y_IN_BASE + GAP                 # backing base line
+VX = (Y_BK_BASE - YA) / math.tan(math.radians(60))           # backing sharp half base
+KC = (VX - 2 * RB * math.cos(math.radians(30)), Y_BK_BASE - RB)   # backing base-corner centre
+
+# ---------- pills ----------
+Y0C = 2 * R - 6               # circle: pill top
+Y0W = Y_IN_BASE               # triangle: pill top = the amber triangle's base
+W_C = 132                     # compact widths
+W_W = 140
+
+def pill(y0, t, entry_x, compact, w):
+    """from the right junction, round the pill, to the left junction"""
     r = RR - t
-    return [
-        f"hline to calc(100% - {RR} * var(--u))",
-        f"arc to calc(100% - {t}px) {U(y0 + RR)} of {U(r)} cw",
-        f"vline to calc(100% - {RR} * var(--u))",
-        f"arc to calc(100% - {RR} * var(--u)) calc(100% - {t}px) of {U(r)} cw",
-        f"hline to calc({RR} * var(--u))",
-        f"arc to {t}px calc(100% - {RR} * var(--u)) of {U(r)} cw",
-        f"vline to {U(y0 + RR)}",
-        f"arc to calc({RR} * var(--u)) {U(y0 + t)} of {U(r)} cw",
-        f"hline to {X(-left_tangent_x)}",
-    ]
+    cmds = []
+    if compact:
+        cmds.append(f"arc to calc(100% - {t}px) {U(y0 + RR)} of {U(r)} cw")
+    else:
+        cmds += [f"hline to calc(100% - {RR} * var(--u))",
+                 f"arc to calc(100% - {t}px) {U(y0 + RR)} of {U(r)} cw"]
+    cmds += [f"vline to calc(100% - {RR} * var(--u))",
+             f"arc to calc(100% - {RR} * var(--u)) calc(100% - {t}px) of {U(r)} cw",
+             f"hline to calc({RR} * var(--u))",
+             f"arc to {t}px calc(100% - {RR} * var(--u)) of {U(r)} cw",
+             f"vline to {U(y0 + RR)}"]
+    if not compact:
+        cmds += [f"arc to calc({RR} * var(--u)) {U(y0 + t)} of {U(r)} cw"]
+    return cmds
 
-# ---------------- warning: triangle ----------------
-RA = 20                      # backing apex radius
-YA = -RA                     # sharp apex y, so the rounded top sits at y = 0
-CA = (0.0, YA + 2 * RA)      # apex arc centre (60deg corner: centre 2r below)
-S60, C60 = math.sin(math.radians(60)), math.cos(math.radians(60))
-N = (S60, -C60)              # outward normal of the right side
-D = (C60, S60)               # right side direction, downwards
-Y0W = 72                     # pill top
+def build(kind, compact, t):
+    """right-half segments from the top, pill, mirrored left half"""
+    segs = []      # (kind, endpoint, radius, dir) ; kind 'line' or 'arc'
+    if kind == "critical":
+        y0 = Y0C
+        if compact:
+            K = (W_C / 2 - RR, y0 + RR)
+            P = circ_circ_fillet(CC, R, K, RR, F, pick=lambda p: -p[1])
+            start = toward(CC, P, R - t)
+            segs.append(("arc", toward(K, P, RR - t), F + t, "ccw"))
+        else:
+            P = circ_line_fillet(CC, R, y0, F)
+            start = toward(CC, P, R - t)
+            segs.append(("arc", (P[0], y0 + t), F + t, "ccw"))
+        top = ("arc", (start[0], start[1]), R - t, "cw large")
+    else:
+        y0 = Y0W
+        apex = (CA[0] + N[0] * (RA - t), CA[1] + N[1] * (RA - t))
+        start = apex
+        side_t = (KC[0] + N[0] * (RB - t), KC[1] + N[1] * (RB - t))
+        segs.append(("line", side_t, None, None))
+        if compact:
+            K = (W_W / 2 - RR, y0 + RR)
+            P = circ_circ_fillet(KC, RB, K, RR, F, pick=lambda p: p[0] - p[1])
+            segs.append(("arc", toward(KC, P, RB - t), RB - t, "cw"))
+            segs.append(("arc", toward(K, P, RR - t), F + t, "ccw"))
+        else:
+            P = circ_line_fillet(KC, RB, y0, F)
+            segs.append(("arc", toward(KC, P, RB - t), RB - t, "cw"))
+            segs.append(("arc", (P[0], y0 + t), F + t, "ccw"))
+        top = ("arc", None, RA - t, "cw")
+    word = "from" if t == 0 else "move to"
+    cmds = [f"{word} {X(-start[0])} {U(start[1])}",
+            f"arc to {X(start[0])} {U(start[1])} of {U(top[2])} {top[3]}"]
+    pts = [start]
+    for k, p, r, d in segs:
+        cmds.append(f"line to {X(p[0])} {U(p[1])}" if k == "line" else f"arc to {X(p[0])} {U(p[1])} of {U(r)} {d}")
+        pts.append(p)
+    entry = pts[-1]
+    cmds += pill(y0, t, entry[0], compact, None)
+    if not compact:
+        cmds.append(f"hline to {X(-entry[0])}")
+    else:
+        # last pill command must land on the mirrored entry point on the corner circle
+        cmds.append(f"arc to {X(-entry[0])} {U(entry[1])} of {U(RR - t)} cw")
+    for i in range(len(segs) - 1, -1, -1):
+        k, p, r, d = segs[i]
+        a = pts[i]
+        cmds.append(f"line to {X(-a[0])} {U(a[1])}" if k == "line" else f"arc to {X(-a[0])} {U(a[1])} of {U(r)} {d}")
+    cmds.append("close")
+    return cmds, P, y0
 
-def tri(t):
-    """outer (t=0) / inner hairline (t=1) path of the warning backing"""
-    ra = RA - t
-    apex = (CA[0] + N[0] * ra, CA[1] + N[1] * ra)
-    # right side meets the pill top at Q; fillet centre on the bisector
-    q = ((Y0W - YA) / math.tan(math.radians(60)), Y0W)
-    fc = (q[0] + F / math.tan(math.radians(60)), Y0W - F)
-    side_t = (fc[0] - N[0] * (F + t), fc[1] - N[1] * (F + t))
-    line_t = (fc[0], Y0W + t)
-    cmds = [f"{'from' if t == 0 else 'move to'} {X(-side_t[0])} {U(side_t[1])}",
-            f"line to {X(-apex[0])} {U(apex[1])}",
-            f"arc to {X(apex[0])} {U(apex[1])} of {U(ra)} cw",
-            f"line to {X(side_t[0])} {U(side_t[1])}",
-            f"arc to {X(line_t[0])} {U(line_t[1])} of {U(F + t)} ccw"]
-    cmds += pill(Y0W, t, line_t[0])
-    cmds += [f"arc to {X(-side_t[0])} {U(side_t[1])} of {U(F + t)} ccw", "close"]
-    return cmds, fc[0]
+def shape(outer, inner=None):
+    s = ",\n    ".join(outer)
+    if inner: return "shape(evenodd " + s + ",\n    " + ",\n    ".join(inner) + ")"
+    return "shape(" + s + ")"
 
-# the amber triangle inside: the backing's sides moved in by GAP, corners
-# r = RA - GAP at the apex (concentric) and the same at the base
+out = []
+info = {}
+for kind in ("warning", "critical"):
+    for compact in (False, True):
+        o, P, y0 = build(kind, compact, 0); i, _, _ = build(kind, compact, 1)
+        sel = f".f5-error--{kind}" + (".f5-error--compact" if compact else ":not(.f5-error--compact)")
+        out.append(f"{sel}::before {{ clip-path: {shape(o)}; }}")
+        out.append(f"{sel}::after {{ clip-path: {shape(o, i)}; }}")
+        info[(kind, compact)] = (P, y0)
+
+# inner amber triangle (in its own box)
 ri = RA - GAP
 apex_i = (CA[0] + N[0] * ri, CA[1] + N[1] * ri)
-side = 2 * (YA + GAP / C60 * 1) * 0  # unused, kept simple below
-h_apex_sharp = YA + GAP / math.sin(math.radians(30))          # inner sharp apex y
-base_y = Y0W                                                   # inner base sits on the pill top
-half = (base_y - h_apex_sharp) / math.tan(math.radians(60))   # inner half base
-V = (half, base_y)
-bc = (V[0] - 2 * ri * math.cos(math.radians(30)), V[1] - 2 * ri * math.sin(math.radians(30)))
-b_side = (bc[0] + N[0] * ri, bc[1] + N[1] * ri)
-b_base = (bc[0], base_y)
+half_i = (Y_IN_BASE - Y_IN_APEX) / math.tan(math.radians(60))
+bci = (half_i - 2 * ri * math.cos(math.radians(30)), Y_IN_BASE - ri)
+b_side = (bci[0] + N[0] * ri, bci[1] + N[1] * ri)
 top_i = CA[1] - ri
-tri_box = (2 * half, base_y - top_i)
-def bx(x):   # x in the inner triangle's own box
-    return f"calc(50% {'+' if x >= 0 else '-'} {abs(x):.3f} * var(--u))"
-def by(y):
-    return U(y - top_i)
-inner_tri = ["from " + f"{bx(apex_i[0])} {by(apex_i[1])}",
-             f"line to {bx(b_side[0])} {by(b_side[1])}",
-             f"arc to {bx(b_base[0])} {by(b_base[1])} of {U(ri)} cw",
-             f"hline to {bx(-b_base[0])}",
-             f"arc to {bx(-b_side[0])} {by(b_side[1])} of {U(ri)} cw",
-             f"line to {bx(-apex_i[0])} {by(apex_i[1])}",
-             f"arc to {bx(apex_i[0])} {by(apex_i[1])} of {U(ri)} cw",
-             "close"]
+def by(y): return U(y - top_i)
+tri = ["from " + f"{X(apex_i[0])} {by(apex_i[1])}",
+       f"line to {X(b_side[0])} {by(b_side[1])}",
+       f"arc to {X(bci[0])} {by(Y_IN_BASE)} of {U(ri)} cw",
+       f"hline to {X(-bci[0])}",
+       f"arc to {X(-b_side[0])} {by(b_side[1])} of {U(ri)} cw",
+       f"line to {X(-apex_i[0])} {by(apex_i[1])}",
+       f"arc to {X(apex_i[0])} {by(apex_i[1])} of {U(ri)} cw", "close"]
 
-# ---------------- critical: circle ----------------
-R = 44
-Y0C = 2 * R - 8
-def circ(t):
-    dy = (Y0C - F) - R
-    fx = math.sqrt((R + F) ** 2 - dy ** 2)
-    k = (R - t) / (R + F)
-    tc = (fx * k, R + dy * k)
-    cmds = [f"{'from' if t == 0 else 'move to'} {X(-tc[0])} {U(tc[1])}",
-            f"arc to {X(tc[0])} {U(tc[1])} of {U(R - t)} cw large",
-            f"arc to {X(fx)} {U(Y0C + t)} of {U(F + t)} ccw"]
-    cmds += pill(Y0C, t, fx)
-    cmds += [f"arc to {X(-tc[0])} {U(tc[1])} of {U(F + t)} ccw", "close"]
-    return cmds, fx
-
-def shape(cmds, evenodd_inner=None):
-    body = ",\n    ".join(cmds)
-    if evenodd_inner:
-        return "shape(evenodd " + body + ",\n    " + ",\n    ".join(evenodd_inner) + ")"
-    return "shape(" + body + ")"
-
-w0, wfx = tri(0); w1, _ = tri(1)
-c0, cfx = circ(0); c1, _ = circ(1)
-
-css = f"""/* BEGIN build-errors (generated by tools/build-errors.py; edit the script) */
-.f5-error--warning {{ --y0: {U(Y0W)}; --min-w: {U(2 * wfx + 2 * RR)}; }}
-.f5-error--critical {{ --y0: {U(Y0C)}; --min-w: {U(2 * cfx + 2 * RR)}; }}
-.f5-error--warning::before {{ clip-path: {shape(w0)}; }}
-.f5-error--warning::after {{ clip-path: {shape(w0, w1)}; }}
-.f5-error--critical::before {{ clip-path: {shape(c0)}; }}
-.f5-error--critical::after {{ clip-path: {shape(c0, c1)}; }}
+wP = info[("warning", False)][0][0]; cP = info[("critical", False)][0][0]
+tri_w = 2 * half_i
+css = "/* BEGIN build-errors (generated by tools/build-errors.py; edit the script) */\n" + f"""\
+.f5-error--warning {{ --y0: {U(Y0W)}; --min-w: {U(2 * wP + 2 * RR)}; }}
+.f5-error--critical {{ --y0: {U(Y0C)}; --min-w: {U(2 * cP + 2 * RR)}; }}
+.f5-error--warning.f5-error--compact {{ --w: {U(W_W)}; }}
+.f5-error--critical.f5-error--compact {{ --w: {U(W_C)}; }}
+""" + "\n".join(out) + f"""
 .f5-error--warning .f5-error__icon {{
   top: {U(top_i)};
-  width: {U(tri_box[0])};
-  height: {U(tri_box[1])};
-  padding-top: {U(tri_box[1] * 0.33)};
-  clip-path: {shape(inner_tri)};
+  width: {U(tri_w)};
+  height: {U(Y_IN_BASE - top_i)};
+  padding-top: {U((Y_IN_BASE - top_i) * 0.30)};
+  clip-path: {shape(tri)};
 }}
 .f5-error--critical .f5-error__icon {{
   top: {U(GAP)};
@@ -141,11 +188,8 @@ css = f"""/* BEGIN build-errors (generated by tools/build-errors.py; edit the sc
 
 p = "framework5/components.css"
 s = open(p).read()
-if "/* BEGIN build-errors" in s:
-    s = re.sub(r"/\* BEGIN build-errors.*?/\* END build-errors \*/", lambda m: css, s, flags=re.S)
-else:
-    s = s.rstrip() + "\n\n" + css + "\n"
+s = re.sub(r"/\* BEGIN build-errors.*?/\* END build-errors \*/", lambda m: css, s, flags=re.S)
 open(p, "w").write(s)
-print("warning fillet x", round(wfx, 3), "min width", round(2 * wfx + 2 * RR, 1))
-print("critical fillet x", round(cfx, 3), "min width", round(2 * cfx + 2 * RR, 1))
-print("inner triangle box", [round(v, 2) for v in tri_box], "top", round(top_i, 2))
+for k, v in info.items(): print(k, "fillet centre", [round(c, 2) for c in v[0]], "y0", v[1])
+print("min widths: warning", round(2 * wP + 2 * RR, 1), "critical", round(2 * cP + 2 * RR, 1))
+print("triangle backing max half width ~", round(KC[0] + RB, 1), "inner tri width", round(tri_w, 1))
