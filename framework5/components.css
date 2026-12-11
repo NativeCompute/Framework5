@@ -350,7 +350,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 
 .f5-navbar__item {
-  position: relative;
+  /* not positioned: the label is placed against the whole bar, so it sits
+     centred in the strip the bar gains on top, not above the icon */
   display: grid;
   place-items: center;
   flex: none;
@@ -388,7 +389,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-navbar__label {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + var(--p));
+  top: var(--p);
   height: var(--strip);
   display: flex;
   align-items: center;
@@ -407,11 +408,6 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
     translate var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
 }
 .f5-navbar__item[aria-current] .f5-navbar__label { color: var(--f5-accent, #ff6b1a); }
-/* edge items: keep long labels inside the bar */
-.f5-navbar__item:nth-child(1 of .f5-navbar__item) .f5-navbar__label { left: 0; translate: 0 6px; }
-.f5-navbar__item:nth-last-child(1 of .f5-navbar__item) .f5-navbar__label { left: auto; right: 0; translate: 0 6px; }
-.f5-navbar__item:nth-child(1 of .f5-navbar__item) .f5-navbar__label,
-.f5-navbar__item:nth-last-child(1 of .f5-navbar__item) .f5-navbar__label { padding-inline: 6px; }
 
 .f5-navbar__item:hover .f5-navbar__label,
 .f5-navbar__item:focus-visible .f5-navbar__label,
@@ -420,11 +416,6 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   translate: -50% 0;
   transition-delay: 60ms, 0ms;
 }
-.f5-navbar__item:nth-child(1 of .f5-navbar__item):hover .f5-navbar__label,
-.f5-navbar__item:nth-child(1 of .f5-navbar__item):focus-visible .f5-navbar__label,
-.f5-navbar__item:nth-last-child(1 of .f5-navbar__item):hover .f5-navbar__label,
-.f5-navbar__item:nth-last-child(1 of .f5-navbar__item):focus-visible .f5-navbar__label,
-.f5-navbar.is-open .f5-navbar__item[aria-current]:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
 /* While another item is hovered, hide the "always on" current label */
 .f5-navbar.is-open:has(.f5-navbar__item:not([aria-current]):hover) .f5-navbar__item[aria-current]:not(:hover) .f5-navbar__label { opacity: 0; }
 
@@ -435,7 +426,6 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 @media (hover: none) {
   .f5-navbar:has(.f5-navbar__item[aria-current]) { padding-top: calc(var(--p) + var(--strip)); }
   .f5-navbar__item[aria-current] .f5-navbar__label { opacity: 1; translate: -50% 0; }
-  .f5-navbar__item[aria-current]:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
   .f5-navbar__item:not([aria-current]):hover { background: transparent; color: var(--f5-text-2, #a3a3ab); }
   .f5-navbar__item:not([aria-current]):hover .f5-navbar__label { opacity: 0; }
 }
@@ -1304,7 +1294,6 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   .f5-btn:active, .f5-btn:active .f5-btn__icon, .f5-navbar__item:active .f5-icon { transform: none; }
   .f5-btn:hover .f5-btn__icon .f5-icon { transform: none; }
   .f5-navbar__label { translate: -50% 0; }
-  .f5-navbar__item:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
   .f5-toast, .f5-modal[open], .f5-modal:popover-open, .f5-modal::backdrop { animation: none !important; }
   .f5-progress--indeterminate .f5-progress__fill { animation: none; width: 100%; opacity: .5; }
 }
