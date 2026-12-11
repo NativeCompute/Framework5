@@ -140,6 +140,21 @@
   --f5-carve-tile: 1.11;   /* width of the carve mask tile (x h) */
   --f5-carve-gap: 0.090;    /* ring width as a fraction of h */
   --f5-carve-line-w: 0.020;   /* hairline width as a fraction of h */
+  /* vector outline (fractions of h); the hairline's inner edge moves the
+     tangent point by w * kx / w * ky, see components.css */
+  --f5-carve-fx: 1.0425;
+  --f5-carve-tx: 0.9707;
+  --f5-carve-ty: 0.1443;
+  --f5-carve-rn: 0.5900;
+  --f5-carve-f: 0.0900;
+  --f5-carve-kx: 0.7978;
+  --f5-carve-ky: 0.6029;
+  /* Round mask for icon circles. Drawn from the distance to the centre with a
+     1px edge ramp shaped for light-on-dark (coverage^0.5), so circles stay
+     round at any zoom instead of showing the flat runs that border-radius
+     rasterisation leaves at the top, bottom and sides. */
+  --f5-round-edge: 1px;   /* about one device pixel; narrowed on denser screens below */
+  --f5-round-mask: radial-gradient(closest-side, #000 calc(100% - var(--f5-round-edge)), rgb(0 0 0 / .87) calc(100% - var(--f5-round-edge) * .75), rgb(0 0 0 / .71) calc(100% - var(--f5-round-edge) * .5), rgb(0 0 0 / .5) calc(100% - var(--f5-round-edge) * .25), transparent 100%);
   --f5-navbar-clearance: 120px;   /* .f5-page bottom padding: clears the floating navbar */
   --f5-hit: 44px;                 /* minimum hit area (Fitts) */
 
@@ -210,3 +225,9 @@
   --f5-accent-soft: rgba(255, 214, 10, 0.14);
   --f5-accent-rgb: 255 214 10;
 }
+
+/* Keep the icon-circle edge ramp at about one device pixel. */
+@media (min-resolution: 1.75dppx) { :root { --f5-round-edge: .55px; } }
+@media (min-resolution: 2.5dppx)  { :root { --f5-round-edge: .36px; } }
+@media (min-resolution: 3.5dppx)  { :root { --f5-round-edge: .27px; } }
+
