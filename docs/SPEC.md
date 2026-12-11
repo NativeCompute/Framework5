@@ -253,6 +253,22 @@ motion fades only. Markup: trigger `aria-haspopup="menu" aria-controls`, menu
 `__hint`, `__check`), `__group`, `__heading`, `__sep`, `--danger`;
 `data-f5-align="start|center|end"`.
 
+**Advanced form controls** — `framework5/forms.css` + `forms.js` (load after
+`menu.js`). `.f5-picker` is a field-shaped button (looks like `.f5-select`)
+that opens a melting `.f5-menu` popup: `.f5-combo` (searchable select: search
+pill + `role=listbox` of `.f5-option` pills, same sizes as menu items,
+selected = solid accent, accent- and case-insensitive search over label, hint
+and `data-keywords`) or `.f5-datepicker` (built in JS: month grid of 44 day
+circles that become pills of the same radius in a wider field; title opens a
+year then month grid; `data-f5-min/max/week-start`). Each writes into a
+`hidden` text input inside the popup and fires input + change. `.f5-slider`:
+pill track, accent fill carved around a full-height thumb (accent-2) that shows
+the value, native range input on top for keys/AT; `data-f5-suffix`,
+`data-f5-ticks`. `.f5-upload`: dashed drop zone (`<label>` around the file
+input; `--compact` one-row variant) and carved 56px `.f5-file` rows (thumbnail
+or file icon circle, opaque accent progress tint, error rows that say how to
+fix; `data-f5-max-size`, event `f5-upload-files`).
+
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,

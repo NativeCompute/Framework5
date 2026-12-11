@@ -85,6 +85,7 @@
       <a class="f5-chip" href="#progress">Progress</a>
       <a class="f5-chip" href="#tabs">Tabs</a>
       <a class="f5-chip" href="#menu">Menu</a>
+      <a class="f5-chip" href="#pickers">Select, date, slider, upload</a>
       <a class="f5-chip" href="#loading">Loading</a>
       <a class="f5-chip" href="#errors">Errors</a>
       <a class="f5-chip" href="#toast">Toast</a>
@@ -733,6 +734,159 @@
 &lt;script src="framework5/menu.js" defer&gt;&lt;/script&gt;</code></pre>
   </section>
 
+  <!-- ================================================================ ADVANCED FORMS -->
+  <section class="docs-section" id="pickers">
+    <header>
+      <p class="f5-eyebrow">Advanced forms</p>
+      <h2 class="f5-h2">Searchable select, date picker, slider, upload</h2>
+      <p>The select and the date picker are field-shaped buttons whose popup melts out of the field, exactly like a popup menu: one outline, one hairline, concave fillets. A button with an icon circle melts from the circle. The slider's accent fill is carved around a full-height thumb that shows the value. Uploads drop onto a dashed zone and list as carved rows that fill as they upload. Everything works from the keyboard and writes into a real form input. Needs <code>framework5/menu.js</code> then <code>framework5/forms.js</code>.</p>
+    </header>
+    <section class="f5-widget">
+      <div class="f5-widget__body">
+        <div class="docs-field-grid">
+          <div class="f5-field">
+            <span class="f5-label" id="d-tz-label">Time zone</span>
+            <button type="button" class="f5-picker" id="d-tz" aria-haspopup="listbox" aria-controls="d-tz-pop" aria-labelledby="d-tz-label d-tz-value"><span class="f5-icon" aria-hidden="true">public</span><span class="f5-picker__value" id="d-tz-value">Eastern Time</span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-combo" id="d-tz-pop" popover="manual">
+              <input name="tz" value="America/New_York" hidden>
+              <div class="f5-menu__list">
+                <div class="f5-combo__search"><span class="f5-icon" aria-hidden="true">search</span><input class="f5-combo__input" type="search" role="combobox" aria-label="Search time zones" placeholder="City or zone"></div>
+                <div class="f5-combo__listbox" role="listbox" aria-label="Time zones">
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g0"><p class="f5-menu__heading" id="d-tz-g0">Americas</p>
+            <div class="f5-option" role="option" data-value="Pacific/Honolulu" data-keywords="Honolulu" aria-selected="false"><span class="f5-menu__label">Hawaii</span><span class="f5-menu__hint">UTC−10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Anchorage" data-keywords="Anchorage" aria-selected="false"><span class="f5-menu__label">Alaska</span><span class="f5-menu__hint">UTC−09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Los_Angeles" data-keywords="Los Angeles San Francisco Seattle Vancouver" aria-selected="false"><span class="f5-menu__label">Pacific Time</span><span class="f5-menu__hint">UTC−08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Denver" data-keywords="Denver Phoenix Calgary" aria-selected="false"><span class="f5-menu__label">Mountain Time</span><span class="f5-menu__hint">UTC−07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Chicago" data-keywords="Chicago Dallas Mexico City" aria-selected="false"><span class="f5-menu__label">Central Time</span><span class="f5-menu__hint">UTC−06:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/New_York" data-keywords="New York Toronto Miami Boston" aria-selected="true"><span class="f5-menu__label">Eastern Time</span><span class="f5-menu__hint">UTC−05:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Halifax" data-keywords="Halifax" aria-selected="false"><span class="f5-menu__label">Atlantic Time</span><span class="f5-menu__hint">UTC−04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Sao_Paulo" data-keywords="Brasil Brazil" aria-selected="false"><span class="f5-menu__label">São Paulo</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Argentina/Buenos_Aires" data-keywords="Argentina" aria-selected="false"><span class="f5-menu__label">Buenos Aires</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g1"><p class="f5-menu__heading" id="d-tz-g1">Europe and Africa</p>
+            <div class="f5-option" role="option" data-value="Europe/London" data-keywords="GMT Dublin Lisbon UK" aria-selected="false"><span class="f5-menu__label">London</span><span class="f5-menu__hint">UTC+00:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Berlin" data-keywords="CET Paris Madrid Rome Amsterdam" aria-selected="false"><span class="f5-menu__label">Berlin</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Africa/Lagos" data-keywords="Nigeria" aria-selected="false"><span class="f5-menu__label">Lagos</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Athens" data-keywords="Helsinki Kyiv Bucharest" aria-selected="false"><span class="f5-menu__label">Athens</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Africa/Johannesburg" data-keywords="South Africa Cairo" aria-selected="false"><span class="f5-menu__label">Johannesburg</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Istanbul" data-keywords="Moscow Riyadh Nairobi" aria-selected="false"><span class="f5-menu__label">Istanbul</span><span class="f5-menu__hint">UTC+03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Dubai" data-keywords="Abu Dhabi" aria-selected="false"><span class="f5-menu__label">Dubai</span><span class="f5-menu__hint">UTC+04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g2"><p class="f5-menu__heading" id="d-tz-g2">Asia and Pacific</p>
+            <div class="f5-option" role="option" data-value="Asia/Kolkata" data-keywords="Mumbai Delhi Bangalore Kolkata" aria-selected="false"><span class="f5-menu__label">India</span><span class="f5-menu__hint">UTC+05:30</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Bangkok" data-keywords="Jakarta Hanoi" aria-selected="false"><span class="f5-menu__label">Bangkok</span><span class="f5-menu__hint">UTC+07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Singapore" data-keywords="Hong Kong Beijing Shanghai Perth Taipei" aria-selected="false"><span class="f5-menu__label">Singapore</span><span class="f5-menu__hint">UTC+08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Tokyo" data-keywords="Seoul Japan Korea" aria-selected="false"><span class="f5-menu__label">Tokyo</span><span class="f5-menu__hint">UTC+09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Australia/Sydney" data-keywords="Melbourne Brisbane Australia" aria-selected="false"><span class="f5-menu__label">Sydney</span><span class="f5-menu__hint">UTC+10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Pacific/Auckland" data-keywords="New Zealand Wellington" aria-selected="false"><span class="f5-menu__label">Auckland</span><span class="f5-menu__hint">UTC+12:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+                </div>
+              </div>
+            </div>
+            <p class="f5-hint">Search by city, like "Paris" or "Seoul".</p>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-proj-label">Project</span>
+            <button type="button" class="f5-picker" id="d-proj" aria-haspopup="listbox" aria-controls="d-proj-pop" aria-labelledby="d-proj-label d-proj-value"><span class="f5-picker__value" id="d-proj-value">Mobile app</span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-combo" id="d-proj-pop" popover="manual">
+              <input name="project" value="mobile" hidden>
+              <div class="f5-menu__list">
+                <div class="f5-combo__search"><span class="f5-icon" aria-hidden="true">search</span><input class="f5-combo__input" type="search" role="combobox" aria-label="Search projects" placeholder="Search projects"></div>
+                <div class="f5-combo__listbox" role="listbox" aria-label="Projects">
+          <div class="f5-option" role="option" data-value="kestrel" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">language</span></span><span class="f5-menu__label">Kestrel web</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="mobile" aria-selected="true"><span class="f5-menu__icon"><span class="f5-icon">smartphone</span></span><span class="f5-menu__label">Mobile app</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="api" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">api</span></span><span class="f5-menu__label">Public API</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="billing" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">credit_card</span></span><span class="f5-menu__label">Billing revamp</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="onboard" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">waving_hand</span></span><span class="f5-menu__label">Onboarding</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="growth" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">science</span></span><span class="f5-menu__label">Growth experiments</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="design" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">palette</span></span><span class="f5-menu__label">Design system</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="infra" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">dns</span></span><span class="f5-menu__label">Infrastructure</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-due-label">Due date</span>
+            <button type="button" class="f5-picker" id="d-due" aria-haspopup="dialog" aria-controls="d-due-pop" aria-labelledby="d-due-label d-due-value"><span class="f5-icon" aria-hidden="true">calendar_month</span><span class="f5-picker__value" id="d-due-value" data-placeholder="Pick a date"></span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-datepicker" id="d-due-pop" popover="manual" aria-label="Choose a due date" data-f5-week-start="1">
+              <input name="due" value="2026-12-18" hidden>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-vol-label">Volume</span>
+            <div class="f5-slider" data-f5-suffix="%" style="--v:.64">
+              <input class="f5-slider__input" type="range" min="0" max="100" value="64" aria-labelledby="d-vol-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">64%</span></span>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-lag-label">Alert when a goal is behind by</span>
+            <div class="f5-slider" data-f5-suffix="%" data-f5-ticks style="--v:.25">
+              <input class="f5-slider__input" type="range" min="10" max="50" step="5" value="20" aria-labelledby="d-lag-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">20%</span></span>
+            </div>
+            <div class="f5-slider-scale" aria-hidden="true"><span>10%</span><span>50%</span></div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-dis-label">Disabled</span>
+            <div class="f5-slider f5-slider--sm" style="--v:.3">
+              <input class="f5-slider__input" type="range" min="0" max="10" value="3" disabled aria-labelledby="d-dis-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">3</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <span class="docs-label" style="margin-top:28px">Melting from an icon circle</span>
+    <div class="docs-demo" style="min-height:120px; align-items:flex-start">
+      <button type="button" class="f5-btn f5-btn--icon-end" aria-haspopup="dialog" aria-controls="d-ship-pop" id="d-ship"><span class="f5-btn__icon"><span class="f5-icon f5-menu-chevron">expand_more</span></span><span class="f5-btn__label">Ship <span class="f5-picker__value">Dec 21, 2026</span></span></button>
+      <div class="f5-menu f5-datepicker" id="d-ship-pop" popover="manual" aria-label="Choose a ship date" data-f5-min="2026-12-11" data-f5-max="2027-06-30">
+        <input name="ship" value="2026-12-21" hidden>
+      </div>
+    </div>
+    <span class="docs-label" style="margin-top:28px">File upload</span>
+    <div class="docs-field-grid" style="align-items:start">
+      <div class="f5-upload" data-f5-max-size="10MB" data-f5-simulate>
+        <label class="f5-upload__zone">
+          <input class="f5-upload__input" type="file" name="files" multiple accept=".pdf,.csv,image/*">
+          <span class="f5-upload__icon" aria-hidden="true"><span class="f5-icon">upload</span></span>
+          <span class="f5-upload__title">Drop files here</span>
+          <span class="f5-upload__hint">PDF, CSV or images, up to 10 MB each</span>
+          <span class="f5-btn" aria-hidden="true"><span class="f5-btn__icon"><span class="f5-icon">add</span></span><span class="f5-btn__label">Choose files</span></span>
+        </label>
+        <ul class="f5-upload__files" aria-label="Files"></ul>
+      </div>
+      <div class="f5-upload f5-upload--compact" data-f5-max-size="5MB" data-f5-simulate>
+        <label class="f5-upload__zone">
+          <input class="f5-upload__input" type="file" name="logo" accept="image/*">
+          <span class="f5-upload__icon" aria-hidden="true"><span class="f5-icon">add_photo_alternate</span></span>
+          <span class="f5-upload__text"><span class="f5-upload__title">Workspace logo</span><span class="f5-upload__hint">Drop an image, up to 5 MB</span></span>
+          <span class="f5-btn" aria-hidden="true">Choose</span>
+        </label>
+        <ul class="f5-upload__files" aria-label="Logo"></ul>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;button type="button" class="f5-picker" aria-haspopup="listbox" aria-controls="tz-pop"&gt;…&lt;/button&gt;
+&lt;div class="f5-menu f5-combo" id="tz-pop" popover="manual"&gt;
+  &lt;input name="tz" value="America/New_York" hidden&gt;
+  &lt;div class="f5-menu__list"&gt;
+    &lt;div class="f5-combo__search"&gt;&lt;input class="f5-combo__input" role="combobox" aria-label="Search"&gt;&lt;/div&gt;
+    &lt;div class="f5-combo__listbox" role="listbox"&gt;
+      &lt;div class="f5-option" role="option" data-value="America/New_York"&gt;…&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="f5-menu f5-datepicker" id="due-pop" popover="manual" data-f5-min="2026-01-01"&gt;
+  &lt;input name="due" value="2026-12-18" hidden&gt;
+&lt;/div&gt;
+&lt;div class="f5-slider" data-f5-suffix="%"&gt;&lt;input class="f5-slider__input" type="range"&gt;…&lt;/div&gt;
+&lt;script src="framework5/menu.js" defer&gt;&lt;/script&gt;
+&lt;script src="framework5/forms.js" defer&gt;&lt;/script&gt;</code></pre>
+  </section>
+
   <!-- ================================================================ TOAST -->
   <section class="docs-section" id="loading">
     <header>
@@ -996,5 +1150,6 @@
 </script>
 <script src="../framework5/framework5.js" defer></script>
 <script src="../framework5/menu.js" defer></script>
+<script src="../framework5/forms.js" defer></script>
 </body>
 </html>
