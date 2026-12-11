@@ -116,3 +116,58 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     build(sys.argv[1])
+
+
+# ---- square Lexend mark: F and 5 overlapped until width == cap height ----
+
+def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap=5.0):
+    """F5 squeezed into a square: cap height 100, the 5 slides left over the
+    F until the pair is exactly 100 wide. Two treatments:
+      -square         the 5 sits on top of the F
+      -square-cut     the F is also cut back `gap` units around the 5, the
+                      same empty ring as the framework's carved pills."""
+    path = str(Path(folder) / file)
+    size = 100 / cap(path, weight, 1)
+    gf, _, (fx0, fy0, fx1, fy1) = shape(path, weight, "F", size, 0)
+    g5, _, (fx5, fy5, fx15, fy15) = shape(path, weight, "5", size, 0)
+    top, bot = min(fy0, fy5), max(fy1, fy15)
+    h = bot - top
+    dx = (fx0 + h) - fx15            # move the 5 so its right edge lands at x0 + h
+    f_d, five_d = gf[0][1], g5[0][1]
+    # left edge of the 5's stem: leftmost outline point in the upper 40%
+    import re
+    nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", five_d)]
+    pts = list(zip(nums[0::2], nums[1::2]))
+    stem_x = min(x for x, y in pts if y < top + h * 0.4)
+    five = f'<path fill="{ACCENT}" transform="translate({dx:.3f} 0)" d="{five_d}"/>'
+    plain = f'<path fill="{TEXT}" d="{f_d}"/>' + five
+    mask = (f'<defs><mask id="cut" maskUnits="userSpaceOnUse" x="{fx0 - 10:.2f}" y="{top - 10:.2f}" '
+            f'width="{h + 20:.2f}" height="{h + 20:.2f}">'
+            f'<rect x="{fx0 - 10:.2f}" y="{top - 10:.2f}" width="{h + 20:.2f}" height="{h + 20:.2f}" fill="#fff"/>'
+            f'<path fill="#000" stroke="#000" stroke-width="{2 * gap}" stroke-linejoin="round" '
+            f'transform="translate({dx:.3f} 0)" d="{five_d}"/>'
+            # also drop any bit of the F that peeks out to the right of the
+            # 5's stem (its middle arm showing through the open bowl)
+            f'<rect x="{stem_x + dx - gap:.2f}" y="{top + h * 0.45:.2f}" width="{h:.2f}" height="{h:.2f}" fill="#000"/>'
+            f'</mask></defs>')
+    cut = mask + f'<path fill="{TEXT}" mask="url(#cut)" d="{f_d}"/>' + five
+    # F in front: the 5 is cut back around the F instead
+    fmask = (mask.replace('id="cut"', 'id="cutf"')
+             .replace(f'transform="translate({dx:.3f} 0)" d="{five_d}"', f'd="{f_d}"'))
+    front = (fmask + f'<g mask="url(#cutf)"><path fill="{ACCENT}" transform="translate({dx:.3f} 0)" '
+             f'd="{five_d}"/></g><path fill="{TEXT}" d="{f_d}"/>')
+    for name, body in (("square", plain), ("square-cut", cut)):
+        (OUT / f"{slug}-{name}.svg").write_text(svg(fx0, top, h, h, body, "Framework5"))
+        # lockup: square mark + Lexend wordmark, caps 46% of the mark
+        wsize = 46 / cap(path, 500, 1)
+        wg, wadv, _ = shape(path, 500, "Framework5", wsize, -0.01)
+        ox = fx0 + h + 34
+        word = f'<g transform="translate({ox:.2f} {bot - 50 + 23:.2f})">{paths(wg)}</g>'
+        (OUT / f"{slug}-{name}-lockup.svg").write_text(
+            svg(fx0, top, ox + wadv - fx0, h, body + word, "Framework5"))
+    print("square: F width", round(fx1 - fx0, 1), "5 width", round(fx15 - fx5, 1),
+          "overlap", round((fx1) - (fx5 + dx), 1), "of", round(h, 1))
+
+
+if __name__ == "__main__" and len(sys.argv) == 2:
+    build_square(sys.argv[1])
