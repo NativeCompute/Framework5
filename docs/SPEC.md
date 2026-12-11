@@ -300,3 +300,16 @@ below the inset.
 a spinner on a round backing and "Loading" on a pill, melted into one
 shape by concave fillets (circle r 64 with a 112px spinner; the pill is 132px wide, narrower than the circle, its end caps joined to the circle by r 12 fillets; geometry from `tools/build-loader.py`). The outline and its 1px hairline are vector paths; backing
 and spinner are solid. Reduced motion: the spinner turns slowly. Scale everything with `--f5-loader-u` (default 1px).
+
+**Error states (Andrew).** The loader's melted shape, for problems on the page.
+`.f5-error--warning` (not that bad): a solid amber warning triangle on a
+backing that follows the triangle (gap 8, concentric corners).
+`.f5-error--critical` (bad): a solid red circle with an X on a round backing.
+Emblems are big (triangle 136px wide, circle 112px). Each melts into a pill
+(corner r 26) holding `__title` and an optional `__text`; the pill hugs its
+text (20px side padding). A title-only error whose title fits gets
+`--compact` (added by framework5.js, or by hand): a fixed pill narrower than
+the emblem, joined to it at its corners, so a short word never sits on a
+wide, empty pill.
+Outlines and the 1px hairline are vector paths from `tools/build-errors.py`.
+Use `role="status"` for warnings and `role="alert"` for critical errors.
