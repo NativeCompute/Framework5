@@ -36,7 +36,7 @@
     .danger-row p { margin: 4px 0 0; max-width: 60ch; }
 
     /* Save bar: the top bar component, docked above the navbar instead of the top */
-    .save-bar { top: auto; bottom: calc(var(--f5-navbar-gap) + 64px + 12px); margin-top: var(--f5-space-6); }
+    .save-bar { margin-top: var(--f5-space-6); }
     .save-bar__status { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding-inline-start: 14px; color: var(--f5-text-2); font-size: var(--f5-fs-sm); }
     .save-bar__status strong { color: var(--f5-text); }
 
@@ -53,22 +53,6 @@
 <a class="f5-skip-link" href="#main">Skip to content</a>
 
 <div class="f5-container">
-  <header class="f5-topbar">
-    <div class="f5-topbar__lead">
-      <span class="f5-tooltip-host">
-        <a class="f5-btn f5-btn--ghost f5-btn--icon" href="dashboard.html" aria-label="Back to overview" aria-describedby="tip-back"><span class="f5-btn__icon"><span class="f5-icon">arrow_back</span></span></a>
-        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-back">Back to overview</span>
-      </span>
-    </div>
-    <p class="f5-topbar__title">Kestrel</p>
-    <div class="f5-topbar__actions">
-      <span class="f5-tooltip-host">
-        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Help" aria-describedby="tip-help"><span class="f5-btn__icon"><span class="f5-icon">help</span></span></button>
-        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-help">Help</span>
-      </span>
-      <span class="f5-avatar" role="img" aria-label="Maya Reyes">MR</span>
-    </div>
-  </header>
 
   <main id="main">
     <section class="intro">
@@ -239,9 +223,9 @@
       </section>
 
       <!-- Save bar -->
-      <div class="f5-topbar save-bar" role="region" aria-label="Save changes">
+      <div class="f5-actionbar save-bar" role="region" aria-label="Save changes">
         <p class="save-bar__status" aria-live="polite"><span class="f5-icon" aria-hidden="true">edit_note</span><span><strong>2 unsaved<span class="long"> changes</span></strong><span class="long"> · 1 field needs a fix</span></span></p>
-        <div class="f5-topbar__actions">
+        <div class="f5-actionbar__actions">
           <button type="reset" class="f5-btn f5-btn--ghost discard">Discard</button>
           <button type="submit" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button>
         </div>

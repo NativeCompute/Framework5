@@ -60,7 +60,6 @@
     .goal__name .f5-icon { font-size: 20px; color: var(--f5-text-2); }
     .goal__foot { margin: 10px 0 0; font-family: var(--f5-font-ui); font-size: 13px; color: var(--f5-text-3); }
 
-    .f5-toast-region { top: 100px; }
     .span-2 { grid-column: span 2; }
 
     @media (max-width: 1024px) {
@@ -74,7 +73,6 @@
       .chart__x { grid-template-columns: 36px repeat(6, 1fr); }
       .chart__x span:nth-child(odd):not(:first-child) { display: none; }
       .chart__x span:nth-child(2) { text-align: center; }
-      .f5-toast-region { top: auto; bottom: 108px; }
       .tiles .f5-widget__body { display: grid; grid-template-columns: 1fr minmax(0, 120px); align-items: end; gap: 16px; }
       .tiles .tile__icon { display: none; }
       .tiles .spark { margin: 0 0 6px; }
@@ -85,23 +83,6 @@
 <a class="f5-skip-link" href="#main">Skip to content</a>
 
 <div class="f5-container">
-  <header class="f5-topbar">
-    <div class="f5-topbar__lead">
-      <span class="f5-avatar" aria-hidden="true"><span class="f5-icon">flutter_dash</span></span>
-    </div>
-    <p class="f5-topbar__title">Kestrel</p>
-    <div class="f5-topbar__actions">
-      <span class="f5-tooltip-host">
-        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Search" aria-describedby="tip-search"><span class="f5-btn__icon"><span class="f5-icon">search</span></span></button>
-        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-search">Search <kbd>⌘K</kbd></span>
-      </span>
-      <span class="f5-tooltip-host">
-        <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Notifications, 3 unread" aria-describedby="tip-notif"><span class="f5-btn__icon"><span class="f5-icon">notifications</span></span></button>
-        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-notif">Notifications</span>
-      </span>
-      <span class="f5-avatar" role="img" aria-label="Maya Reyes">MR</span>
-    </div>
-  </header>
 
   <main id="main" class="dash">
     <section class="greet" aria-labelledby="greet-title">
