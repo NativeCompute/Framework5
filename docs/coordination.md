@@ -110,3 +110,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Close-up at 1.5x zoom, 4x enlarged: screenshots/carve-zoom.png.
 - Round 12b: faint box in the ring (Andrew). Cause: Chrome clips backdrop-filter to the clip-path's bounding box. Body now uses a gradient mask (notch disk, fillet corners, circle half subtracted); hairline keeps clip-path shape(). Toast entry animation fill changed to backwards so a kept opacity can't make it a backdrop root.
 - Round 13: opaque coloured fills (Andrew: anything coloured is never transparent). Widget bands: __start / __end / __foot with --f5-band and sm/md/lg presets, media bands concentric with the shell, stacking on phones.
+- Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
