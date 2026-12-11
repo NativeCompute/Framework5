@@ -1,4 +1,18 @@
-# Framework5 logo concepts
+# Framework5 logo
+
+**Chosen logo:** the square Urbanist F5 with the F's middle arm raised to the
+5's bowl (Andrew, Dec 2026). Production files are in `final/`:
+
+- `framework5-mark-{cut|overlap}-{orange|lime|blue|white}.svg`
+- `framework5-lockup-{cut|overlap}-{orange|lime|blue|white}.svg`
+- `framework5-wordmark-{orange|lime|blue|white}.svg`
+- `png/`: the same as transparent PNGs (marks 1024 px tall, others 256 px)
+
+`cut` cuts the F back around the 5 by the carve gap; `overlap` puts the 5
+straight on the F. All-white exists only for `cut`, because without the gap
+the white F and white 5 merge into one blob. Overview: `preview-final.png`.
+
+# Logo exploration
 
 Six directions, each in three variants and three accent themes. Round 1 (A to C) is in
 `preview.html` / `preview.png`; the geometric round (D to F) is in
