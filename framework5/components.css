@@ -1499,8 +1499,10 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   .f5-progress--indeterminate .f5-progress__fill { animation: none; width: 100%; opacity: .5; }
 }
 
-/* Vector carve. Where the browser supports clip-path: shape(), the carved
-   body and its hairline are drawn as real paths instead of scaled masks:
+/* Vector carve. The carved BODY is cut with an analytic gradient mask (below),
+   not clip-path: Chrome clips a glass body's backdrop-filter only to the
+   clip-path's bounding box, which painted a faint box in the ring. Where the
+   browser supports clip-path: shape(), the HAIRLINE is a real path:
    the browser draws every arc itself, at device resolution, so the edge is
    exact at any size or zoom and the hairline is one continuous 1px ring
    (outer outline minus the same outline offset inward by 1px). */
@@ -1520,21 +1522,6 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   --_tyi: calc(var(--_ty) - var(--_w) * var(--f5-carve-ky));
 }
 @supports (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
-  .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before,
-  .f5-announce::before,
-  .f5-toast:has(> .f5-toast__icon)::before,
-  .f5-navbar.is-dirty::before {
-    -webkit-mask: none; mask: none;
-    clip-path: shape(from var(--_fx) 0,
-      hline to calc(100% - var(--_r)),
-      arc to 100% var(--_r) of var(--_r) cw,
-      arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
-      hline to var(--_fx),
-      arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw,
-      arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
-      arc to var(--_fx) 0 of var(--_f) cw,
-      close);
-  }
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::after,
   .f5-announce::after,
   .f5-toast:has(> .f5-toast__icon)::after,
@@ -1562,17 +1549,6 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
       close);
   }
   /* icon at the end: the same outline mirrored */
-  .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
-    clip-path: shape(from calc(100% - var(--_fx)) 0,
-      hline to var(--_r),
-      arc to 0 var(--_r) of var(--_r) ccw,
-      arc to var(--_r) 100% of var(--_r) ccw,
-      hline to calc(100% - var(--_fx)),
-      arc to calc(100% - var(--_tx)) calc(100% - var(--_ty)) of var(--_f) ccw,
-      arc to calc(100% - var(--_tx)) var(--_ty) of var(--_rn) cw,
-      arc to calc(100% - var(--_fx)) 0 of var(--_f) ccw,
-      close);
-  }
   .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::after {
     clip-path: shape(evenodd from calc(100% - var(--_fx)) 0,
       hline to var(--_r),
@@ -1601,3 +1577,35 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   -webkit-mask: var(--f5-round-mask);
           mask: var(--f5-round-mask);
 }
+
+/* Carved body mask: the whole pill minus the notch disk, minus the two corner
+   zones outside the fillets, minus the circle's half. Every edge is a radial
+   ramp about one device pixel wide (--f5-round-edge), so it is exact at any
+   zoom, and a mask (unlike clip-path) also clips the glass backdrop blur. */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before,
+.f5-announce::before,
+.f5-toast:has(> .f5-toast__icon)::before,
+.f5-navbar.is-dirty::before {
+  --_e: calc(var(--f5-round-edge, 1px) / 2);
+  -webkit-mask: none;
+  mask:
+    linear-gradient(#000 0 0),
+    radial-gradient(circle at var(--_r) 50%, #000 calc(var(--_rn) - var(--_e)), transparent calc(var(--_rn) + var(--_e))),
+    radial-gradient(circle at var(--_fx) calc(var(--_f) + 2px), transparent calc(var(--_f) - var(--_e)), #000 calc(var(--_f) + var(--_e))) left 0 top -2px / var(--_fx) calc(var(--_ty) + 2px) no-repeat,
+    radial-gradient(circle at var(--_fx) calc(var(--_ty) - var(--_f)), transparent calc(var(--_f) - var(--_e)), #000 calc(var(--_f) + var(--_e))) left 0 bottom -2px / var(--_fx) calc(var(--_ty) + 2px) no-repeat,
+    linear-gradient(#000 0 0) 0 0 / var(--_r) 100% no-repeat;
+  mask-composite: subtract, add, add, add, add;
+}
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  mask:
+    linear-gradient(#000 0 0),
+    radial-gradient(circle at calc(100% - var(--_r)) 50%, #000 calc(var(--_rn) - var(--_e)), transparent calc(var(--_rn) + var(--_e))),
+    radial-gradient(circle at 0 calc(var(--_f) + 2px), transparent calc(var(--_f) - var(--_e)), #000 calc(var(--_f) + var(--_e))) right 0 top -2px / var(--_fx) calc(var(--_ty) + 2px) no-repeat,
+    radial-gradient(circle at 0 calc(var(--_ty) - var(--_f)), transparent calc(var(--_f) - var(--_e)), #000 calc(var(--_f) + var(--_e))) right 0 bottom -2px / var(--_fx) calc(var(--_ty) + 2px) no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / var(--_r) 100% no-repeat;
+  mask-composite: subtract, add, add, add, add;
+}
+@media (max-width: 480px) {
+  .f5-navbar.is-dirty::before { mask: none; }   /* no icon circle on phones, nothing to carve */
+}
+
