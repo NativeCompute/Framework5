@@ -54,8 +54,9 @@ automatically concentric.
 There is **no top navbar, header bar or any other element pinned to the top**
 of the page. The floating bottom navbar is the only navigation. Things a top
 bar would normally hold go elsewhere: brand and page title live in the page
-content itself, account/search/notifications become navbar items, sticky page
-actions go in the bottom action bar (`.f5-actionbar`), and toasts appear at
+content itself, account/search/notifications become navbar items, unsaved
+changes turn the navbar itself into the save/discard prompt (see Floating
+navbar), other sticky page actions go in the bottom action bar (`.f5-actionbar`), and toasts appear at
 the bottom, stacked above the navbar.
 
 ## Global rule: space to breathe
@@ -191,6 +192,16 @@ item highlight).
 The current page's item is a solid accent circle with the icon in
 `--f5-on-accent`. Must work with keyboard (`:focus-visible`), touch (current item label can show),
 reduced motion, and labels must remain accessible names. Max ~5–7 items (Hick, Miller).
+
+**Navbar as the save prompt.** While a form has unsaved changes you can't
+leave without saving or discarding, so the navbar itself morphs into the
+prompt: the same glass shell widens or narrows to fit an icon circle, "N
+unsaved changes", a Discard button and a primary Save button (same 52px
+height, concentric). Saving or discarding morphs it back into the navbar.
+Markup: `data-f5-guard="formId"` on the nav plus a `.f5-navbar__prompt` child;
+`framework5.js` tracks changes, animates the width and cross-fades the
+contents (instant under reduced motion), makes the hidden layer `inert`, and
+warns before closing the tab. Without JS, toggle `.is-dirty` yourself.
 
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,

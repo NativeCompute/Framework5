@@ -92,3 +92,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [lead] Tabs are now a pill track like segmented/navbar; selected tab = solid surface-3 fill. `.f5-tabs--block` stretches it.
 - [lead] Toast height is fixed to icon (44) + 2 x 6px; subtext is one 12px line, both ellipsized.
 - [lead] (round 4) Selected states are solid accent everywhere: navbar current item, selected tab, selected segment. One-accent rule now counts actions only.
+- [lead] (round 5) Navbar doubles as the unsaved-changes prompt: `data-f5-guard` + `.f5-navbar__prompt`, `.is-dirty` state, width morph in framework5.js. Settings mockup's separate save bar removed. Navbar first/last item selectors now use `:nth-child(1 of .f5-navbar__item)` so extra children don't break label placement.

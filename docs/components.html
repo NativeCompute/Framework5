@@ -282,6 +282,36 @@
   &lt;/a&gt; …
 &lt;/nav&gt;
 &lt;!-- .f5-navbar--static places it in flow (docs); .is-open keeps it grown with the current label shown --&gt;</pre>
+
+    <h3 class="f5-h4" style="margin-top:var(--f5-space-7)">Navbar as the save prompt</h3>
+    <p>While a form has unsaved changes you can't leave without saving or discarding, so the navbar turns into the prompt, then turns back once you choose. Type in the field below to try it (needs <code>framework5.js</code>).</p>
+    <form id="nav-guard-form" class="f5-field" style="max-width:420px" onsubmit="event.preventDefault()">
+      <label class="f5-label" for="guard-name">Workspace name</label>
+      <input class="f5-input" id="guard-name" name="name" value="Kestrel">
+    </form>
+    <div class="docs-nav-stage">
+      <nav class="f5-navbar f5-navbar--static" aria-label="Demo navigation with save prompt" data-f5-guard="nav-guard-form">
+        <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+          <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+          <p class="f5-navbar__prompt-text" aria-live="polite"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
+          <button type="reset" form="nav-guard-form" class="f5-btn f5-btn--ghost">Discard</button>
+          <button type="submit" form="nav-guard-form" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Save</span></button>
+        </div>
+        <a class="f5-navbar__item" href="#navbar" aria-current="page"><span class="f5-navbar__label">Home</span><span class="f5-icon" aria-hidden="true">home</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Search</span><span class="f5-icon" aria-hidden="true">search</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Library</span><span class="f5-icon" aria-hidden="true">grid_view</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Profile</span><span class="f5-icon" aria-hidden="true">person</span></a>
+      </nav>
+    </div>
+<pre class="docs-code">&lt;nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form"&gt;
+  &lt;div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes"&gt;
+    &lt;span class="f5-navbar__prompt-icon"&gt;…edit_note…&lt;/span&gt;
+    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt; changes&lt;/p&gt;
+    &lt;button type="reset"  form="settings-form" class="f5-btn f5-btn--ghost"&gt;Discard&lt;/button&gt;
+    &lt;button type="submit" form="settings-form" class="f5-btn f5-btn--primary"&gt;…Save&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;a class="f5-navbar__item" …&gt;…&lt;/a&gt; …
+&lt;/nav&gt;</pre>
   </section>
 
   <!-- ================================================================ FORMS -->

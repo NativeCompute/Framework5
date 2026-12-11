@@ -407,10 +407,10 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 .f5-navbar__item[aria-current] .f5-navbar__label { color: var(--f5-accent, #ff6b1a); }
 /* edge items: keep long labels inside the bar */
-.f5-navbar__item:first-child .f5-navbar__label { left: 0; translate: 0 6px; }
-.f5-navbar__item:last-child .f5-navbar__label { left: auto; right: 0; translate: 0 6px; }
-.f5-navbar__item:first-child .f5-navbar__label,
-.f5-navbar__item:last-child .f5-navbar__label { padding-inline: 6px; }
+.f5-navbar__item:nth-child(1 of .f5-navbar__item) .f5-navbar__label { left: 0; translate: 0 6px; }
+.f5-navbar__item:nth-last-child(1 of .f5-navbar__item) .f5-navbar__label { left: auto; right: 0; translate: 0 6px; }
+.f5-navbar__item:nth-child(1 of .f5-navbar__item) .f5-navbar__label,
+.f5-navbar__item:nth-last-child(1 of .f5-navbar__item) .f5-navbar__label { padding-inline: 6px; }
 
 .f5-navbar__item:hover .f5-navbar__label,
 .f5-navbar__item:focus-visible .f5-navbar__label,
@@ -419,11 +419,11 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   translate: -50% 0;
   transition-delay: 60ms, 0ms;
 }
-.f5-navbar__item:first-child:hover .f5-navbar__label,
-.f5-navbar__item:first-child:focus-visible .f5-navbar__label,
-.f5-navbar__item:last-child:hover .f5-navbar__label,
-.f5-navbar__item:last-child:focus-visible .f5-navbar__label,
-.f5-navbar.is-open .f5-navbar__item[aria-current]:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+.f5-navbar__item:nth-child(1 of .f5-navbar__item):hover .f5-navbar__label,
+.f5-navbar__item:nth-child(1 of .f5-navbar__item):focus-visible .f5-navbar__label,
+.f5-navbar__item:nth-last-child(1 of .f5-navbar__item):hover .f5-navbar__label,
+.f5-navbar__item:nth-last-child(1 of .f5-navbar__item):focus-visible .f5-navbar__label,
+.f5-navbar.is-open .f5-navbar__item[aria-current]:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
 /* While another item is hovered, hide the "always on" current label */
 .f5-navbar.is-open:has(.f5-navbar__item:not([aria-current]):hover) .f5-navbar__item[aria-current]:not(:hover) .f5-navbar__label { opacity: 0; }
 
@@ -434,12 +434,70 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 @media (hover: none) {
   .f5-navbar:has(.f5-navbar__item[aria-current]) { padding-top: calc(var(--p) + var(--strip)); }
   .f5-navbar__item[aria-current] .f5-navbar__label { opacity: 1; translate: -50% 0; }
-  .f5-navbar__item[aria-current]:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+  .f5-navbar__item[aria-current]:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
   .f5-navbar__item:not([aria-current]):hover { background: transparent; color: var(--f5-text-2, #a3a3ab); }
   .f5-navbar__item:not([aria-current]):hover .f5-navbar__label { opacity: 0; }
 }
 @media (max-width: 420px) {
   .f5-navbar { --item: 48px; --p: 5px; gap: 2px; }
+}
+
+/* --------------------------------------------------------------------------
+   Navbar → unsaved-changes prompt
+   With unsaved changes you can't leave without saving or discarding, so the
+   navbar itself turns into the prompt (.is-dirty), then turns back once a
+   choice is made. Same glass shell, same height, same concentric geometry:
+   the 52px icon circle and buttons sit at gap p, radius 26 = r − p.
+   framework5.js animates the shell's width between the two states; without
+   JS, toggle .is-dirty yourself and it swaps instantly.
+
+   <nav class="f5-navbar" aria-label="Primary" data-f5-guard="form-id">
+     <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+       <span class="f5-navbar__prompt-icon"><span class="f5-icon">edit_note</span></span>
+       <p class="f5-navbar__prompt-text"><strong data-f5-unsaved-count>1</strong> unsaved change(s)</p>
+       <button class="f5-btn f5-btn--ghost" type="reset" form="form-id">Discard</button>
+       <button class="f5-btn f5-btn--primary" type="submit" form="form-id">…Save</button>
+     </div>
+     <a class="f5-navbar__item">…</a> …
+   </nav>
+   -------------------------------------------------------------------------- */
+.f5-navbar { transition-property: padding-top, width; overflow: visible; }
+.f5-navbar__prompt { display: none; }
+.f5-navbar.is-dirty > .f5-navbar__item,
+.f5-navbar.is-dirty > .f5-navbar__sep { display: none; }
+.f5-navbar.is-dirty > .f5-navbar__prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
+}
+.f5-navbar.is-returning > .f5-navbar__item { animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both; }
+.f5-navbar.is-dirty,
+.f5-navbar.is-dirty.is-dirty:has(.f5-navbar__item:hover, .f5-navbar__item:focus-visible) { padding-top: var(--p); }
+.f5-navbar.is-morphing { overflow: hidden; }
+.f5-navbar.is-morphing > * { flex-shrink: 0; }
+.f5-navbar__prompt-icon {
+  display: grid; place-items: center; flex: none;
+  width: var(--item); height: var(--item); border-radius: 50%;
+  background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5);
+}
+.f5-navbar__prompt-icon .f5-icon { font-size: 24px; }
+.f5-navbar__prompt-text {
+  margin: 0; padding-inline: 6px 10px; white-space: nowrap;
+  font-size: var(--f5-fs-sm, 16px); color: var(--f5-text-2, #a3a3ab);
+}
+.f5-navbar__prompt-text strong { color: var(--f5-text, #f4f4f5); font-weight: 700; }
+.f5-navbar__prompt > .f5-btn { --h: var(--item); --p: 6px; flex: none; }
+@keyframes f5-morph-in { from { opacity: 0; scale: .92; filter: blur(4px); } }
+@media (max-width: 480px) {
+  .f5-navbar__prompt-icon { display: none; }
+  .f5-navbar__prompt-text { padding-inline: 12px 4px; }
+  .f5-navbar__prompt-text .f5-long { display: none; }
+  .f5-navbar__prompt > .f5-btn { --pad-label: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f5-navbar.is-dirty > .f5-navbar__prompt, .f5-navbar.is-returning > .f5-navbar__item { animation: none; }
 }
 
 /* ==========================================================================
@@ -1245,7 +1303,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   .f5-btn:active, .f5-btn:active .f5-btn__icon, .f5-navbar__item:active .f5-icon { transform: none; }
   .f5-btn:hover .f5-btn__icon .f5-icon { transform: none; }
   .f5-navbar__label { translate: -50% 0; }
-  .f5-navbar__item:is(:first-child, :last-child) .f5-navbar__label { translate: 0 0; }
+  .f5-navbar__item:is(:nth-child(1 of .f5-navbar__item), :nth-last-child(1 of .f5-navbar__item)) .f5-navbar__label { translate: 0 0; }
   .f5-toast, .f5-modal[open], .f5-modal:popover-open, .f5-modal::backdrop { animation: none !important; }
   .f5-progress--indeterminate .f5-progress__fill { animation: none; width: 100%; opacity: .5; }
 }

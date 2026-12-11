@@ -36,16 +36,11 @@
     .danger-row p { margin: 4px 0 0; max-width: 60ch; }
 
     /* Save bar: the top bar component, docked above the navbar instead of the top */
-    .save-bar { margin-top: var(--f5-space-6); }
-    .save-bar__status { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding-inline-start: 14px; color: var(--f5-text-2); font-size: var(--f5-fs-sm); }
-    .save-bar__status strong { color: var(--f5-text); }
 
     @media (max-width: 640px) {
       .intro { padding-block: var(--f5-space-5) var(--f5-space-4); }
       .fields { grid-template-columns: minmax(0, 1fr); }
       .section-tabs { max-width: 100%; }
-      .save-bar__status .long { display: none; }
-      .save-bar .discard, .save-bar__status > .f5-icon { display: none; }
     }
   </style>
 </head>
@@ -69,7 +64,7 @@
       <a class="f5-tab" href="#">Integrations</a>
     </nav>
 
-    <form class="settings" action="#" novalidate>
+    <form class="settings" id="settings-form" action="#" novalidate>
       <!-- Profile -->
       <section class="f5-widget" aria-labelledby="profile-title">
         <header class="f5-widget__head">
@@ -222,19 +217,17 @@
         </div>
       </section>
 
-      <!-- Save bar -->
-      <div class="f5-actionbar save-bar" role="region" aria-label="Save changes">
-        <p class="save-bar__status" aria-live="polite"><span class="f5-icon" aria-hidden="true">edit_note</span><span><strong>2 unsaved<span class="long"> changes</span></strong><span class="long"> · 1 field needs a fix</span></span></p>
-        <div class="f5-actionbar__actions">
-          <button type="reset" class="f5-btn f5-btn--ghost discard">Discard</button>
-          <button type="submit" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button>
-        </div>
-      </div>
     </form>
   </main>
 </div>
 
-<nav class="f5-navbar" aria-label="Primary">
+<nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form">
+  <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+    <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+    <p class="f5-navbar__prompt-text" aria-live="polite"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
+    <button type="reset" form="settings-form" class="f5-btn f5-btn--ghost">Discard</button>
+    <button type="submit" form="settings-form" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Save</span></button>
+  </div>
   <a class="f5-navbar__item" href="dashboard.html"><span class="f5-navbar__label">Overview</span><span class="f5-icon" aria-hidden="true">home</span></a>
   <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Analytics</span><span class="f5-icon" aria-hidden="true">insights</span></a>
   <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Customers</span><span class="f5-icon" aria-hidden="true">group</span></a>
@@ -242,6 +235,17 @@
   <a class="f5-navbar__item" href="settings.html" aria-current="page"><span class="f5-navbar__label">Settings</span><span class="f5-icon" aria-hidden="true">settings</span></a>
 </nav>
 
+<div class="f5-toast-region" aria-live="polite"></div>
+
 <script src="../framework5/framework5.js" defer></script>
+<script>
+  // Demo only: pretend to save, then confirm with a toast.
+  document.getElementById('settings-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const region = document.querySelector('.f5-toast-region');
+    region.innerHTML = '<div class="f5-toast f5-toast--success" role="status"><span class="f5-toast__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-toast__body"><span class="f5-toast__title">Changes saved</span></span></div>';
+    setTimeout(() => { region.innerHTML = ''; }, 2600);
+  });
+</script>
 </body>
 </html>
