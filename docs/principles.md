@@ -21,6 +21,9 @@ suggestions. Break one only on purpose, and write down why.
   pill selector), reuse or adapt that style everywhere it appears. Tabs,
   segmented controls and the navbar share one pill-track look; the selected
   item is always a solid accent fill. *(Jakob's Law, Law of Similarity, Mental Model)*
+- **Unsaved changes take over the navbar.** While a form is dirty, the navbar
+  becomes the save/discard prompt, so leaving is never a silent data loss; it
+  morphs back once the user chooses. *(Peak-End, Zeigarnik, Postel)*
 - **Compact notifications.** A toast is no taller than its icon circle: a
   title and at most one short, small line.
 
