@@ -175,6 +175,10 @@ shell), `--glass`. Widgets nest; corners stay concentric.
 
 **Button** — pill, with a lighter circle on the left or right holding the icon.
 
+The icon circle is separate from the pill: the pill is carved around it, a
+round notch sharing the circle's centre, leaving an empty ring (`--carve`,
+default = the circle's inset) between circle and pill.
+
 ```html
 <button class="f5-btn f5-btn--primary">
   <span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span>
@@ -216,8 +220,8 @@ contents (instant under reduced motion), makes the hidden layer `inert`, and
 warns before closing the tab. Without JS, toggle `.is-dirty` yourself.
 
 **Announcement** — `.f5-announce`: a "what's new" line placed at the top left
-of the page, in the flow. An accent icon circle (`__icon`) sits apart from an
-info pill (`__body`) of the same height.
+of the page, in the flow. An accent icon circle (`__icon`) sits in a round
+notch carved into the info pill (`__body`), like buttons.
 
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
