@@ -215,6 +215,10 @@ Markup: `data-f5-guard="formId"` on the nav plus a `.f5-navbar__prompt` child;
 contents (instant under reduced motion), makes the hidden layer `inert`, and
 warns before closing the tab. Without JS, toggle `.is-dirty` yourself.
 
+**Announcement** — `.f5-announce`: a "what's new" line placed at the top left
+of the page, in the flow. An accent icon circle (`__icon`) sits apart from an
+info pill (`__body`) of the same height.
+
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,
