@@ -28,6 +28,7 @@
   background: none;
   color: var(--f5-text, #f4f4f5);
   z-index: var(--f5-z-modal, 90);
+  pointer-events: none;          /* the box spans the button too; only the shape takes clicks */
   filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.3));
 }
 .f5-menu:not(.is-open) { display: none; }
@@ -48,10 +49,15 @@
    label stay. Clicking it closes the menu. */
 .f5-menu__ghost {
   position: absolute;
-  display: grid;
+  overflow: hidden;
+  border-radius: 999px;          /* clips the copy to the bump: the pill, or just the icon circle */
   cursor: pointer;
+  pointer-events: auto;
 }
-.f5-menu__ghost > * { width: 100%; height: 100%; margin: 0 !important; pointer-events: none; transform: none !important; }
+.f5-menu__list { pointer-events: auto; }
+.f5-menu__ghost > * { margin: 0 !important; pointer-events: none; transform: none !important; transition: none !important; }
+/* the icon circle takes the menu's surface: one colour from the circle into the panel */
+.f5-menu__ghost .f5-btn__icon { background: transparent !important; }
 .f5-menu__ghost > .f5-btn,
 .f5-menu__ghost > .f5-btn::before { background: transparent !important; box-shadow: none !important; }
 .f5-menu__ghost > .f5-btn::after { display: none; }
@@ -174,6 +180,9 @@
 /* the trigger under an open menu: the ghost in the bump stands in for it
    (opacity, not visibility, so it can take focus back on close) */
 .is-melted-away { opacity: 0 !important; transition: none !important; }
+/* icon buttons melt from the circle only: the circle moves into the menu, the
+   carved pill (and its empty ring) stays where it is */
+.is-icon-melted > .f5-btn__icon { opacity: 0 !important; transition: none !important; }
 
 /* reduced motion: no growth (menu.js draws the final shape at once), a short fade */
 @media (prefers-reduced-motion: reduce) {
