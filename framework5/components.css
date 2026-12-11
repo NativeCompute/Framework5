@@ -234,6 +234,9 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
    an empty ring as wide as the circle's inset, with rounded tips. */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) {
   --f5-pill-h: var(--h);
+  --carve-line: var(--f5-line, rgba(255,255,255,.07));
+  padding-inline-start: 0;
+  column-gap: calc(var(--h) * var(--f5-carve-gap) + 12px);
   isolation: isolate;
   background: transparent;
   box-shadow: none;
@@ -250,11 +253,18 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover { background: transparent; }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: color-mix(in oklab, var(--body) 90%, #fff); }
-.f5-btn--primary:has(> .f5-btn__icon)::before { box-shadow: none; }
-.f5-btn--ghost:has(> .f5-btn__icon)::before { box-shadow: none; }
+.f5-btn--primary:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: none; }
+.f5-btn--primary:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: none; }
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: rgba(255,255,255,.05); }
-.f5-btn--danger:has(> .f5-btn__icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
+.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
+.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
 .f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; column-gap: calc(var(--p) + 10px); }
+/* carved: the icon circle is as tall as the pill */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__icon { width: var(--h); height: var(--h); }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__icon .f5-icon { font-size: calc(var(--h) * .46); }
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon) { padding-inline: var(--pad-label) 0; }
 
 .f5-btn__icon {
   display: grid;
@@ -511,7 +521,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-navbar.is-morphing > * { flex-shrink: 0; }
 .f5-navbar__prompt-icon {
   display: grid; place-items: center; flex: none;
-  width: var(--item); height: var(--item); border-radius: 50%;
+  width: calc(var(--item) + 2 * var(--p)); height: calc(var(--item) + 2 * var(--p)); border-radius: 50%;
+  margin: calc(-1 * var(--p)) calc(var(--item) * 0 + (var(--item) + 2 * var(--p)) * var(--f5-carve-gap) + 4px) calc(-1 * var(--p)) calc(-1 * var(--p));
   background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5);
 }
 .f5-navbar__prompt-icon .f5-icon { font-size: 24px; }
@@ -525,6 +536,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 @media (max-width: 480px) {
   .f5-navbar__prompt-icon { display: none; }
   .f5-navbar.is-dirty::before { -webkit-mask: none; mask: none; }   /* no icon circle, nothing to carve */
+  .f5-navbar.is-dirty::after { display: none; }
   .f5-navbar__prompt-text { padding-inline: 12px 4px; }
   .f5-navbar__prompt-text .f5-long { display: none; }
   .f5-navbar__prompt > .f5-btn { --pad-label: 16px; }
@@ -1017,6 +1029,30 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
     linear-gradient(#000 0 0) calc(-1 * var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
 }
 
+/* The border follows the carve: a hairline band along the carved outline,
+   drawn on ::after in --carve-line. On buttons ::after is also the 44px hit
+   area, so the mask is offset by that inset. */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::after,
+.f5-announce::after,
+.f5-toast:has(> .f5-toast__icon)::after,
+.f5-navbar.is-dirty::after {
+  content: "";
+  position: absolute;
+  inset: var(--hit, 0px);
+  pointer-events: auto;
+  border-radius: 0;
+  background: var(--carve-line, var(--f5-line, rgba(255,255,255,.07)));
+  -webkit-mask: var(--f5-carve-line-start) left calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+          mask: var(--f5-carve-line-start) left calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+}
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) { --hit: min(0px, calc((var(--h) - 44px) / 2)); }
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::after {
+  -webkit-mask: var(--f5-carve-line-end) right calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+          mask: var(--f5-carve-line-end) right calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+}
+.f5-toast:has(> .f5-toast__icon)::after, .f5-navbar.is-dirty::after { pointer-events: none; --carve-line: var(--f5-glass-line, rgba(255,255,255,.12)); background: var(--f5-glass-line, rgba(255,255,255,.12)); }
+.f5-announce::after { pointer-events: none; }
+
 /* ==========================================================================
    Announcement — a short "what's new" line that sits at the top left of a
    page, in the flow (Framework5 is headless: nothing is pinned to the top).
@@ -1036,7 +1072,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: calc(var(--h) * var(--f5-carve-gap) + 12px);
   max-width: 100%;
   height: var(--h);
   padding: var(--p) 16px var(--p) var(--p);
@@ -1052,11 +1088,12 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 .f5-announce__icon {
   display: grid; place-items: center; flex: none;
-  width: calc(var(--h) - 2 * var(--p)); height: calc(var(--h) - 2 * var(--p)); border-radius: 50%;
+  width: var(--h); height: var(--h); border-radius: 50%;
+  margin: calc(-1 * var(--p)) 0 calc(-1 * var(--p)) calc(-1 * var(--p));   /* as tall as the pill */
   background: var(--f5-accent, #ff6b1a);
   color: var(--f5-on-accent, #111113);
 }
-.f5-announce__icon .f5-icon { font-size: 20px; }
+.f5-announce__icon .f5-icon { font-size: 22px; }
 .f5-announce__body {
   display: inline-flex; align-items: center; gap: 8px; min-width: 0;
   font-size: var(--f5-fs-sm, 16px);
@@ -1169,7 +1206,12 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
 .f5-toast__icon .f5-icon { font-size: 22px; }
 /* Carved: with an icon circle, the glass body moves to ::before so it can be
    cut around the circle (shared "Carved pill" rule). */
+.f5-toast:has(> .f5-toast__icon) > .f5-toast__icon {
+  width: var(--f5-pill-h); height: var(--f5-pill-h);
+  margin: calc(-1 * var(--p)) 0 calc(-1 * var(--p)) calc(-1 * var(--p));   /* as tall as the pill */
+}
 .f5-toast:has(> .f5-toast__icon) {
+  column-gap: calc(var(--f5-pill-h) * var(--f5-carve-gap) + 12px);
   --f5-pill-h: calc(var(--icon) + 2 * var(--p));
   position: relative;
   isolation: isolate;

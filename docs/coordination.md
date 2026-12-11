@@ -97,3 +97,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [lead] (round 7) `.f5-announce`: accent icon circle separate from info pill, placed top left of the page in flow (landing).
 - [lead] (round 8) Buttons are carved: pill body on ::before with a radial-gradient mask notch (radius = circle r + --carve) around the icon circle. Announcement uses the same shape.
 - [lead] (round 9) Carve now has rounded tips (fillets): one SVG mask in tokens (--f5-carve-start/end, tools/build-carve.py), shared by buttons, announcement, toasts and the navbar save prompt via --f5-pill-h + body on ::before.
+- [lead] (round 10) Icon circles are now full pill height; carve gap fixed fraction of h; border follows the carve via ::after line band mask (--f5-carve-line-start/end).
