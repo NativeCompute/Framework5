@@ -237,6 +237,22 @@ warns before closing the tab. Without JS, toggle `.is-dirty` yourself.
 of the page, in the flow. An accent icon circle (`__icon`) sits in a round
 notch carved into the info pill (`__body`), like buttons.
 
+**Menu** — `.f5-menu` (popup/dropdown, `framework5/menu.css` + `menu.js`).
+The open menu and its trigger are one shape: the trigger's pill is a bump on
+the panel's edge, joined by concave fillets (the loading overlay's technique),
+with one 1px hairline around the whole outline. The path is built in JS from
+the trigger's real size and snapped to device pixels. Each panel side runs
+flush with the trigger's side or stands out by a full shoulder; it flips above
+and to the other side near the viewport. Panel r 30 = item pill 22 + p 8; icon
+circle 32 inside the 44 item. Checked items (`menuitemradio`/`checkbox`) are
+solid accent. The menu sits in the top layer (`popover="manual"`) and shows a
+bodyless ghost of the trigger in the bump. Opening grows the panel out of the
+trigger (width, height, corners and fillets on one progress value); reduced
+motion fades only. Markup: trigger `aria-haspopup="menu" aria-controls`, menu
+`.f5-menu > .f5-menu__list[role=menu] > .f5-menu__item` (`__icon`, `__label`,
+`__hint`, `__check`), `__group`, `__heading`, `__sep`, `--danger`;
+`data-f5-align="start|center|end"`.
+
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,
