@@ -27,8 +27,9 @@
     .section-head--center { margin-inline: auto; text-align: center; }
 
     /* Hero */
+    .announce-row { padding-top: var(--f5-space-6); }
     .hero { padding-top: var(--f5-space-8); text-align: center; }
-    .hero .f5-display { max-width: 12ch; margin: var(--f5-space-5) auto 0; }
+    .hero .f5-display { max-width: 12ch; margin: 0 auto; }
     .hero .f5-lead { max-width: 56ch; margin: var(--f5-space-5) auto 0; }
     .hero-ctas { justify-content: center; margin-top: var(--f5-space-7); gap: var(--f5-space-3); }
     .hero-note { margin-top: var(--f5-space-4); }
@@ -116,9 +117,16 @@
 </div>
 
 <main id="main">
+  <!-- Announcement: top left of the page, in the flow -->
+  <div class="f5-container announce-row">
+    <a class="f5-announce" href="blog.html">
+      <span class="f5-announce__icon" aria-hidden="true"><span class="f5-icon">bolt</span></span>
+      <span class="f5-announce__body"><strong>New</strong> Weekly digests that write themselves<span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+    </a>
+  </div>
+
   <!-- Hero -->
   <section class="hero f5-container" aria-labelledby="hero-title">
-    <span class="f5-chip"><span class="f5-icon" aria-hidden="true">bolt</span>New: weekly digests that write themselves</span>
     <h1 class="f5-display" id="hero-title">Plan less. Ship what matters.</h1>
     <p class="f5-lead">Halden turns scattered plans, meetings and status pings into one calm weekly rhythm, so your team spends its hours on the work itself.</p>
     <div class="f5-row hero-ctas">

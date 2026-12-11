@@ -948,6 +948,50 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-steps > li[aria-current] { background: var(--f5-accent, #ff6b1a); }
 
 /* ==========================================================================
+   Announcement — a short "what's new" line that sits at the top left of a
+   page, in the flow (Framework5 is headless: nothing is pinned to the top).
+   The accent icon circle stands apart from the info pill, same height,
+   both fully round.
+   <a class="f5-announce" href="…">
+     <span class="f5-announce__icon"><span class="f5-icon">bolt</span></span>
+     <span class="f5-announce__body"><strong>New</strong> Weekly digests that write themselves
+       <span class="f5-icon">arrow_forward</span></span>
+   </a>
+   ========================================================================== */
+.f5-announce {
+  --h: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--f5-text, #f4f4f5);
+  text-decoration: none;
+}
+.f5-announce__icon {
+  display: grid; place-items: center; flex: none;
+  width: var(--h); height: var(--h); border-radius: 50%;
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #111113);
+}
+.f5-announce__icon .f5-icon { font-size: 22px; }
+.f5-announce__body {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+  height: var(--h);
+  padding-inline: 18px 14px;
+  border-radius: 999px;
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+  font-size: var(--f5-fs-sm, 16px);
+  color: var(--f5-text-2, #a3a3ab);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-announce__body strong { color: var(--f5-text, #f4f4f5); font-weight: 700; }
+.f5-announce__body .f5-icon { font-size: 18px; color: var(--f5-text-2, #a3a3ab); transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease); }
+a.f5-announce:hover .f5-announce__body { background: var(--f5-surface-3, #333338); }
+a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
+
+/* ==========================================================================
    12. Tabs — a long pill, same language as the navbar and segmented control
    (continuity): pill track, pill items, the selected tab is solid accent.
    Track radius = item/2 + p, so item pills are concentric with the track.
