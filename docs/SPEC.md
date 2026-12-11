@@ -182,6 +182,15 @@ pill that holds an icon circle is carved the same way (buttons, announcement,
 toasts, the navbar save prompt) via the shared "Carved pill" rule, and the
 pill's border follows the carved outline.
 
+Precision: the carved body and its 1px border are vector paths
+(`clip-path: shape()`), so every arc is drawn by the browser at device
+resolution and the border is one continuous ring with no seams. Browsers
+without `shape()` fall back to the SVG masks. Icon circles are cut with
+`--f5-round-mask`, whose edge ramp stays about one device pixel wide, so they
+are evenly round at every zoom. Carved hosts get their stacking context from
+`z-index: 0`, never `isolation`: isolation makes a backdrop root and empties
+the glass blur.
+
 ```html
 <button class="f5-btn f5-btn--primary">
   <span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span>

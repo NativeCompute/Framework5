@@ -72,3 +72,19 @@ print(f"  --f5-carve-solid: {(W - 2) / H:.2f};   /* from here on (x h) the pill 
 print(f"  --f5-carve-tile: {W / H:.2f};   /* width of the carve mask tile (x h) */")
 print(f"  --f5-carve-gap: {G / H:.3f};    /* ring width as a fraction of h */")
 print(f"  --f5-carve-line-w: {T / H:.3f};   /* hairline width as a fraction of h */")
+
+# Geometry for the vector outline (clip-path: shape()), all as fractions of h.
+# The browser draws these arcs itself, so edges are exact at any size or zoom.
+FX = N[0] + math.sqrt((RN + F) ** 2 - (N[1] - F) ** 2)        # fillet centre x
+D = RN + F                                                      # |fillet centre - circle centre|
+TX = N[0] + (FX - N[0]) * RN / D                                # notch/fillet tangent point
+TY = N[1] + (F - N[1]) * RN / D
+print("  /* vector outline (fractions of h); the hairline's inner edge moves the")
+print("     tangent point by w * kx / w * ky, see components.css */")
+print(f"  --f5-carve-fx: {FX / H:.4f};")
+print(f"  --f5-carve-tx: {TX / H:.4f};")
+print(f"  --f5-carve-ty: {TY / H:.4f};")
+print(f"  --f5-carve-rn: {RN / H:.4f};")
+print(f"  --f5-carve-f: {F / H:.4f};")
+print(f"  --f5-carve-kx: {(FX - N[0]) / D:.4f};")
+print(f"  --f5-carve-ky: {(N[1] - F) / D:.4f};")

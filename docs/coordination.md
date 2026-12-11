@@ -102,3 +102,9 @@ others' entries. Format: `- [agent] decision / question / answer`.
 ## Round 11: flat spots and border overlap
 - Carved border is now one layer on `::after` (band mask over the carve + inset ring), so there is no doubled stroke or step where the pill meets the carve. `::before` no longer draws its own outline.
 - Circle "flat spots": measured round (row profile matches an ideal circle; border-radius and SVG rasterize the same). The flats came from zooming a 2x screenshot. Close-ups and the button sheet are now rendered at 4x.
+
+## Round 12: precise outlines
+- Andrew's 1x screenshots showed the hairline twice as bright inside the carve tile (band and inset shadow both painted there) and fading in the notch (scaled SVG mask). Replaced by vector `clip-path: shape()` paths: body = outline, border = outline minus the outline offset 1px (evenodd). SVG masks stay as the fallback.
+- `isolation: isolate` on carved hosts made the glass `::before` a backdrop root, which painted a dark band left of the notch and emptied the blur. Hosts now use `z-index: 0`.
+- Icon circles: border-radius rasterisation leaves flat runs at fractional zoom. Circles are now cut by `--f5-round-mask` (radial ramp about one device pixel wide, tuned per resolution).
+- Close-up at 1.5x zoom, 4x enlarged: screenshots/carve-zoom.png.

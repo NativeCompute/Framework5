@@ -237,7 +237,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   --carve-line: var(--f5-line, rgba(255,255,255,.07));
   padding-inline-start: 0;
   column-gap: calc(var(--h) * var(--f5-carve-gap) + 12px);
-  isolation: isolate;
+  z-index: 0;   /* stacking context for ::before, without isolation: isolation makes a backdrop root, which empties the glass blur */
   background: transparent;
   box-shadow: none;
 }
@@ -506,7 +506,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
    ::before and is cut around the prompt's icon circle (shared rule). */
 .f5-navbar.is-dirty {
   --f5-pill-h: calc(var(--item) + 2 * var(--p));
-  isolation: isolate;
+  /* already a stacking context (fixed + z-index); isolation would make it a backdrop root and empty the glass */
   background: transparent;
   -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: none;
@@ -1089,7 +1089,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   --p: 4px;
   --f5-pill-h: var(--h);
   position: relative;
-  isolation: isolate;
+  z-index: 0;   /* stacking context for ::before, without isolation: isolation makes a backdrop root, which empties the glass blur */
   display: inline-flex;
   align-items: center;
   gap: calc(var(--h) * var(--f5-carve-gap) + 12px);
@@ -1234,7 +1234,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   column-gap: calc(var(--f5-pill-h) * var(--f5-carve-gap) + 12px);
   --f5-pill-h: calc(var(--icon) + 2 * var(--p));
   position: relative;
-  isolation: isolate;
+  z-index: 0;   /* stacking context for ::before, without isolation: isolation makes a backdrop root, which empties the glass blur */
   background: transparent;
   -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: none;
@@ -1497,4 +1497,107 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   .f5-navbar__label { translate: -50% 0; }
   .f5-toast, .f5-modal[open], .f5-modal:popover-open, .f5-modal::backdrop { animation: none !important; }
   .f5-progress--indeterminate .f5-progress__fill { animation: none; width: 100%; opacity: .5; }
+}
+
+/* Vector carve. Where the browser supports clip-path: shape(), the carved
+   body and its hairline are drawn as real paths instead of scaled masks:
+   the browser draws every arc itself, at device resolution, so the edge is
+   exact at any size or zoom and the hairline is one continuous 1px ring
+   (outer outline minus the same outline offset inward by 1px). */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon),
+.f5-announce,
+.f5-toast:has(> .f5-toast__icon),
+.f5-navbar.is-dirty {
+  --_h: var(--f5-pill-h);
+  --_r: calc(var(--_h) / 2);
+  --_w: 1px;
+  --_fx: calc(var(--_h) * var(--f5-carve-fx));
+  --_tx: calc(var(--_h) * var(--f5-carve-tx));
+  --_ty: calc(var(--_h) * var(--f5-carve-ty));
+  --_rn: calc(var(--_h) * var(--f5-carve-rn));
+  --_f: calc(var(--_h) * var(--f5-carve-f));
+  --_txi: calc(var(--_tx) + var(--_w) * var(--f5-carve-kx));
+  --_tyi: calc(var(--_ty) - var(--_w) * var(--f5-carve-ky));
+}
+@supports (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
+  .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before,
+  .f5-announce::before,
+  .f5-toast:has(> .f5-toast__icon)::before,
+  .f5-navbar.is-dirty::before {
+    -webkit-mask: none; mask: none;
+    clip-path: shape(from var(--_fx) 0,
+      hline to calc(100% - var(--_r)),
+      arc to 100% var(--_r) of var(--_r) cw,
+      arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+      hline to var(--_fx),
+      arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw,
+      arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+      arc to var(--_fx) 0 of var(--_f) cw,
+      close);
+  }
+  .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::after,
+  .f5-announce::after,
+  .f5-toast:has(> .f5-toast__icon)::after,
+  .f5-navbar.is-dirty::after {
+    background: var(--line);
+    box-shadow: none;
+    -webkit-mask: none; mask: none;
+    clip-path: shape(evenodd from var(--_fx) 0,
+      hline to calc(100% - var(--_r)),
+      arc to 100% var(--_r) of var(--_r) cw,
+      arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+      hline to var(--_fx),
+      arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw,
+      arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+      arc to var(--_fx) 0 of var(--_f) cw,
+      close,
+      move to var(--_fx) var(--_w),
+      hline to calc(100% - var(--_r)),
+      arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw,
+      arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw,
+      hline to var(--_fx),
+      arc to var(--_txi) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw,
+      arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
+      arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
+      close);
+  }
+  /* icon at the end: the same outline mirrored */
+  .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+    clip-path: shape(from calc(100% - var(--_fx)) 0,
+      hline to var(--_r),
+      arc to 0 var(--_r) of var(--_r) ccw,
+      arc to var(--_r) 100% of var(--_r) ccw,
+      hline to calc(100% - var(--_fx)),
+      arc to calc(100% - var(--_tx)) calc(100% - var(--_ty)) of var(--_f) ccw,
+      arc to calc(100% - var(--_tx)) var(--_ty) of var(--_rn) cw,
+      arc to calc(100% - var(--_fx)) 0 of var(--_f) ccw,
+      close);
+  }
+  .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::after {
+    clip-path: shape(evenodd from calc(100% - var(--_fx)) 0,
+      hline to var(--_r),
+      arc to 0 var(--_r) of var(--_r) ccw,
+      arc to var(--_r) 100% of var(--_r) ccw,
+      hline to calc(100% - var(--_fx)),
+      arc to calc(100% - var(--_tx)) calc(100% - var(--_ty)) of var(--_f) ccw,
+      arc to calc(100% - var(--_tx)) var(--_ty) of var(--_rn) cw,
+      arc to calc(100% - var(--_fx)) 0 of var(--_f) ccw,
+      close,
+      move to calc(100% - var(--_fx)) var(--_w),
+      hline to var(--_r),
+      arc to var(--_w) var(--_r) of calc(var(--_r) - var(--_w)) ccw,
+      arc to var(--_r) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) ccw,
+      hline to calc(100% - var(--_fx)),
+      arc to calc(100% - var(--_txi)) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) ccw,
+      arc to calc(100% - var(--_txi)) var(--_tyi) of calc(var(--_rn) + var(--_w)) cw,
+      arc to calc(100% - var(--_fx)) var(--_w) of calc(var(--_f) - var(--_w)) ccw,
+      close);
+  }
+}
+
+/* Icon circles are cut by --f5-round-mask (see tokens.css) rather than by
+   border-radius alone, so their outline is evenly round at every zoom level. */
+.f5-btn__icon, .f5-toast__icon, .f5-announce__icon, .f5-navbar__prompt-icon {
+  -webkit-mask: var(--f5-round-mask);
+          mask: var(--f5-round-mask);
 }
