@@ -98,3 +98,7 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [lead] (round 8) Buttons are carved: pill body on ::before with a radial-gradient mask notch (radius = circle r + --carve) around the icon circle. Announcement uses the same shape.
 - [lead] (round 9) Carve now has rounded tips (fillets): one SVG mask in tokens (--f5-carve-start/end, tools/build-carve.py), shared by buttons, announcement, toasts and the navbar save prompt via --f5-pill-h + body on ::before.
 - [lead] (round 10) Icon circles are now full pill height; carve gap fixed fraction of h; border follows the carve via ::after line band mask (--f5-carve-line-start/end).
+
+## Round 11: flat spots and border overlap
+- Carved border is now one layer on `::after` (band mask over the carve + inset ring), so there is no doubled stroke or step where the pill meets the carve. `::before` no longer draws its own outline.
+- Circle "flat spots": measured round (row profile matches an ideal circle; border-radius and SVG rasterize the same). The flats came from zooming a 2x screenshot. Close-ups and the button sheet are now rendered at 4x.

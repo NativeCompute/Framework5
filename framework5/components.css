@@ -259,7 +259,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: rgba(255,255,255,.05); }
 .f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
-.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
+.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 32%, transparent); }
 .f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; column-gap: calc(var(--p) + 10px); }
 /* carved: the icon circle is as tall as the pill */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__icon { width: var(--h); height: var(--h); }
@@ -1029,29 +1029,49 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
     linear-gradient(#000 0 0) calc(-1 * var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
 }
 
-/* The border follows the carve: a hairline band along the carved outline,
-   drawn on ::after in --carve-line. On buttons ::after is also the 44px hit
-   area, so the mask is offset by that inset. */
+/* The border follows the carve. Carved bodies draw no border of their own;
+   ::after draws the whole border as ONE layer, so nothing overlaps:
+     - inside the carve tile: a hairline band that follows the carved outline
+       (top edge, rounded corner, notch, rounded corner, bottom edge);
+     - past the tile: the pill's ordinary inset border.
+   Both are the same width (--f5-carve-line-w x h), so the join is seamless. */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::after,
 .f5-announce::after,
 .f5-toast:has(> .f5-toast__icon)::after,
 .f5-navbar.is-dirty::after {
+  --line: var(--carve-line, var(--f5-line, rgba(255,255,255,.07)));
+  --tile: calc(var(--f5-pill-h) * var(--f5-carve-solid));   /* band background stops where the plain border takes over */
   content: "";
   position: absolute;
-  inset: var(--hit, 0px);
-  pointer-events: auto;
-  border-radius: 0;
-  background: var(--carve-line, var(--f5-line, rgba(255,255,255,.07)));
-  -webkit-mask: var(--f5-carve-line-start) left calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
-          mask: var(--f5-carve-line-start) left calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / var(--tile) 100% no-repeat;
+  box-shadow: inset 0 0 0 calc(var(--f5-pill-h) * var(--f5-carve-line-w)) var(--line);
+  -webkit-mask:
+    var(--f5-carve-line-start) 0 0 / auto 100% no-repeat,
+    linear-gradient(#000 0 0) calc(var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
+          mask:
+    var(--f5-carve-line-start) 0 0 / auto 100% no-repeat,
+    linear-gradient(#000 0 0) calc(var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
 }
-.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) { --hit: min(0px, calc((var(--h) - 44px) / 2)); }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::after {
-  -webkit-mask: var(--f5-carve-line-end) right calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
-          mask: var(--f5-carve-line-end) right calc(-1 * var(--hit, 0px)) top calc(-1 * var(--hit, 0px)) / auto var(--f5-pill-h) no-repeat;
+  background-position: 100% 0;
+  -webkit-mask:
+    var(--f5-carve-line-end) 100% 0 / auto 100% no-repeat,
+    linear-gradient(#000 0 0) calc(-1 * var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
+          mask:
+    var(--f5-carve-line-end) 100% 0 / auto 100% no-repeat,
+    linear-gradient(#000 0 0) calc(-1 * var(--f5-pill-h) * var(--f5-carve-solid)) 0 / 100% 100% no-repeat;
 }
-.f5-toast:has(> .f5-toast__icon)::after, .f5-navbar.is-dirty::after { pointer-events: none; --carve-line: var(--f5-glass-line, rgba(255,255,255,.12)); background: var(--f5-glass-line, rgba(255,255,255,.12)); }
-.f5-announce::after { pointer-events: none; }
+.f5-toast:has(> .f5-toast__icon), .f5-navbar.is-dirty { --carve-line: var(--f5-glass-line, rgba(255,255,255,.12)); }
+/* carved bodies: no border of their own (::after draws it) */
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before,
+.f5-announce::before,
+.f5-toast:has(> .f5-toast__icon)::before,
+.f5-navbar.is-dirty::before { box-shadow: none !important; }
+/* small carved buttons keep a 44px hit area via vertical margin instead */
+.f5-btn--sm:has(> .f5-btn__icon):not(.f5-btn--icon) { margin-block: 2px; }
 
 /* ==========================================================================
    Announcement — a short "what's new" line that sits at the top left of a
