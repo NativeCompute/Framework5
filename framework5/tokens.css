@@ -33,17 +33,17 @@
 
   /* ---- Status (muted, never competing with the accent) ------------------- */
   --f5-success: #4cc38a;
-  --f5-success-soft: rgba(76, 195, 138, 0.14);
+  --f5-success-soft: color-mix(in oklab, var(--f5-success) 22%, var(--f5-surface-1));   /* opaque: coloured fills are never see-through */
   --f5-danger: #ff6369;
-  --f5-danger-soft: rgba(255, 99, 105, 0.14);
+  --f5-danger-soft: color-mix(in oklab, var(--f5-danger) 22%, var(--f5-surface-1));
   --f5-warning: #e8b04a;
-  --f5-warning-soft: rgba(232, 176, 74, 0.14);
+  --f5-warning-soft: color-mix(in oklab, var(--f5-warning) 22%, var(--f5-surface-1));
 
   /* ---- Accent (default theme: orange; see themes below) ------------------ */
   --f5-accent: #ff6b1a;
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #111113;              /* text/icons on accent */
-  --f5-accent-soft: rgba(255, 107, 26, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 255 107 26;          /* for custom alphas: rgb(var(--f5-accent-rgb) / .3) */
 
   /* ---- Glass (floating elements: navbar, sheets, toasts, top bar) -------- */
@@ -183,14 +183,14 @@
 /* ---- Accent themes: <html data-f5-accent="..."> --------------------------
    One accent per page, reserved for the one thing the page wants you to do.
    Each theme sets: --f5-accent, --f5-accent-2 (lighter, icon circle),
-   --f5-on-accent (dark text), --f5-accent-soft (~14% alpha), --f5-accent-rgb. */
+   --f5-on-accent (dark text), --f5-accent-soft (opaque, accent mixed into surface-1), --f5-accent-rgb. */
 
 :root,
 :root[data-f5-accent="orange"] {
   --f5-accent: #ff6b1a;
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #111113;
-  --f5-accent-soft: rgba(255, 107, 26, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 255 107 26;
 }
 
@@ -198,7 +198,7 @@
   --f5-accent: #9dff3a;          /* neon green */
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #111113;
-  --f5-accent-soft: rgba(157, 255, 58, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 157 255 58;
 }
 
@@ -206,7 +206,7 @@
   --f5-accent: #4d9fff;
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #0b0f17;
-  --f5-accent-soft: rgba(77, 159, 255, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 77 159 255;
 }
 
@@ -214,7 +214,7 @@
   --f5-accent: #ff4fa3;
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #140a10;
-  --f5-accent-soft: rgba(255, 79, 163, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 255 79 163;
 }
 
@@ -222,7 +222,7 @@
   --f5-accent: #ffd60a;
   --f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);   /* clearly lighter: the icon circle */
   --f5-on-accent: #111113;
-  --f5-accent-soft: rgba(255, 214, 10, 0.14);
+  --f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
   --f5-accent-rgb: 255 214 10;
 }
 

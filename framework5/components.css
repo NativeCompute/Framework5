@@ -145,18 +145,18 @@
   box-shadow: none;
 }
 .f5-widget--accent .f5-widget__subtitle,
-.f5-widget--accent .f5-widget__title .f5-icon { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 70%, transparent); }
+.f5-widget--accent .f5-widget__title .f5-icon { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 70%, var(--f5-accent, #ff6b1a)); }
 .f5-widget--accent > .f5-widget__body {
   background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 82%, #000);
   box-shadow: inset 0 1px 0 rgba(0,0,0,.18);
   color: var(--f5-on-accent, #160b04);
 }
-.f5-widget--accent .f5-muted, .f5-widget--accent .f5-stat__label { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 72%, transparent); }
+.f5-widget--accent .f5-muted, .f5-widget--accent .f5-stat__label { color: color-mix(in oklab, var(--f5-on-accent, #160b04) 72%, var(--f5-accent, #ff6b1a)); }
 
 /* buttons on an accent shell: translucent ink instead of grey surfaces */
 .f5-widget--accent .f5-btn:not(.f5-btn--primary) {
-  --body: color-mix(in oklab, var(--f5-on-accent, #111113) 12%, transparent);
-  --circle: color-mix(in oklab, var(--f5-on-accent, #111113) 16%, transparent);
+  --body: color-mix(in oklab, var(--f5-on-accent, #111113) 12%, var(--f5-accent, #ff6b1a));
+  --circle: color-mix(in oklab, var(--f5-on-accent, #111113) 16%, var(--f5-accent, #ff6b1a));
   --ink: var(--f5-on-accent, #111113);
   --circle-ink: var(--f5-on-accent, #111113);
   box-shadow: none;
@@ -258,8 +258,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: none; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: rgba(255,255,255,.05); }
-.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent); }
-.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 32%, transparent); }
+.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, var(--f5-surface-2, #26262a)); }
+.f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 32%, var(--f5-surface-2, #26262a)); }
 .f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; column-gap: calc(var(--p) + 10px); }
 /* carved: the icon circle is as tall as the pill */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__icon { width: var(--h); height: var(--h); }
@@ -321,7 +321,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   --circle: color-mix(in oklab, var(--f5-danger, #e5484d) 58%, var(--f5-surface-2, #26262a));
   --ink: color-mix(in oklab, var(--f5-danger, #e5484d) 35%, #fff);
   --circle-ink: #fff;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, var(--f5-surface-2, #26262a));
 }
 
 /* Sizes (radius stays h/2, circle stays h − 2p: always concentric) */
@@ -591,11 +591,11 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-input:hover, .f5-textarea:hover, .f5-select:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 .f5-input:focus, .f5-textarea:focus, .f5-select:focus {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--f5-accent, #ff6b1a), 0 0 0 4px var(--f5-accent-soft, rgba(255,107,26,.14));
+  box-shadow: inset 0 0 0 2px var(--f5-accent, #ff6b1a), 0 0 0 4px var(--f5-accent-soft);
 }
 .f5-input[aria-invalid="true"], .f5-textarea[aria-invalid="true"], .f5-select[aria-invalid="true"],
 .f5-field--error :is(.f5-input, .f5-textarea, .f5-select) {
-  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--f5-danger, #e5484d) 75%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--f5-danger, #e5484d) 75%, var(--f5-surface-2, #26262a));
 }
 .f5-input:disabled, .f5-textarea:disabled, .f5-select:disabled { opacity: .45; cursor: not-allowed; }
 
@@ -796,7 +796,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 .f5-chip[aria-pressed="true"] .f5-icon, .f5-chip:has(> input:checked) .f5-icon, .f5-chip.is-selected .f5-icon { color: inherit; }
 .f5-chip > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .f5-chip:has(> input:focus-visible) { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 3px; }
-.f5-chip--accent { background: var(--f5-accent-soft, rgba(255,107,26,.14)); color: var(--f5-accent, #ff6b1a); box-shadow: none; }
+.f5-chip--accent { background: var(--f5-accent-soft); color: var(--f5-accent, #ff6b1a); box-shadow: none; }
 .f5-chip--accent .f5-icon { color: inherit; }
 .f5-chip__remove {
   display: grid; place-items: center;
@@ -827,8 +827,8 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 }
 .f5-badge .f5-icon { font-size: 14px; }
 .f5-badge--accent { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
-.f5-badge--success { background: color-mix(in oklab, var(--f5-success, #3fb57a) 18%, transparent); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
-.f5-badge--danger { background: color-mix(in oklab, var(--f5-danger, #e5484d) 18%, transparent); color: color-mix(in oklab, var(--f5-danger, #e5484d) 72%, #fff); }
+.f5-badge--success { background: color-mix(in oklab, var(--f5-success, #3fb57a) 22%, var(--f5-surface-2, #26262a)); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
+.f5-badge--danger { background: color-mix(in oklab, var(--f5-danger, #e5484d) 22%, var(--f5-surface-2, #26262a)); color: color-mix(in oklab, var(--f5-danger, #e5484d) 72%, #fff); }
 .f5-badge--outline { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); color: var(--f5-text-2, #a3a3ab); }
 .f5-badge--dot { width: 10px; min-width: 0; height: 10px; padding: 0; background: var(--f5-accent, #ff6b1a); }
 .f5-badge--dot.f5-badge--success { background: var(--f5-success, #3fb57a); }
@@ -910,7 +910,7 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   color: var(--f5-text-2, #a3a3ab);
 }
 .f5-list__lead .f5-icon { font-size: 22px; }
-.f5-list__lead--accent { background: var(--f5-accent-soft, rgba(255,107,26,.14)); color: var(--f5-accent, #ff6b1a); }
+.f5-list__lead--accent { background: var(--f5-accent-soft); color: var(--f5-accent, #ff6b1a); }
 .f5-list__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .f5-list__title { font-size: var(--f5-fs-md, 18px); font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .f5-list__meta { font-size: var(--f5-fs-xs, 14px); color: var(--f5-text-2, #a3a3ab); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1175,7 +1175,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   background: var(--f5-accent, #ff6b1a);
 }
 .f5-tab:is([aria-selected="true"], [aria-current="page"], .is-active) .f5-badge {
-  background: color-mix(in oklab, var(--f5-on-accent, #111113) 18%, transparent);
+  background: color-mix(in oklab, var(--f5-on-accent, #111113) 18%, var(--f5-accent, #ff6b1a));
   color: var(--f5-on-accent, #111113);
 }
 .f5-tab:focus-visible { outline-offset: -3px; }
@@ -1260,8 +1260,8 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
 .f5-toast__close:hover { background: rgba(255,255,255,.08); color: var(--f5-text, #f4f4f5); }
-.f5-toast--success .f5-toast__icon { background: color-mix(in oklab, var(--f5-success, #3fb57a) 24%, transparent); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
-.f5-toast--danger .f5-toast__icon { background: color-mix(in oklab, var(--f5-danger, #e5484d) 24%, transparent); color: color-mix(in oklab, var(--f5-danger, #e5484d) 75%, #fff); }
+.f5-toast--success .f5-toast__icon { background: color-mix(in oklab, var(--f5-success, #3fb57a) 30%, var(--f5-surface-2, #26262a)); color: color-mix(in oklab, var(--f5-success, #3fb57a) 80%, #fff); }
+.f5-toast--danger .f5-toast__icon { background: color-mix(in oklab, var(--f5-danger, #e5484d) 30%, var(--f5-surface-2, #26262a)); color: color-mix(in oklab, var(--f5-danger, #e5484d) 75%, #fff); }
 .f5-toast--accent .f5-toast__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #160b04); }
 .f5-toast--static { animation: none; }
 @keyframes f5-toast-in { from { opacity: 0; translate: 0 8px; scale: .98; } }
