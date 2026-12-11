@@ -117,3 +117,10 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [menus] New files only: framework5/menu.css (imported from framework5.css after components.css) and framework5/menu.js (separate script; pages that use menus add `<script src="framework5/menu.js" defer>`). Shared edits: one @import line, a SPEC paragraph, the Menu section + toc chip + script tag in docs/components.html.
 - [menus] Melt: trigger pill = bump on the panel, concave fillets (r 12) to the panel's top edge, flush or full-shoulder sides; outline is clip-path path() from JS, hairline = outline minus the 1px inset outline (evenodd), edges snapped to device pixels.
 - [menus] Top layer + ghost: the menu is popover="manual" so nothing paints over it; it carries a bodyless clone of the trigger in the bump, and the real trigger goes opacity 0 (.is-melted-away) until the close animation ends.
+
+## Advanced form controls (thread: searchable select, slider, date picker, upload)
+- [forms] New files: framework5/forms.css (imported after menu.css) and framework5/forms.js (load after menu.js). Shared edits: one @import line, a SPEC paragraph, a section + toc chip + script tag in docs/components.html, and settings.html (time zone, fiscal year start, goal-alert slider, photo upload). menu.js and menu.css are untouched.
+- [forms] Popups reuse menu.js through window.F5Menu.open/close: a combo/date popup is a .f5-menu without .f5-menu__item children, and forms.js stops its own keys before menu.js's document handler (Escape and Tab still reach menu.js). To re-fit an open panel after filtering it dispatches a window resize (menu.js follows resize). A public F5Menu.reposition() would be cleaner if the menus thread wants to add one.
+- [forms] Carved rows (.f5-file) and the slider fill copy the button carve from components.css with the same --f5-carve-* tokens; .f5-file could join the shared "Carved pill" selector lists later.
+- [forms] Found, not fixed (PR 1 files): the error-state component reuses `.f5-error`, so a field's `p.f5-error` message in settings.html renders as a grey box with the emblem above it.
+
