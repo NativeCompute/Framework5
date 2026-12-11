@@ -111,6 +111,7 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 12b: faint box in the ring (Andrew). Cause: Chrome clips backdrop-filter to the clip-path's bounding box. Body now uses a gradient mask (notch disk, fillet corners, circle half subtracted); hairline keeps clip-path shape(). Toast entry animation fill changed to backwards so a kept opacity can't make it a backdrop root.
 - Round 13: opaque coloured fills (Andrew: anything coloured is never transparent). Widget bands: __start / __end / __foot with --f5-band and sm/md/lg presets, media bands concentric with the shell, stacking on phones.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
+- Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 
 ## Menus (thread: melting popup menus)
 - [menus] New files only: framework5/menu.css (imported from framework5.css after components.css) and framework5/menu.js (separate script; pages that use menus add `<script src="framework5/menu.js" defer>`). Shared edits: one @import line, a SPEC paragraph, the Menu section + toc chip + script tag in docs/components.html.
