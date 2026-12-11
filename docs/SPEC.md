@@ -78,7 +78,8 @@ against an edge or a neighbour, never floating in wasted space. Concretely:
 When an element has already been styled somewhere in Framework5, reuse that
 style, or adapt it, instead of inventing a new look. Everything that selects
 between options (navbar, tabs, segmented control) is a pill track with pill
-items and a solid-filled selected item. Everything that shows an icon with a
+items, and the selected item is a solid accent fill (accent marks "you are
+here" as well as the one primary action). Everything that shows an icon with a
 label (buttons, toasts, list rows) uses the icon-circle-in-pill shape. Before
 adding a new style, find the closest existing component and extend it.
 
