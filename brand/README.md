@@ -42,3 +42,5 @@ same family. SVGs are in `logos/type/`; rebuild with
 `preview-square.html` / `preview-square.png`: Lexend F and 5 overlapped so the
 mark is exactly 1:1. `lexend-square` puts the 5 on the F; `lexend-square-cut`
 also cuts the F back around the 5 by the carve gap. Built by the same script.
+The Urbanist version (`urbanist-square*`, `preview-square-urbanist.*`) overlaps
+less, and the F's middle arm lines up with the 5's middle stroke.
