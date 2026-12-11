@@ -282,6 +282,6 @@ below the inset.
 **Loading overlay (Andrew).** `.f5-loading` (page) or `.f5-loading--inline`
 (its container) dims what is behind with the scrim and centres `.f5-loader`:
 a spinner on a round backing and "Loading" on a pill, melted into one
-shape by concave fillets (circle r 36, pill 48 tall overlapping it by 8,
-fillets r 12). The outline and its 1px hairline are vector paths; backing
+shape by concave fillets (circle r 52, pill 52 tall overlapping it by 6,
+fillets r 10; the pill is only as wide as the join needs, 154px). The outline and its 1px hairline are vector paths; backing
 and spinner are solid. Reduced motion: the spinner turns slowly. Scale everything with `--f5-loader-u` (default 1px).
