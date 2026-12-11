@@ -26,7 +26,7 @@ H = 100.0
 N = (50.0, 50.0)      # circle centre (circle diameter = h)
 G = 9.0               # ring between circle and pill (about 4px on a 48px pill)
 F = 9.0               # fillet radius
-T = 2.2               # hairline thickness (about 1px on a 48px pill)
+T = 2.0               # hairline thickness (about 1px on a 48px pill)
 
 
 def outline(rn, f, edge):
@@ -69,4 +69,6 @@ print(f"  --f5-carve-end: {uri(body, True)};")
 print(f"  --f5-carve-line-start: {uri(body + inner, False, True)};")
 print(f"  --f5-carve-line-end: {uri(body + inner, True, True)};")
 print(f"  --f5-carve-solid: {(W - 2) / H:.2f};   /* from here on (x h) the pill body is solid */")
+print(f"  --f5-carve-tile: {W / H:.2f};   /* width of the carve mask tile (x h) */")
 print(f"  --f5-carve-gap: {G / H:.3f};    /* ring width as a fraction of h */")
+print(f"  --f5-carve-line-w: {T / H:.3f};   /* hairline width as a fraction of h */")
