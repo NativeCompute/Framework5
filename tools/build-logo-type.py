@@ -159,8 +159,9 @@ def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap
     for name, body in (("square", plain), ("square-cut", cut)):
         (OUT / f"{slug}-{name}.svg").write_text(svg(fx0, top, h, h, body, "Framework5"))
         # lockup: square mark + Lexend wordmark, caps 46% of the mark
-        wsize = 46 / cap(path, 500, 1)
-        wg, wadv, _ = shape(path, 500, "Framework5", wsize, -0.01)
+        ww = 600 if slug == "urbanist" else 500
+        wsize = 46 / cap(path, ww, 1)
+        wg, wadv, _ = shape(path, ww, "Framework5", wsize, -0.01)
         ox = fx0 + h + 34
         word = f'<g transform="translate({ox:.2f} {bot - 50 + 23:.2f})">{paths(wg)}</g>'
         (OUT / f"{slug}-{name}-lockup.svg").write_text(
@@ -171,3 +172,4 @@ def build_square(folder, slug="lexend", file="Lexend[wght].ttf", weight=600, gap
 
 if __name__ == "__main__" and len(sys.argv) == 2:
     build_square(sys.argv[1])
+    build_square(sys.argv[1], "urbanist", "Urbanist[wght].ttf", 800)
