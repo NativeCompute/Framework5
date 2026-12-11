@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Menu — popup / dropdown, melted into its trigger (needs menu.js)
+   The trigger's pill and the menu panel are one shape: the pill is a bump on
+   the panel's edge, joined by concave fillets like the loading overlay. The
+   outline is a vector path that menu.js writes into --f5-menu-shape (and its
+   1px hairline into --f5-menu-line), so it is exact at every zoom.
+   Concentric: panel r 30 = item r 22 + p 8; icon circle 32 = item 44 − 2 × 6.
+   Surface is solid (surface-2, the default button body), so the trigger's
+   body and the menu's are the same colour and the join has no seam.
+   ========================================================================== */
+.f5-menu {
+  --f5-menu-p: 8px;              /* panel padding (= gap to the items) */
+  --f5-menu-item-h: 44px;
+  --f5-menu-r: calc(var(--f5-menu-item-h) / 2 + var(--f5-menu-p));   /* 30: concentric with the item pills */
+  --f5-menu-fillet: 12px;
+  --f5-menu-min-w: 200px;
+  --f5-menu-dur: 240;            /* ms to open (close is 3/4 of it); within the 320ms motion budget */
+  --bg: var(--f5-surface-2, #26262a);
+  --line: color-mix(in oklab, #fff 10%, var(--f5-surface-2, #26262a));
+
+  /* popover UA reset */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--f5-text, #f4f4f5);
+  z-index: var(--f5-z-modal, 90);
+  filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.3));
+}
+.f5-menu:not(.is-open) { display: none; }
+.f5-menu:focus { outline: none; }
+
+/* the melted backing and its hairline (shape + line come from menu.js) */
+.f5-menu::before, .f5-menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.f5-menu::before { z-index: -1; background: var(--bg); clip-path: var(--f5-menu-shape); }
+.f5-menu::after  { z-index: 2;  background: var(--line); clip-path: var(--f5-menu-line); }
+
+/* ghost of the trigger, sitting in the bump. Its body is the menu's surface
+   now, so it draws no body, border or carve of its own; the icon circle and
+   label stay. Clicking it closes the menu. */
+.f5-menu__ghost {
+  position: absolute;
+  display: grid;
+  cursor: pointer;
+}
+.f5-menu__ghost > * { width: 100%; height: 100%; margin: 0 !important; pointer-events: none; transform: none !important; }
+.f5-menu__ghost > .f5-btn,
+.f5-menu__ghost > .f5-btn::before { background: transparent !important; box-shadow: none !important; }
+.f5-menu__ghost > .f5-btn::after { display: none; }
+.f5-menu__ghost .f5-icon { transform: none !important; }
+/* the trigger's chevron turns over while its menu is open */
+.f5-menu__ghost .f5-menu-chevron { transform: rotate(180deg) !important; }
+.f5-menu--up .f5-menu__ghost .f5-menu-chevron { transform: none !important; }
+.f5-menu-chevron { transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease); }
+.f5-menu--up .f5-menu__ghost .f5-menu-chevron,
+[aria-expanded="true"] .f5-menu-chevron { transition: none; }
+
+/* the panel: below the bump (or above it with --up) */
+.f5-menu__list {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--f5-menu-bump-h, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: var(--f5-menu-p);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  clip-path: var(--f5-menu-list-shape);   /* the same outline, in the list's own frame */
+}
+.f5-menu--up .f5-menu__list { top: 0; }
+/* a little more room between the trigger and the nearest item */
+.f5-menu__list { padding-block-start: calc(var(--f5-menu-p) + 4px); }
+.f5-menu--up .f5-menu__list { padding-block: var(--f5-menu-p) calc(var(--f5-menu-p) + 4px); }
+/* content is revealed by the growing shape; it fades in over the last part */
+.f5-menu__list { opacity: clamp(0, calc((var(--f5-menu-t, 1) - .35) / .5), 1); }
+
+/* ---- items --------------------------------------------------------------- */
+.f5-menu__item {
+  --circle: var(--f5-surface-3, #333338);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--f5-menu-item-h);
+  padding: 0 18px;
+  border: 0;
+  border-radius: calc(var(--f5-menu-r) - var(--f5-menu-p));   /* 22 = half the item: a pill, concentric with the panel */
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--f5-fs-sm, 16px);
+  font-weight: 550;
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease), color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-menu__item:has(> .f5-menu__icon) { padding-inline-start: 6px; }
+.f5-menu__item:focus, .f5-menu__item:focus-visible { background: var(--f5-surface-3, #333338); --circle: var(--f5-surface-4, #404046); }
+.f5-menu__item:active { background: var(--f5-surface-4, #404046); }
+
+/* rounded filled icon in a circle inset 6px: 32 across, concentric with the 44 pill */
+.f5-menu__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--f5-menu-item-h) - 12px);
+  height: calc(var(--f5-menu-item-h) - 12px);
+  border-radius: 50%;
+  background: var(--circle);
+  -webkit-mask: var(--f5-round-mask, none);
+          mask: var(--f5-round-mask, none);
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-menu__icon .f5-icon { --f5-icon-size: 18px; --f5-icon-fill: 1; }
+.f5-menu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.f5-menu__hint {
+  margin-inline-start: 16px;
+  font-family: var(--f5-font-ui, inherit);
+  font-size: 13px;
+  color: var(--f5-text-3, #8a8a94);
+}
+.f5-menu__check { --f5-icon-size: 20px; margin-inline-start: 8px; visibility: hidden; }
+.f5-menu__item[aria-checked="true"] .f5-menu__check { visibility: visible; }
+
+/* selected (checked radio / checkbox): solid accent, like every selected state */
+.f5-menu__item[aria-checked="true"] {
+  --circle: var(--f5-accent-2, #ff8a47);
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #160b04);
+}
+.f5-menu__item[aria-checked="true"] .f5-menu__hint { color: inherit; opacity: 1; }
+.f5-menu__item[aria-checked="true"]:focus,
+.f5-menu__item[aria-checked="true"]:focus-visible { background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 88%, #fff); --circle: color-mix(in oklab, var(--f5-accent-2, #ff8a47) 84%, #fff); }
+
+/* keyboard focus gets a ring on top of the highlight */
+.f5-menu__item:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in oklab, #fff 28%, var(--f5-surface-3, #333338)); }
+.f5-menu__item[aria-checked="true"]:focus-visible { box-shadow: inset 0 0 0 2px var(--f5-on-accent, #160b04); }
+
+.f5-menu__item--danger { color: color-mix(in oklab, var(--f5-danger, #ff6369) 70%, #fff); }
+.f5-menu__item--danger .f5-menu__icon { --circle: color-mix(in oklab, var(--f5-danger, #ff6369) 30%, var(--f5-surface-2, #26262a)); }
+.f5-menu__item--danger:focus { background: color-mix(in oklab, var(--f5-danger, #ff6369) 22%, var(--f5-surface-2, #26262a)); }
+.f5-menu__item--danger:focus .f5-menu__icon { --circle: color-mix(in oklab, var(--f5-danger, #ff6369) 42%, var(--f5-surface-2, #26262a)); }
+
+.f5-menu__item[aria-disabled="true"], .f5-menu__item:disabled { color: var(--f5-text-disabled, #5c5c64); cursor: not-allowed; }
+
+/* groups: a small heading and a hairline between groups */
+.f5-menu__group { display: flex; flex-direction: column; gap: 2px; }
+.f5-menu__heading {
+  margin: 0;
+  padding: 10px 18px 6px;
+  font-family: var(--f5-font-ui, inherit);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--f5-text-3, #8a8a94);
+}
+.f5-menu__sep { flex: none; height: 1px; margin: 6px 18px; border: 0; background: var(--line); }
+
+[aria-haspopup="menu"] .f5-menu-chevron { display: inline-block; }
+/* the trigger under an open menu: the ghost in the bump stands in for it
+   (opacity, not visibility, so it can take focus back on close) */
+.is-melted-away { opacity: 0 !important; transition: none !important; }
+
+/* reduced motion: no growth (menu.js draws the final shape at once), a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .f5-menu.is-open:not(.is-closing) { animation: f5-menu-fade var(--f5-dur-fast, 120ms) linear; }
+}
+@keyframes f5-menu-fade { from { opacity: 0; } }

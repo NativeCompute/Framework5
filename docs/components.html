@@ -84,6 +84,7 @@
       <a class="f5-chip" href="#avatar">Avatar</a>
       <a class="f5-chip" href="#progress">Progress</a>
       <a class="f5-chip" href="#tabs">Tabs</a>
+      <a class="f5-chip" href="#menu">Menu</a>
       <a class="f5-chip" href="#loading">Loading</a>
       <a class="f5-chip" href="#toast">Toast</a>
       <a class="f5-chip" href="#modal">Modal &amp; sheet</a>
@@ -662,6 +663,75 @@
     </section>
   </section>
 
+  <!-- ================================================================ MENU -->
+  <section class="docs-section" id="menu">
+    <header>
+      <p class="f5-eyebrow">Menu</p>
+      <h2 class="f5-h2">Popup menu</h2>
+      <p>The open menu and the button it came from are one shape: the button's pill becomes a bump on the panel, joined by concave fillets like the loading overlay, with one 1px hairline around the whole outline. It grows out of the button, flips above it or to the other side near the viewport edges, and closes on Escape, a click outside, or the button. Arrow keys, Home/End and type-ahead move between items. Checked items are solid accent. Needs <code>framework5/menu.js</code>.</p>
+    </header>
+    <div class="docs-demo" style="gap:24px; align-items:flex-start; min-height:340px">
+      <button class="f5-btn f5-btn--icon-end" aria-haspopup="menu" aria-controls="m-sort" id="t-sort"><span class="f5-btn__icon"><span class="f5-icon f5-menu-chevron">expand_more</span></span><span class="f5-btn__label">Sort by date</span></button>
+      <div class="f5-menu" id="m-sort" popover="manual">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-sort">
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="true"><span class="f5-menu__icon"><span class="f5-icon">schedule</span></span><span class="f5-menu__label">Date</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">sort_by_alpha</span></span><span class="f5-menu__label">Name</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">hard_drive</span></span><span class="f5-menu__label">Size</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">person</span></span><span class="f5-menu__label">Owner</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+        </div>
+      </div>
+
+      <button class="f5-btn" aria-haspopup="menu" aria-controls="m-file" id="t-file"><span class="f5-btn__icon"><span class="f5-icon">folder</span></span><span class="f5-btn__label">File</span></button>
+      <div class="f5-menu" id="m-file" popover="manual">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-file">
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">add</span></span><span class="f5-menu__label">New project</span><kbd class="f5-menu__hint">⌘N</kbd></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">content_copy</span></span><span class="f5-menu__label">Duplicate</span><kbd class="f5-menu__hint">⌘D</kbd></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">share</span></span><span class="f5-menu__label">Share</span></button>
+          <hr class="f5-menu__sep">
+          <button class="f5-menu__item f5-menu__item--danger" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">delete</span></span><span class="f5-menu__label">Delete</span><kbd class="f5-menu__hint">⌫</kbd></button>
+        </div>
+      </div>
+
+      <button class="f5-btn" aria-haspopup="menu" aria-controls="m-view" id="t-view">View</button>
+      <div class="f5-menu" id="m-view" popover="manual" data-f5-align="center">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-view">
+          <div class="f5-menu__group" role="group" aria-labelledby="g-layout">
+            <p class="f5-menu__heading" id="g-layout">Layout</p>
+            <button class="f5-menu__item" role="menuitemradio" aria-checked="true"><span class="f5-menu__label">Grid</span></button>
+            <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__label">List</span></button>
+          </div>
+          <hr class="f5-menu__sep">
+          <div class="f5-menu__group" role="group" aria-labelledby="g-show">
+            <p class="f5-menu__heading" id="g-show">Show</p>
+            <button class="f5-menu__item" role="menuitemcheckbox" aria-checked="true"><span class="f5-menu__label">Thumbnails</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+            <button class="f5-menu__item" role="menuitemcheckbox" aria-checked="false"><span class="f5-menu__label">Hidden files</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="f5-btn f5-btn--icon" aria-label="More actions" aria-haspopup="menu" aria-controls="m-more" style="margin-inline-start:auto"><span class="f5-btn__icon"><span class="f5-icon">more_horiz</span></span></button>
+      <div class="f5-menu" id="m-more" popover="manual" data-f5-align="end">
+        <div class="f5-menu__list" role="menu" aria-label="More actions">
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">edit</span></span><span class="f5-menu__label">Rename</span></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">push_pin</span></span><span class="f5-menu__label">Pin to top</span></button>
+          <button class="f5-menu__item" role="menuitem" aria-disabled="true"><span class="f5-menu__icon"><span class="f5-icon">archive</span></span><span class="f5-menu__label">Archive</span></button>
+        </div>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;button class="f5-btn" aria-haspopup="menu" aria-controls="file-menu"&gt;File&lt;/button&gt;
+&lt;div class="f5-menu" id="file-menu" popover="manual" data-f5-align="start"&gt;
+  &lt;div class="f5-menu__list" role="menu" aria-label="File"&gt;
+    &lt;button class="f5-menu__item" role="menuitem"&gt;
+      &lt;span class="f5-menu__icon"&gt;&lt;span class="f5-icon"&gt;add&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="f5-menu__label"&gt;New project&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;hr class="f5-menu__sep"&gt;
+    &lt;button class="f5-menu__item" role="menuitemradio" aria-checked="true"&gt;…&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script src="framework5/menu.js" defer&gt;&lt;/script&gt;</code></pre>
+  </section>
+
   <!-- ================================================================ TOAST -->
   <section class="docs-section" id="loading">
     <header>
@@ -885,7 +955,12 @@
   const picker = document.getElementById('accent-picker');
   picker.style.display = '';
   picker.addEventListener('change', e => document.documentElement.dataset.f5Accent = e.target.value);
+  // Menu demo: the sort button names the chosen order.
+  document.getElementById('m-sort').addEventListener('f5-menu-select', e => {
+    document.querySelector('#t-sort .f5-btn__label').textContent = 'Sort by ' + e.detail.item.querySelector('.f5-menu__label').textContent.toLowerCase();
+  });
 </script>
 <script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/menu.js" defer></script>
 </body>
 </html>
