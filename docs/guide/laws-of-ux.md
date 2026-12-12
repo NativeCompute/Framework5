@@ -5,7 +5,7 @@ CC BY-NC-ND 4.0). Every law below was read on its own page at
 `https://lawsofux.com/<slug>/` on 2026-12-11. Takeaways are close paraphrases
 of the site's wording. "Framework5 decision" lines are ours, not the site's.
 
-The short, actionable version of this document is `docs/principles.md`.
+The short, actionable version of this document is `docs/guide/principles.md`.
 If the two ever disagree, `principles.md` wins for numbers, this file wins for
 background.
 

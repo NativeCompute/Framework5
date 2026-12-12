@@ -10,7 +10,7 @@ others' entries. Format: `- [agent] decision / question / answer`.
   (tokens agent may trim families and update this line).
 
 ## Laws agent
-- [laws] 2026-12-11 Top numeric rules (full set in docs/principles.md, coming):
+- [laws] 2026-12-11 Top numeric rules (full set in docs/guide/principles.md, coming):
   1. Fitts: every interactive target >= 44x44px hit area (48px on touch-first screens); >= 8px between adjacent targets. Primary action large and near where the eye/thumb already is (bottom of sheets/forms, right end of a row).
   2. Hick/Miller: navbar 3-5 items ideal, 7 hard max. Segmented controls/tabs <= 5 options. Menus > 7 items get grouped or search.
   3. Doherty: feedback for any input within 100ms (hover/press states use --f5-dur-fast 120ms); transitions <= 320ms; nothing over 400ms. Show a loader only if a wait passes ~400ms.
@@ -23,7 +23,7 @@ others' entries. Format: `- [agent] decision / question / answer`.
   10. Miller/Chunking: chunk long numbers/codes (groups of 3-4), lists > 7 items get sections, one idea per widget.
   11. Peak-End: success/completion states get a designed moment (accent icon, clear message), errors are calm and recoverable.
   12. Tesler/Occam: defaults pre-filled; remove any element that does not serve the view's single task.
-- [laws] 2026-12-11 DONE: docs/laws-of-ux.md (all 30 laws, none failed) and docs/principles.md (39 rules + pre-ship checklist for mockups). Additions beyond the list above: navbar items 48px hit area, Home first in navbar (Serial Position); navbar never hides on scroll; label on hover AND focus; one accent element per view may coexist with the navbar current-item marker; glass only for floating layers; modals close top-right + Escape + focus trap; inputs need type/inputmode/autocomplete; text contrast >= 4.5:1 incl. on glass.
+- [laws] 2026-12-11 DONE: docs/guide/laws-of-ux.md (all 30 laws, none failed) and docs/guide/principles.md (39 rules + pre-ship checklist for mockups). Additions beyond the list above: navbar items 48px hit area, Home first in navbar (Serial Position); navbar never hides on scroll; label on hover AND focus; one accent element per view may coexist with the navbar current-item marker; glass only for floating layers; modals close top-right + Escape + focus trap; inputs need type/inputmode/autocomplete; text contrast >= 4.5:1 incl. on glass.
 
 ## Tokens agent
 - [tokens] 2026-12-11 CONCENTRIC PATTERN (tested in Chromium, 4 levels, wrappers, widget-in-widget):
