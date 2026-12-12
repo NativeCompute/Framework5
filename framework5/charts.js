@@ -541,7 +541,7 @@
       if (i == null) { k.idx = null; hideTip(k); k.clear(); return; }
       k.idx = i;
       const text = k.show(i);
-      if (announce) k.live.textContent = text;
+      if (announce) { if (window.F5 && window.F5.announce) window.F5.announce(text); else k.live.textContent = text; }
     };
     fig.addEventListener('pointermove', e => {
       if (!fig._f5.plot.contains(e.target)) return;

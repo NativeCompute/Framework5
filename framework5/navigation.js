@@ -8,6 +8,9 @@
    F5Pager.render(nav, {page, pages}) to drive it from your own code.
 */
 (() => {
+  // Framework5 events go through window.F5.emit (events.js) when it is loaded.
+  const emit = (el, t, d, o) => (window.F5 && window.F5.emit ? window.F5.emit(el, t, d, o)
+    : el.dispatchEvent(new CustomEvent('f5:' + t, { bubbles: true, composed: true, cancelable: !!(o && o.cancelable), detail: d })));
   function pagesFor(page, pages) {
     const keep = new Set([1, pages, page - 1, page, page + 1]);
     const out = [];
@@ -75,7 +78,7 @@
     const nav = b.closest('[data-f5-pager]');
     const page = +b.dataset.page;
     render(nav, { page });
-    nav.dispatchEvent(new CustomEvent('f5:page', { bubbles: true, detail: { page } }));
+    emit(nav, 'page', { page });
     const again = nav.querySelector(`[data-page="${page}"][aria-current], [rel="${b.getAttribute('rel')}"]`);
     if (again) again.focus();
   });

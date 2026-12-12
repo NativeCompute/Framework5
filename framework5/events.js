@@ -234,6 +234,7 @@
   const NAV_STATES = ['is-dirty', 'is-bulk'];
   const navState = new WeakMap();
   function watchNavbar(nav) {
+    if ((nav.dataset.f5Emits || '').includes('navbar-state')) return;   // framework5.js emits itself
     const prev = navState.get(nav) || {};
     const next = {};
     for (const s of NAV_STATES) {

@@ -63,12 +63,15 @@
        <ul class="f5-upload__files" aria-label="Files"></ul>
      </div>
      Files that don't match accept / data-f5-max-size get an error row that
-     says how to fix it. Fires "f5-upload-files" on .f5-upload with
+     says how to fix it. Fires "f5:upload-add" on .f5-upload with
      detail { items: [{ file, el, progress(pct), done(), error(msg) }] };
      call those to drive each row while you upload. data-f5-simulate fakes
      progress (demos only). The file input always holds the kept files.
 */
 (() => {
+  // Framework5 events go through window.F5.emit (events.js) when it is loaded.
+  const emit = (el, t, d, o) => (window.F5 && window.F5.emit ? window.F5.emit(el, t, d, o)
+    : el.dispatchEvent(new CustomEvent('f5:' + t, { bubbles: true, composed: true, cancelable: !!(o && o.cancelable), detail: d })));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const M = () => window.F5Menu;
   const fold = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -168,7 +171,7 @@
     const value = o.dataset.value ?? o._label;
     if (st.hidden && st.hidden.value !== value) { st.hidden.value = value; fire(st.hidden); }
     setTriggerLabel(st.trigger, st.pop, o.dataset.short || o._label);
-    st.pop.dispatchEvent(new CustomEvent('f5-select', { bubbles: true, detail: { value, option: o } }));
+    emit(st.pop, 'select', { component: 'select', value, option: o });
     M().close();
   }
   function syncCombo(pop) {        // after a form reset: show the input's value
@@ -369,7 +372,7 @@
     if (st.hidden && st.hidden.value !== v) { st.hidden.value = v; fire(st.hidden); }
     st.cursor = d; render(st);
     setTriggerLabel(st.trigger, st.pop, st.fmtShow.format(d));
-    st.pop.dispatchEvent(new CustomEvent('f5-select', { bubbles: true, detail: { value: v, date: d } }));
+    emit(st.pop, 'select', { component: 'datepicker', value: v, date: d });
     M().close();
   }
   function syncCal(pop) {
@@ -528,7 +531,7 @@
         kept = kept.filter(f => f !== file); syncInput(); fire(input);
         li.remove(); say(`${file.name} removed`);
         (next?.querySelector('.f5-file__remove') || input).focus();
-        root.dispatchEvent(new CustomEvent('f5-upload-remove', { bubbles: true, detail: { file } }));
+        emit(root, 'upload-remove', { file });
       });
       if (err) item.error(err); else item.progress(0);
       return item;
@@ -548,7 +551,7 @@
       }
       syncInput();
       if (items.length) {
-        root.dispatchEvent(new CustomEvent('f5-upload-files', { bubbles: true, detail: { items } }));
+        emit(root, 'upload-add', { items });
         if ('f5Simulate' in root.dataset) items.forEach(simulate);
       }
     }
