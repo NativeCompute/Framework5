@@ -93,7 +93,7 @@
    Opaque placeholders in surface-2. Every skeleton on the page shares ONE
    shimmer band (background-attachment: fixed), so a whole layout sweeps
    as a single light instead of each block blinking on its own.
-   Use only for waits past ~400ms (docs/principles.md, rule 22); mark the
+   Use only for waits past ~400ms (docs/guide/principles.md, rule 22); mark the
    region aria-busy="true" and hide the placeholders from assistive tech.
      .f5-skeleton            block, radius = the parent's concentric child radius
      .f5-skeleton--text      one line of body text (pill)

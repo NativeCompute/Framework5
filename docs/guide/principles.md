@@ -1,7 +1,7 @@
 # Framework5 principles
 
 The rulebook. Short on purpose. Each rule names the law it comes from (see
-`docs/laws-of-ux.md` for the background, taken from
+[laws-of-ux.md](laws-of-ux.md) for the background, taken from
 [lawsofux.com](https://lawsofux.com/) by Jon Yablonski). Numbers are rules, not
 suggestions. Break one only on purpose, and write down why.
 

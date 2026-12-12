@@ -18,8 +18,8 @@ CSS cannot do; everything in the spec must work without it.
 | `framework5/base.css` — reset, typography, layout utilities, icons | tokens agent |
 | `framework5/components.css` — every component below | components agent |
 | `framework5/framework5.css` — `@import` of the three above, in order | tokens agent |
-| `docs/laws-of-ux.md` — every law from lawsofux.com, in depth | laws agent |
-| `docs/principles.md` — how Framework5 applies the laws (rules + numbers) | laws agent |
+| `docs/guide/laws-of-ux.md` — every law from lawsofux.com, in depth | laws agent |
+| `docs/guide/principles.md` — how Framework5 applies the laws (rules + numbers) | laws agent |
 | `docs/components.html` — living showcase of every component | components agent |
 | `mockups/*.html` — example pages | mockups agent |
 

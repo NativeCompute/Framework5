@@ -17,7 +17,7 @@ A dark-mode-first CSS design framework for building websites fast. Plain CSS, no
 - **Floating glass bottom navbar**: icons only; hovering an item grows the bar upward and shows that page's name.
 - **Background presets**: subtle abstract backdrops (`data-f5-bg="halftone"` and five more), neutral or accent.
 - **Big type** in Urbanist, with Questrial for small UI text and Numans for eyebrows. Rounded, filled Material Symbols icons.
-- Every rule is grounded in the [Laws of UX](docs/laws-of-ux.md); the short rulebook is [principles.md](docs/principles.md).
+- Every rule is grounded in the [Laws of UX](docs/guide/laws-of-ux.md); the short rulebook is [principles.md](docs/guide/principles.md).
 
 ## Look around
 
