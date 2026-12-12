@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Framework5 — table.css
+   Sortable columns and selectable rows for .f5-table (components.css §16).
+   Pairs with table.js; without the script the table is a plain .f5-table.
+
+   Sort:   <th scope="col" data-f5-sort="text|number|date">Client</th>
+           table.js wraps the label in a .f5-table__sort pill button. The
+           sorted column's arrow sits in a solid accent circle (a selected
+           state, like the navbar's current item); others show a quiet
+           unfold icon so it is clear every header can be clicked.
+   Select: .f5-table--select + a first column of .f5-table__select cells
+           holding .f5-check inputs (header one = select all). Selected
+           rows get an opaque accent tint; touching selected rows melt into
+           one rounded block. The bulk actions live in the navbar, which
+           morphs into its .f5-navbar__prompt--bulk while rows are selected
+           (same mechanics as the unsaved-changes prompt).
+
+   Geometry (concentric): a 52px row holds the 24px checkbox (r 8) at 14px
+   from the row's top, bottom and start edge, so the row's corner radius is
+   8 + 14 = 22. The sort pill is 32px (r 16) with its 24px icon circle at
+   p 4 (r 12 = 16 − 4).
+   ========================================================================== */
+
+.f5-table {
+  --f5-table-row-r: 22px;
+  --f5-table-select-p: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Sortable headers
+   -------------------------------------------------------------------------- */
+.f5-table thead th[data-f5-sort] { padding-block: 10px; }
+
+.f5-table__sort {
+  --h: 32px;
+  --p: 4px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h);
+  margin: 0;
+  /* label keeps the column's 16px text edge: 16 cell − 12 pull + 12 pill pad */
+  margin-inline-start: -12px;
+  padding: var(--p);
+  padding-inline-start: 12px;
+  border: 0;
+  border-radius: calc(var(--h) / 2);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+/* 44px hit area (Fitts) without a taller header */
+.f5-table__sort::before { content: ""; position: absolute; inset: -6px 0; }
+.f5-table__sort:hover { background: var(--f5-surface-2, #26262a); color: var(--f5-text, #f4f4f5); }
+.f5-table__sort:focus-visible { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 3px; }
+
+.f5-table__sort-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--h) - 2 * var(--p));
+  height: calc(var(--h) - 2 * var(--p));
+  border-radius: 50%;
+  color: var(--f5-text-3, #8a8a94);
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-table__sort-icon .f5-icon {
+  font-size: 18px;
+  font-variation-settings: "FILL" 1, "wght" 600;
+  transition: rotate var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
+}
+.f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
+
+/* the sorted column: label at full strength, arrow in a solid accent circle */
+.f5-table th[aria-sort] .f5-table__sort { color: var(--f5-text, #f4f4f5); }
+.f5-table th[aria-sort] .f5-table__sort-icon,
+.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #111113);
+}
+.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-accent-2, #ff8a47); }
+.f5-table th[aria-sort="descending"] .f5-table__sort-icon .f5-icon { rotate: 180deg; }
+
+/* end-aligned (numeric) columns: icon first so the label keeps the end edge */
+.f5-table th.f5-table__num .f5-table__sort {
+  flex-direction: row-reverse;
+  margin-inline: 0 -12px;
+  padding-inline: var(--p) 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Selection column
+   -------------------------------------------------------------------------- */
+.f5-table :is(th, td).f5-table__select {
+  width: 1px;                                  /* shrink to the checkbox */
+  padding: var(--f5-table-select-p);
+  padding-inline-end: 4px;                     /* + next cell's 16 = 20px to the text */
+  line-height: 0;
+}
+.f5-table__select .f5-check { display: block; cursor: pointer; }
+/* a 44px target around the 24px box, inside the cell */
+.f5-table__select { position: relative; }
+.f5-table__select .f5-check::before { content: ""; position: absolute; inset: -10px; }
+
+/* --------------------------------------------------------------------------
+   Selectable rows
+   -------------------------------------------------------------------------- */
+.f5-table--select tbody td {
+  transition:
+    background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
+    border-color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-table--select.is-enhanced tbody tr { cursor: pointer; }
+/* rows stay one line tall; .f5-table-wrap scrolls sideways on narrow screens */
+.f5-table--select td { white-space: nowrap; }
+.f5-table--select tbody tr:hover td { background: var(--f5-surface-2, #26262a); }
+
+/* row ends: concentric with the checkbox (8 + 14) */
+.f5-table--select tbody tr:is(:hover, .is-selected) td:first-child { border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r); }
+.f5-table--select tbody tr:is(:hover, .is-selected) td:last-child { border-start-end-radius: var(--f5-table-row-r); border-end-end-radius: var(--f5-table-row-r); }
+
+/* selected: opaque accent tint (coloured fills are never see-through) */
+.f5-table--select tbody tr.is-selected td {
+  background: var(--f5-accent-soft);
+  border-bottom-color: transparent;
+}
+.f5-table--select tbody tr.is-selected:hover td { background: color-mix(in oklab, var(--f5-accent) 28%, var(--f5-surface-1, #1a1a1d)); }
+/* the hairline just above a selected row would cut the tint's edge */
+.f5-table--select tbody tr:has(+ tr.is-selected) td { border-bottom-color: transparent; }
+
+/* touching selected rows melt into one block: only the run's ends are round */
+.f5-table--select tbody tr.is-selected:has(+ tr.is-selected) td { border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }
+.f5-table--select tbody tr.is-selected + tr.is-selected td { border-start-start-radius: 0 !important; border-start-end-radius: 0 !important; }
+/* hovering the row next to a selected run doesn't pinch it */
+.f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td { border-start-start-radius: 0; border-start-end-radius: 0; }
+.f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td { border-end-start-radius: 0; border-end-end-radius: 0; }
+
+/* rows leaving after a bulk action */
+.f5-table tbody tr.is-leaving td { opacity: 0; transition: opacity var(--f5-dur, 200ms) var(--f5-ease, ease); }
+
+/* --------------------------------------------------------------------------
+   Navbar → bulk-selection prompt
+   Same shell, carve and morph as the unsaved-changes prompt (components.css
+   "Navbar → unsaved-changes prompt"). The carved circle shows the count in
+   solid accent: the selection is a selected state.
+
+   <nav class="f5-navbar" aria-label="Primary">
+     <div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group"
+          aria-label="Selected rows" data-f5-bulk-for="table-id">
+       <span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count>0</span>
+       <p class="f5-navbar__prompt-text" aria-live="polite">
+         <span class="f5-navbar__prompt-num"><strong data-f5-selected-count>0</strong> </span>selected</p>
+       <button class="f5-btn" data-f5-bulk-action="archive">…Archive</button>
+       <button class="f5-btn f5-btn--danger" data-f5-bulk-action="delete">…Delete</button>
+       <button class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection">…close</button>
+     </div>
+     <a class="f5-navbar__item">…</a> …
+   </nav>
+   -------------------------------------------------------------------------- */
+.f5-navbar__prompt-icon--count {
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #111113);
+  font-family: var(--f5-font, "Urbanist", system-ui, sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.f5-navbar__prompt--bulk .f5-navbar__prompt-text { color: var(--f5-text, #f4f4f5); font-weight: 600; }
+.f5-navbar__prompt--bulk .f5-navbar__prompt-text strong { font-weight: 800; }
+/* the circle already shows the count; keep it for screen readers only */
+.f5-navbar__prompt--bulk .f5-navbar__prompt-num {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.f5-navbar__prompt--bulk > .f5-btn--icon { width: var(--item); }
+.f5-navbar__prompt--bulk > .f5-btn + .f5-btn--icon { margin-inline-start: -2px; }
+
+@media (max-width: 480px) {
+  /* no count circle on phones: the text carries the number */
+  .f5-navbar__prompt--bulk .f5-navbar__prompt-num { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  /* actions collapse to their icon circles; the label stays their name */
+  .f5-navbar__prompt--bulk > .f5-btn:has(> .f5-btn__icon) { padding: var(--p); width: var(--h); }
+  .f5-navbar__prompt--bulk > .f5-btn > .f5-btn__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f5-table__sort-icon .f5-icon { transition: none; }
+}

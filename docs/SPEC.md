@@ -237,6 +237,21 @@ warns before closing the tab. Without JS, toggle `.is-dirty` yourself.
 of the page, in the flow. An accent icon circle (`__icon`) sits in a round
 notch carved into the info pill (`__body`), like buttons.
 
+**Sortable, selectable tables** — `framework5/table.css` + `table.js` on top of
+`.f5-table`. Headers with `data-f5-sort` (`text` natural order, `number`,
+`date`; a cell's `data-sort` overrides its text) become 32px sort pills
+(r 16, 24px icon circle at p 4); the sorted column's arrow sits in a solid
+accent circle, others show a quiet unfold icon. Rows glide to their new
+place (FLIP, 280ms; none under reduced motion); blanks sort last.
+`.f5-table--select` adds a `.f5-table__select` checkbox column (header =
+select all, indeterminate for some). Click a row or its box, Shift+click for
+a range, Escape clears. Selected rows are an opaque accent tint; touching
+selected rows melt into one block with round ends (r 22 = checkbox r 8 + 14).
+Bulk actions: the navbar morphs into `.f5-navbar__prompt--bulk`
+(`data-f5-bulk-for="table-id"`), the same shell and carve as the save prompt,
+with the count in a solid accent circle. Unsaved changes win if both apply.
+Events `f5:selectionchange`, `f5:bulkaction`, `f5:sort`; API `window.F5Table`.
+
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,

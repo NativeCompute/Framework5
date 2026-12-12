@@ -113,3 +113,7 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+
+## Tables (thread: sortable selectable tables)
+- [tables] New files framework5/table.css (imported after components.css) and framework5/table.js (separate script, after framework5.js). Shared edits: one @import line, navbar prompt selectors in components.css now read `:is(.is-dirty, .is-bulk)`, framework5.js setDirty generalised to `window.F5Navbar.setState(nav, cls, on)`, SPEC paragraph, Table section in docs/components.html, dashboard mockup table.
+- [tables] Bulk actions live in the navbar (continuity with the save prompt), not a separate bar; selected rows = opaque accent tint, sorted header = solid accent arrow circle.
