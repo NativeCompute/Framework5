@@ -337,11 +337,12 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: calc(14 * var(--u));
+  margin-top: calc(10 * var(--u));
 }
-/* the 44px buttons sit 4px above the pill's bottom edge: radius 22 = 26 - 4,
-   concentric with the pill's bottom corners. Both scale with --u. */
-.f5-errorstate:has(> .f5-errorstate__actions) { padding-bottom: calc(4 * var(--u)); }
+/* Even rhythm: the buttons get the same room below them as the pill gives
+   its text everywhere else (16u), and a little less above (10u), because
+   the text's line height already adds air under the last line. */
+.f5-errorstate:has(> .f5-errorstate__actions) { padding-bottom: calc(16 * var(--u)); }
 .f5-errorstate__actions .f5-btn { --h: calc(44 * var(--u)); }
 /* a default button on the surface-2 pill steps up one surface so it reads */
 .f5-errorstate__actions .f5-btn:not(.f5-btn--primary, .f5-btn--danger),

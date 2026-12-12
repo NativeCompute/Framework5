@@ -335,9 +335,9 @@ end of the line, in the page flow (never pinned: headless).
 
 **Empty state.** `.f5-errorstate--empty` shares the critical shape (one path
 from `tools/build-errors.py`) with a neutral emblem and no floating shadow.
-`.f5-errorstate__actions` (any error state) puts buttons inside the pill, 4u
-above its bottom so they are concentric with its corners (buttons scale with
-`--u`). `--sm` (u 0.8) for inside widgets, text keeps its size.
+`.f5-errorstate__actions` (any error state) puts buttons inside the pill:
+10u under the text, 16u above the pill's bottom (the same room the pill gives
+text), so the spacing reads even (Andrew). Buttons scale with `--u`. `--sm` (u 0.8) for inside widgets, text keeps its size.
 
 **Field states.** Errored field labels take the danger tone; error icons are
 filled. `.f5-input-wrap--end` holds a trailing `.f5-spinner` (checking) or
