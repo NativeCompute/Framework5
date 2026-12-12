@@ -170,7 +170,8 @@
     // natural panel size
     Object.assign(list.style, { width: 'max-content', height: 'auto', insetInline: 'auto' });
     const natW = Math.ceil(list.getBoundingClientRect().width);
-    const natH = Math.ceil(list.scrollHeight);
+    const lcs = getComputedStyle(list);   // + the rim (a border, which scrollHeight leaves out)
+    const natH = Math.ceil(list.scrollHeight + parseFloat(lcs.borderTopWidth) + parseFloat(lcs.borderBottomWidth));
     Object.assign(list.style, { width: '', insetInline: '' });
     const minW = num(menu, '--f5-menu-min-w', 200);
     // at least as wide as the whole button, so the panel spans under it

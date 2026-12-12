@@ -124,3 +124,5 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [forms] Carved rows (.f5-file) and the slider fill copy the button carve from components.css with the same --f5-carve-* tokens; .f5-file could join the shared "Carved pill" selector lists later.
 - [forms] Found, not fixed (PR 1 files): the error-state component reuses `.f5-error`, so a field's `p.f5-error` message in settings.html renders as a grey box with the emblem above it.
 
+- [forms] (Andrew, Dec 12) Popup panels get a widget-style inset body: menu.css now draws the list as a darker inset (surface-1) inside an 8px rim of the panel (surface-2); panel r 36 = item 22 + inset p 6 + rim 8. The rim is a transparent border, so menu.js adds the border to the list's natural height (one line). Applies to menus, the searchable select and the date picker.
+- [forms] (Andrew, Dec 12) Slider: the remainder is its own pill, carved around the thumb like the fill, so the thumb has an empty ring on both sides.

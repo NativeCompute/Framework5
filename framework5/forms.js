@@ -454,7 +454,15 @@
       // no carved body until the fill is long enough to hold one; fade it in over 8px
       const W = root.clientWidth, h = root.clientHeight;
       const fx = parseFloat(getComputedStyle(root).getPropertyValue('--f5-carve-fx')) || 1.0425;
-      root.style.setProperty('--fill-o', Math.min(Math.max((k * (W - h) - (fx - .5) * h) / 8, 0), 1).toFixed(3));
+      const fade = px => Math.min(Math.max((px - (fx - .5) * h) / 8, 0), 1).toFixed(3);
+      root.style.setProperty('--fill-o', fade(k * (W - h)));
+      root.style.setProperty('--rest-o', fade((1 - k) * (W - h)));
+      // marks under the fill, the thumb or its empty ring are hidden
+      const ring = h * (parseFloat(getComputedStyle(root).getPropertyValue('--f5-carve-rn')) || .59) + 2;
+      root.querySelectorAll('.f5-slider__tick').forEach(t => {
+        const kk = +t.style.getPropertyValue('--k');
+        t.classList.toggle('is-covered', kk <= k || (kk - k) * (W - h) < ring);
+      });
     };
     input.addEventListener('input', update);
     input.form?.addEventListener('reset', () => setTimeout(update));
