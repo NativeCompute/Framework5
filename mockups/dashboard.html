@@ -276,14 +276,14 @@
         </header>
         <div class="f5-widget__body f5-widget__body--tight">
           <div class="f5-table-wrap">
-            <table class="f5-table f5-table--hover">
-              <thead><tr><th scope="col">Account</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col" class="f5-table__num">Seats</th><th scope="col" class="f5-table__num">MRR</th></tr></thead>
+            <table class="f5-table f5-table--select" id="accounts-table">
+              <thead><tr><th scope="col" class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select all accounts"></th><th scope="col" data-f5-sort>Account</th><th scope="col" data-f5-sort>Plan</th><th scope="col" data-f5-sort>Status</th><th scope="col" class="f5-table__num" data-f5-sort="number" data-f5-sort-first="descending">Seats</th><th scope="col" class="f5-table__num" data-f5-sort="number" data-f5-sort-first="descending" aria-sort="descending">MRR</th></tr></thead>
               <tbody>
-                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind Traders</span></td><td class="f5-table__muted">Enterprise</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">240</td><td class="f5-table__num">$9,600</td></tr>
-                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">118</td><td class="f5-table__num">$5,310</td></tr>
-                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">96</td><td class="f5-table__num">$4,320</td></tr>
-                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--danger">Past due</span></td><td class="f5-table__num">72</td><td class="f5-table__num">$3,240</td></tr>
-                <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">AD</span>Adventure Works</span></td><td class="f5-table__muted">Team</td><td><span class="f5-badge f5-badge--outline">Trial</span></td><td class="f5-table__num">40</td><td class="f5-table__num">—</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Northwind Traders"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind Traders</span></td><td class="f5-table__muted">Enterprise</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">240</td><td class="f5-table__num">$9,600</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Contoso"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">118</td><td class="f5-table__num">$5,310</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Litware"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--success">Active</span></td><td class="f5-table__num">96</td><td class="f5-table__num">$4,320</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Fabrikam"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">Business</td><td><span class="f5-badge f5-badge--danger">Past due</span></td><td class="f5-table__num">72</td><td class="f5-table__num">$3,240</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Adventure Works"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">AD</span>Adventure Works</span></td><td class="f5-table__muted">Team</td><td><span class="f5-badge f5-badge--outline">Trial</span></td><td class="f5-table__num">40</td><td class="f5-table__num">—</td></tr>
               </tbody>
             </table>
           </div>
@@ -302,6 +302,13 @@
 </div>
 
 <nav class="f5-navbar" aria-label="Primary">
+  <div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected accounts" data-f5-bulk-for="accounts-table">
+    <span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count>0</span>
+    <p class="f5-navbar__prompt-text" aria-live="polite"><span class="f5-navbar__prompt-num"><strong data-f5-selected-count>0</strong> </span>selected</p>
+    <button type="button" class="f5-btn" data-f5-bulk-action="email"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">mail</span></span><span class="f5-btn__label">Email</span></button>
+    <button type="button" class="f5-btn" data-f5-bulk-action="export"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">download</span></span><span class="f5-btn__label">Export</span></button>
+    <button type="button" class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">close</span></span></button>
+  </div>
   <a class="f5-navbar__item" href="dashboard.html" aria-current="page"><span class="f5-navbar__label">Overview</span><span class="f5-icon" aria-hidden="true">home</span></a>
   <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Analytics</span><span class="f5-icon" aria-hidden="true">insights</span></a>
   <a class="f5-navbar__item" href="#"><span class="f5-navbar__label">Customers</span><span class="f5-icon" aria-hidden="true">group</span></a>
@@ -313,5 +320,6 @@
   document.querySelectorAll('.f5-toast__close').forEach(b => b.addEventListener('click', () => b.closest('.f5-toast').remove()));
 </script>
 <script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/table.js" defer></script>
 </body>
 </html>
