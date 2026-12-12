@@ -3,7 +3,7 @@
 Framework5 is a dark-mode-first CSS framework with optional vanilla JS.
 
 - **Building a page with it?** Read [docs/guide/quick-reference.md](docs/guide/quick-reference.md)
-  first: the ten rules, the page skeleton, every component's markup, the
+  first: the rules, the page skeleton, every component's markup, the
   tokens and the JS API on one page. Then the component pages in
   [docs/guide/](docs/guide/README.md) for detail. Copy markup from the guide;
   don't invent classes. Every `.f5-*` class and `--f5-*` token in the guide exists.

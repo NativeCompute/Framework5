@@ -80,6 +80,8 @@ npm run test:browser   # Playwright + Chromium
 - at most three toasts are on screen;
 - editing a guarded form morphs the navbar into the save prompt;
 - the bundle styles a page exactly like the sources;
+- the "Built on Framework5" notice shows centred by default, leaves room for
+  content, and turns off with `data-f5-credit="off"` / `F5.credit(false)`;
 - a page built only from the guide's markup (`tests/fixtures/guide-example.html`)
   works: menu, date picker, save prompt, table selection, bulk action, dialog and toast.
 
@@ -104,6 +106,7 @@ not the generated CSS.
 | `tools/build-loader.py` | the loader's melted circle + pill outline |
 | `tools/build-errors.py` | the warning, critical and empty state outlines (between markers in `components.css`) |
 | `tools/build-backgrounds.py` | `framework5/backgrounds.css` |
+| `tools/build-credit.py` | `framework5/credit.css`, the "Built on Framework5" notice |
 | `tools/build-logos.py`, `tools/build-logo-type.py` | the logo concepts and the final logo files |
 
 ## Viewing the pages

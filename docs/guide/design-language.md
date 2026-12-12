@@ -135,6 +135,7 @@ There is no top navbar, header bar or anything pinned to the top of the page.
 | Other sticky page actions | the bottom action bar (`.f5-actionbar`) |
 | Notifications | toasts, stacked above the navbar |
 | "What's new" | the announcement, top left, in the flow |
+| "Built on Framework5" | a neutral pill, top middle, in the page's top padding (on by default) |
 | Breadcrumbs | top right, in the flow, beside the announcement |
 
 ## Space to breathe
