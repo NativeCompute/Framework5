@@ -308,6 +308,16 @@ segmented control, chip/badge, stat (big number + label + delta), list rows,
 avatar, progress bar (concentric track/fill), tabs, toast, modal/sheet (glass),
 action bar (glass pill docked above the navbar; replaces any top bar), table, tooltip, divider.
 
+**Charts** — `framework5/charts.css` (imported by framework5.css) + optional
+`framework5/charts.js`. `<figure class="f5-chart" data-f5-chart='{json}'>`
+draws line/area, bar (progress-track columns, stacked pills, or plain
+grouped bars with `"tracks": false`), donut and concentric rings as SVG at
+real pixel size; `.f5-spark` sparklines; CSS-only `.f5-barlist` and
+`.f5-meter`; `.f5-legend` keys shaped like their marks; tooltip = the
+framework tooltip. One series/category in the accent, the rest a neutral
+ramp (`--f5-chart-n1..n3`); fills are opaque mixes into `--f5-chart-bg`.
+Keyboard: focusable, arrows move, values in a hidden table. Docs: docs/charts.html.
+
 ## Coordination
 
 `docs/coordination.md` is the shared channel between agents. Before starting,
