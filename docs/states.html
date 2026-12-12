@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loading, empty and error states · Framework5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero .f5-display { max-width: 14ch; }
+    .docs-hero p { max-width: 60ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 96px; }
+    .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-label { display: block; margin: 0 0 12px; font-family: var(--f5-font-ui, inherit); font-size: 13px; letter-spacing: .06em; color: var(--f5-text-3); }
+    .docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .docs-demo + .docs-label, .docs-demo + .docs-demo, .docs-code + .docs-label { margin-top: 28px; }
+    .docs-code {
+      margin: 20px 0 0; padding: 18px 20px; overflow-x: auto;
+      border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line);
+      font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--f5-text-2);
+    }
+    .docs-glass-stage {
+      position: relative; padding: 40px; border-radius: 36px; overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 30%, color-mix(in oklab, var(--f5-accent) 70%, transparent) 0, transparent 34%),
+        radial-gradient(circle at 80% 70%, #3a5bff 0, transparent 38%),
+        radial-gradient(circle at 60% 10%, #b03ad6 0, transparent 30%),
+        #17171a;
+    }
+    .docs-nav-stage {
+      display: flex; justify-content: center; align-items: flex-end;
+      min-height: 200px; padding: 32px; border-radius: 36px;
+      background:
+        linear-gradient(180deg, transparent, rgba(0,0,0,.4)),
+        radial-gradient(circle at 30% 40%, #2b2b33 0, transparent 50%),
+        radial-gradient(circle at 75% 60%, color-mix(in oklab, var(--f5-accent) 35%, transparent) 0, transparent 40%),
+        #141417;
+    }
+    .docs-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .docs-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .docs-w-sm { max-width: 420px; }
+    .docs-inline-modal { width: 100% !important; max-width: 560px; }
+    @media (max-width: 640px) {
+      .docs-hero { padding-block: 64px 32px; }
+      .docs-glass-stage { padding: 16px !important; border-radius: 28px; }
+      .docs-glass-stage[style*="span 2"] { grid-column: auto !important; }
+      #accent-picker { display: none !important; }
+    }
+    .docs-field-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .docs-stage-plain { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; padding:40px; border-radius:36px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line); }
+    .docs-code code { white-space: pre; padding: 0; background: none; font: inherit; color: inherit; }
+    .docs-stack { display:flex; flex-direction:column; gap:16px; }
+    .docs-row { display:flex; align-items:center; gap:14px; }
+  </style>
+</head>
+<body class="f5-page">
+
+<div class="f5-container" style="padding-top: 16px;">
+
+  <section class="docs-hero">
+    <p class="f5-eyebrow">Framework5 / states</p>
+    <h1 class="f5-display">Waiting, empty, wrong.</h1>
+    <p class="f5-body f5-muted">Every state a view can be in besides "full of data", in <code>framework5/states.css</code>. They reuse shapes the framework already has: the loader's spinner, the carved icon pill, the melted error emblem. Pick by how long the wait is and how bad the problem is.</p>
+    <nav class="docs-toc" aria-label="Sections">
+      <a class="f5-chip" href="#spinner">Spinner</a>
+      <a class="f5-chip" href="#busy">Busy buttons</a>
+      <a class="f5-chip" href="#skeleton">Skeletons</a>
+      <a class="f5-chip" href="#alert">Alerts &amp; banners</a>
+      <a class="f5-chip" href="#empty">Empty states</a>
+      <a class="f5-chip" href="#errors">Error states</a>
+      <a class="f5-chip" href="#fields">Field errors</a>
+      <a class="f5-chip" href="../mockups/error.html">Error page ↗</a>
+      <a class="f5-chip" href="components.html#loading">Loading overlay ↗</a>
+    </nav>
+  </section>
+
+  <section class="docs-section" id="which">
+    <header>
+      <p class="f5-eyebrow">Which one</p>
+      <h2 class="f5-h2">Choose by duration and severity</h2>
+    </header>
+    <section class="f5-widget">
+      <div class="f5-widget__body">
+        <ul class="f5-alert__list" style="margin:0; font-size:var(--f5-fs-sm); color:var(--f5-text-2)">
+          <li><strong style="color:var(--f5-text)">Under 400ms:</strong> show nothing. A flash of a loader is worse than a short pause.</li>
+          <li><strong style="color:var(--f5-text)">An action (save, send):</strong> the button goes busy. Its icon circle becomes the spinner.</li>
+          <li><strong style="color:var(--f5-text)">Content arriving (400ms to a few seconds):</strong> skeletons in the shape of what's coming.</li>
+          <li><strong style="color:var(--f5-text)">The whole page or a container is blocked:</strong> the loading overlay.</li>
+          <li><strong style="color:var(--f5-text)">Something to know, page still works:</strong> an alert, or a banner for the whole page.</li>
+          <li><strong style="color:var(--f5-text)">Nothing here yet, or a filter matched nothing:</strong> an empty state with the one action that fills it.</li>
+          <li><strong style="color:var(--f5-text)">The view can't show its content:</strong> an error state (warning or critical), or an error page.</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================================================================ SPINNER -->
+  <section class="docs-section" id="spinner">
+    <header>
+      <p class="f5-eyebrow">1</p>
+      <h2 class="f5-h2">Spinner</h2>
+      <p>The loading overlay's spinner, at any size: an accent arc with round ends on an opaque track. Use it inline, for short waits inside something that is already on screen. <code>--ink</code> draws it in the current text colour, for accent surfaces.</p>
+    </header>
+    <div class="docs-stage-plain" style="align-items:center; justify-content:flex-start; gap:32px">
+      <span class="f5-spinner f5-spinner--sm" role="status" aria-label="Loading"></span>
+      <span class="f5-spinner" role="status" aria-label="Loading"></span>
+      <span class="f5-spinner f5-spinner--lg" role="status" aria-label="Loading"></span>
+      <span class="f5-spinner f5-spinner--xl" role="status" aria-label="Loading"></span>
+      <span class="f5-inline-loading" role="status"><span class="f5-spinner" aria-hidden="true"></span>Saving changes…</span>
+    </div>
+<pre class="docs-code"><code>&lt;span class="f5-spinner" role="status" aria-label="Loading"&gt;&lt;/span&gt;
+&lt;span class="f5-inline-loading" role="status"&gt;&lt;span class="f5-spinner" aria-hidden="true"&gt;&lt;/span&gt;Saving changes…&lt;/span&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ BUSY -->
+  <section class="docs-section" id="busy">
+    <header>
+      <p class="f5-eyebrow">2</p>
+      <h2 class="f5-h2">Busy buttons</h2>
+      <p>Set <code>aria-busy="true"</code> on the button while its action runs. The glyph fades and the icon circle itself spins, in the circle's own ink, so the button keeps its size and nothing jumps. A label-only button takes a <code>.f5-spinner--ink</code> before its label. Click these to try.</p>
+    </header>
+    <div class="docs-demo" id="busy-demo">
+      <button class="f5-btn f5-btn--primary" aria-busy="true"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">send</span></span><span class="f5-btn__label">Sending</span></button>
+      <button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">save</span></span><span class="f5-btn__label">Save draft</span></button>
+      <button class="f5-btn f5-btn--lg f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">bolt</span></span><span class="f5-btn__label">Publish</span></button>
+      <button class="f5-btn f5-btn--icon" aria-label="Refresh"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">refresh</span></span></button>
+      <button class="f5-btn" aria-busy="true"><span class="f5-spinner f5-spinner--ink" aria-hidden="true"></span>Exporting</button>
+    </div>
+<pre class="docs-code"><code>&lt;button class="f5-btn f5-btn--primary" aria-busy="true"&gt;
+  &lt;span class="f5-btn__icon"&gt;&lt;span class="f5-icon" aria-hidden="true"&gt;send&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="f5-btn__label"&gt;Sending&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ SKELETON -->
+  <section class="docs-section" id="skeleton">
+    <header>
+      <p class="f5-eyebrow">3</p>
+      <h2 class="f5-h2">Skeletons</h2>
+      <p>Opaque placeholders in the shape of what's coming, so the page doesn't jump when it lands. One shimmer band sweeps across every skeleton on the page at once instead of each block blinking on its own. Blocks take the concentric radius of the widget body they sit in. Mark the region <code>aria-busy="true"</code> and hide the placeholders from screen readers.</p>
+    </header>
+    <div class="docs-demo" style="margin-bottom:20px">
+      <button class="f5-btn f5-btn--sm" id="skel-toggle"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">swap_horiz</span></span><span class="f5-btn__label">Show loaded content</span></button>
+    </div>
+    <div class="f5-grid f5-grid--3" id="skel-grid">
+      <section class="f5-widget" aria-busy="true">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Revenue</h3></header>
+        <div class="f5-widget__body">
+          <div class="docs-skel" aria-hidden="true">
+            <div class="f5-skeleton f5-skeleton--text" style="width:38%"></div>
+            <div class="f5-skeleton f5-skeleton--stat" style="margin-top:14px"></div>
+            <div class="f5-skeleton f5-skeleton--text" style="width:52%; margin-top:14px"></div>
+          </div>
+          <div class="docs-real" hidden>
+            <div class="f5-stat"><span class="f5-stat__label">Net revenue</span><span class="f5-stat__value">$48,210</span><span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>12.4%</span><span>vs last month</span></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget" aria-busy="true">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Recent activity</h3></header>
+        <div class="f5-widget__body">
+          <div class="docs-skel" aria-hidden="true">
+            <div class="f5-skeleton-row"><span class="f5-skeleton f5-skeleton--circle"></span><div class="f5-skeleton-lines"><span class="f5-skeleton f5-skeleton--text"></span><span class="f5-skeleton f5-skeleton--text"></span></div></div>
+            <div class="f5-skeleton-row"><span class="f5-skeleton f5-skeleton--circle"></span><div class="f5-skeleton-lines"><span class="f5-skeleton f5-skeleton--text"></span><span class="f5-skeleton f5-skeleton--text"></span></div></div>
+            <div class="f5-skeleton-row"><span class="f5-skeleton f5-skeleton--circle"></span><div class="f5-skeleton-lines"><span class="f5-skeleton f5-skeleton--text"></span><span class="f5-skeleton f5-skeleton--text"></span></div></div>
+          </div>
+          <div class="docs-real" hidden>
+            <ul class="f5-list">
+              <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">payments</span></span><span class="f5-list__body"><span class="f5-list__title">Payment received</span><span class="f5-list__meta">Northwind · 2 min ago</span></span></div></li>
+              <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">upload_file</span></span><span class="f5-list__body"><span class="f5-list__title">Brand guidelines.pdf</span><span class="f5-list__meta">Mia · 1 h ago</span></span></div></li>
+              <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">group_add</span></span><span class="f5-list__body"><span class="f5-list__title">Two people joined</span><span class="f5-list__meta">Design · yesterday</span></span></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget" aria-busy="true">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Weekly digest</h3></header>
+        <div class="f5-widget__body">
+          <div class="docs-skel f5-stack" style="gap:20px" aria-hidden="true">
+            <div class="f5-skeleton" style="height:96px"></div>
+            <div class="f5-skeleton-lines"><span class="f5-skeleton f5-skeleton--text"></span><span class="f5-skeleton f5-skeleton--text"></span><span class="f5-skeleton f5-skeleton--text"></span></div>
+            <span class="f5-skeleton f5-skeleton--pill"></span>
+          </div>
+          <div class="docs-real f5-stack" style="gap:20px" hidden>
+            <div style="height:96px; border-radius:var(--f5-child-r); background:linear-gradient(135deg, var(--f5-accent-soft), var(--f5-surface-2))"></div>
+            <p class="f5-muted" style="margin:0">Sign-ups rose 9% this week. Most came from the pricing page after Tuesday's launch post.</p>
+            <div><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">article</span></span><span class="f5-btn__label">Read digest</span></button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-widget__body" aria-busy="true"&gt;
+  &lt;div aria-hidden="true"&gt;
+    &lt;div class="f5-skeleton-row"&gt;
+      &lt;span class="f5-skeleton f5-skeleton--circle"&gt;&lt;/span&gt;
+      &lt;div class="f5-skeleton-lines"&gt;&lt;span class="f5-skeleton f5-skeleton--text"&gt;&lt;/span&gt;&lt;span class="f5-skeleton f5-skeleton--text"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ ALERT -->
+  <section class="docs-section" id="alert">
+    <header>
+      <p class="f5-eyebrow">4</p>
+      <h2 class="f5-h2">Alerts and banners</h2>
+      <p>Carved like a button. The icon circle sits in the box's top-left corner with the corner's own radius, so it is concentric with it, and the box is cut around it with the same ring and fillets. With one line the box is exactly a carved pill; with more it grows down and keeps its corners. Tones mix into the surface, so nothing is see-through. Default is neutral info; <code>--accent</code> counts as the view's one accent element.</p>
+    </header>
+    <div class="docs-stack" style="max-width:640px">
+      <div class="f5-alert" role="status">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">info_i</span></span>
+        <div class="f5-alert__body"><p class="f5-alert__text">Reports refresh every hour, on the hour.</p></div>
+      </div>
+      <div class="f5-alert f5-alert--success" role="status">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
+        <div class="f5-alert__body"><strong class="f5-alert__title">Domain verified</strong><p class="f5-alert__text">Email from acme.com now sends from your own address.</p></div>
+        <button class="f5-alert__close" aria-label="Dismiss"><span class="f5-icon" aria-hidden="true">close</span></button>
+      </div>
+      <div class="f5-alert f5-alert--warning" role="status">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">hourglass_bottom</span></span>
+        <div class="f5-alert__body">
+          <strong class="f5-alert__title">Your trial ends in 3 days</strong>
+          <p class="f5-alert__text">Pick a plan to keep your dashboards and the 12 reports you've built. Nothing is deleted if you wait.</p>
+          <div class="f5-alert__actions">
+            <a class="f5-btn" href="#alert"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">credit_card</span></span><span class="f5-btn__label">Choose a plan</span></a>
+            <button class="f5-btn f5-btn--ghost">Remind me later</button>
+          </div>
+        </div>
+      </div>
+      <div class="f5-alert f5-alert--danger" role="alert">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">priority_high</span></span>
+        <div class="f5-alert__body"><strong class="f5-alert__title">Payment failed</strong><p class="f5-alert__text">Your card ending in 4242 was declined. Update it to keep your workspace active.</p></div>
+        <button class="f5-alert__close" aria-label="Dismiss"><span class="f5-icon" aria-hidden="true">close</span></button>
+      </div>
+      <div class="f5-alert f5-alert--accent" role="status">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">auto_awesome</span></span>
+        <div class="f5-alert__body"><strong class="f5-alert__title">Digests write themselves now</strong><p class="f5-alert__text">Turn them on in Settings, and we'll send a summary every Monday.</p></div>
+      </div>
+    </div>
+
+    <span class="docs-label" style="margin-top:40px">BANNER · full width, in the page flow (never pinned to the top)</span>
+    <div class="docs-stack">
+      <div class="f5-alert f5-alert--banner f5-alert--warning" role="status">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">construction</span></span>
+        <div class="f5-alert__body"><strong class="f5-alert__title">Scheduled maintenance</strong><span class="f5-alert__text">Sunday 02:00–03:00 UTC. Exports pause for the hour.</span></div>
+        <div class="f5-alert__actions"><a class="f5-btn" href="#alert">Details</a></div>
+        <button class="f5-alert__close" aria-label="Dismiss"><span class="f5-icon" aria-hidden="true">close</span></button>
+      </div>
+      <div class="f5-alert f5-alert--banner f5-alert--danger" role="alert">
+        <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">wifi_off</span></span>
+        <div class="f5-alert__body"><strong class="f5-alert__title">You're offline</strong><span class="f5-alert__text">Changes are saved on this device and sync when you reconnect.</span></div>
+        <div class="f5-alert__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">refresh</span></span><span class="f5-btn__label">Retry</span></button></div>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-alert f5-alert--warning" role="status"&gt;
+  &lt;span class="f5-alert__icon"&gt;&lt;span class="f5-icon" aria-hidden="true"&gt;schedule&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="f5-alert__body"&gt;
+    &lt;strong class="f5-alert__title"&gt;Your trial ends in 3 days&lt;/strong&gt;
+    &lt;p class="f5-alert__text"&gt;Pick a plan to keep your dashboards.&lt;/p&gt;
+    &lt;div class="f5-alert__actions"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="f5-alert__close" aria-label="Dismiss"&gt;…&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ EMPTY -->
+  <section class="docs-section" id="empty">
+    <header>
+      <p class="f5-eyebrow">5</p>
+      <h2 class="f5-h2">Empty states</h2>
+      <p>The critical error's round shape with a neutral emblem: nothing is wrong, there's just nothing here yet. Say what will show up and offer the one action that fills it; the button sits inside the pill, with even room above and below it. For a filter that matched nothing, name the filter and offer to clear it. <code>--sm</code> fits it inside a widget.</p>
+    </header>
+    <div class="docs-stage-plain">
+      <div class="f5-errorstate f5-errorstate--empty">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">receipt_long</span></span>
+        <strong class="f5-errorstate__title">No invoices yet</strong>
+        <span class="f5-errorstate__text">Invoices you send will show up here.</span>
+        <div class="f5-errorstate__actions"><a class="f5-btn f5-btn--primary" href="#empty"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">add</span></span><span class="f5-btn__label">New invoice</span></a></div>
+      </div>
+      <div class="f5-errorstate f5-errorstate--empty">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">search_off</span></span>
+        <strong class="f5-errorstate__title">Nothing matches "northwnd"</strong>
+        <span class="f5-errorstate__text">Check the spelling, or clear the filter.</span>
+        <div class="f5-errorstate__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">filter_alt_off</span></span><span class="f5-btn__label">Clear filter</span></button></div>
+      </div>
+      <div class="f5-errorstate f5-errorstate--empty">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">inbox</span></span>
+        <strong class="f5-errorstate__title">All caught up</strong>
+      </div>
+    </div>
+    <span class="docs-label" style="margin-top:40px">INSIDE A WIDGET · --sm</span>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Team</h3></header>
+        <div class="f5-widget__body" style="display:grid; place-items:center; padding-block:32px">
+          <div class="f5-errorstate f5-errorstate--empty f5-errorstate--sm">
+            <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">group</span></span>
+            <strong class="f5-errorstate__title">Just you so far</strong>
+            <span class="f5-errorstate__text">Invite people to share dashboards.</span>
+            <div class="f5-errorstate__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">person_add</span></span><span class="f5-btn__label">Invite</span></button></div>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Traffic</h3></header>
+        <div class="f5-widget__body" style="display:grid; place-items:center; padding-block:32px">
+          <div class="f5-errorstate f5-errorstate--critical f5-errorstate--sm" role="alert">
+            <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+            <strong class="f5-errorstate__title">Couldn't load traffic</strong>
+            <span class="f5-errorstate__text">The analytics service didn't answer.</span>
+            <div class="f5-errorstate__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">refresh</span></span><span class="f5-btn__label">Try again</span></button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-errorstate f5-errorstate--empty"&gt;
+  &lt;span class="f5-errorstate__icon" aria-hidden="true"&gt;&lt;span class="f5-icon"&gt;receipt_long&lt;/span&gt;&lt;/span&gt;
+  &lt;strong class="f5-errorstate__title"&gt;No invoices yet&lt;/strong&gt;
+  &lt;span class="f5-errorstate__text"&gt;Invoices you send will show up here.&lt;/span&gt;
+  &lt;div class="f5-errorstate__actions"&gt;&lt;a class="f5-btn f5-btn--primary" href="…"&gt;…&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ ERRORS -->
+  <section class="docs-section" id="errors">
+    <header>
+      <p class="f5-eyebrow">6</p>
+      <h2 class="f5-h2">Error states with a way out</h2>
+      <p>The warning and critical states from <a href="components.html#errors" style="color:inherit">components</a> now take <code>.f5-errorstate__actions</code> too. An error always says what to do next: retry, go back, or contact someone. Drop one inside <code>.f5-loading</code> to replace a loader that failed.</p>
+    </header>
+    <div class="docs-glass-stage" style="display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; padding:40px">
+      <div class="f5-errorstate f5-errorstate--warning" role="status">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+        <strong class="f5-errorstate__title">Some numbers are a day old</strong>
+        <span class="f5-errorstate__text">The nightly sync is running late.</span>
+        <div class="f5-errorstate__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">sync</span></span><span class="f5-btn__label">Sync now</span></button></div>
+      </div>
+      <div class="f5-errorstate f5-errorstate--critical" role="alert">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+        <strong class="f5-errorstate__title">Couldn't load this page</strong>
+        <span class="f5-errorstate__text">Check your connection, then try again.</span>
+        <div class="f5-errorstate__actions"><button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">refresh</span></span><span class="f5-btn__label">Try again</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ FIELDS -->
+  <section class="docs-section" id="fields">
+    <header>
+      <p class="f5-eyebrow">7</p>
+      <h2 class="f5-h2">Field errors and checks</h2>
+      <p>Validate on blur, not while typing. An errored field gets a danger outline, its label takes the danger tone, and the message under it says how to fix it. An input can show a spinner while it checks something, then a status icon. A long form that fails on submit gets a danger alert at the top listing each problem as a link.</p>
+    </header>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <div class="f5-widget__body f5-stack" style="gap:24px">
+          <div class="f5-field">
+            <label class="f5-label" for="f-user">Username</label>
+            <div class="f5-input-wrap f5-input-wrap--end">
+              <input class="f5-input" id="f-user" value="mia.chen" autocomplete="username" aria-describedby="f-user-hint">
+              <span class="f5-spinner" role="status" aria-label="Checking"></span>
+            </div>
+            <p class="f5-hint" id="f-user-hint">Checking if it's free…</p>
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-handle">Workspace URL</label>
+            <div class="f5-input-wrap f5-input-wrap--end">
+              <input class="f5-input" id="f-handle" value="acme-studio" aria-describedby="f-handle-hint">
+              <span class="f5-icon f5-input-status f5-input-status--success" aria-hidden="true">check_circle</span>
+            </div>
+            <p class="f5-hint" id="f-handle-hint">acme-studio.framework5.app is yours.</p>
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-email">Work email</label>
+            <div class="f5-input-wrap f5-input-wrap--end">
+              <input class="f5-input" id="f-email" type="email" value="mia@acme" aria-invalid="true" aria-describedby="f-email-err">
+              <span class="f5-icon f5-input-status f5-input-status--danger" aria-hidden="true">error</span>
+            </div>
+            <p class="f5-error" id="f-email-err"><span class="f5-icon" aria-hidden="true">error</span>Add the part after the @, like mia@acme.com.</p>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <div class="f5-alert f5-alert--danger" role="alert" tabindex="-1">
+            <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">priority_high</span></span>
+            <div class="f5-alert__body">
+              <strong class="f5-alert__title">2 fields need a look</strong>
+              <ul class="f5-alert__list">
+                <li><a href="#f-email">Work email is missing its domain</a></li>
+                <li><a href="#fields">Pick a team size</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="components.html"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="#spinner" aria-current="page"><span class="f5-navbar__label">States</span><span class="f5-icon" aria-hidden="true">hourglass</span></a>
+  <a class="f5-navbar__item" href="#alert"><span class="f5-navbar__label">Alerts</span><span class="f5-icon" aria-hidden="true">notifications</span></a>
+  <a class="f5-navbar__item" href="#empty"><span class="f5-navbar__label">Empty</span><span class="f5-icon" aria-hidden="true">inbox</span></a>
+  <a class="f5-navbar__item" href="../mockups/error.html"><span class="f5-navbar__label">Error page</span><span class="f5-icon" aria-hidden="true">error</span></a>
+</nav>
+
+<script>
+  // Docs-only demos.
+  // Busy buttons: click to run a fake 1.6s action.
+  document.getElementById('busy-demo').addEventListener('click', e => {
+    const b = e.target.closest('.f5-btn');
+    if (!b || b.getAttribute('aria-busy') === 'true') return;
+    b.setAttribute('aria-busy', 'true');
+    setTimeout(() => b.removeAttribute('aria-busy'), 1600);
+  });
+  // Skeleton <-> loaded content.
+  const grid = document.getElementById('skel-grid');
+  document.getElementById('skel-toggle').addEventListener('click', e => {
+    const loaded = grid.querySelector('.docs-real').hidden;
+    grid.querySelectorAll('.docs-real').forEach(el => el.hidden = !loaded);
+    grid.querySelectorAll('.docs-skel').forEach(el => el.hidden = loaded);
+    grid.querySelectorAll('.f5-widget').forEach(w => loaded ? w.removeAttribute('aria-busy') : w.setAttribute('aria-busy', 'true'));
+    e.currentTarget.querySelector('.f5-btn__label').textContent = loaded ? 'Show skeletons' : 'Show loaded content';
+  });
+  document.querySelectorAll('.f5-alert__close').forEach(b => b.addEventListener('click', () => b.closest('.f5-alert').remove()));
+</script>
+<script src="../framework5/framework5.js" defer></script>
+</body>
+</html>
