@@ -23,11 +23,12 @@
     .photo__text { flex: 1 1 200px; min-width: 0; }
     .photo__name { margin: 0; font-size: var(--f5-fs-lg); font-weight: 700; line-height: 1.2; }
     .photo__meta { margin: 4px 0 0; }
-    .photo__actions { display: flex; flex-wrap: wrap; gap: var(--f5-space-2); }
+    .photo__upload { flex: 0 1 auto; }
 
     .group-label { margin: 0 0 var(--f5-space-2); }
     .choices { display: flex; flex-direction: column; gap: 8px; }
     .choices + .group-label { margin-top: var(--f5-space-5); }
+    .goal-lag { margin: 4px 0 12px; }
     .pref-fields { display: flex; flex-direction: column; gap: var(--f5-space-5); }
 
     .danger-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--f5-space-3) var(--f5-space-5); }
@@ -77,9 +78,13 @@
               <p class="photo__name">Maya Reyes</p>
               <p class="photo__meta f5-small f5-muted">PNG or JPG, at least 256 × 256 px</p>
             </div>
-            <div class="photo__actions">
-              <button type="button" class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">photo_camera</span></span><span class="f5-btn__label">Upload photo</span></button>
-              <button type="button" class="f5-btn f5-btn--ghost">Remove</button>
+            <div class="f5-upload f5-upload--compact photo__upload" id="photo-upload" data-f5-max-size="5MB" data-f5-simulate>
+              <label class="f5-upload__zone">
+                <input class="f5-upload__input" type="file" name="photo" accept="image/png,image/jpeg">
+                <span class="f5-upload__icon" aria-hidden="true"><span class="f5-icon">add_a_photo</span></span>
+                <span class="f5-upload__text"><span class="f5-upload__title">New photo</span><span class="f5-upload__hint">Drop it here, or</span></span>
+                <span class="f5-btn" aria-hidden="true">Choose</span>
+              </label>
             </div>
           </div>
           <hr class="f5-divider">
@@ -108,15 +113,44 @@
               <input class="f5-input" id="title" name="title" type="text" autocomplete="organization-title" value="Head of Growth">
             </div>
             <div class="f5-field">
-              <label class="f5-label" for="tz">Time zone</label>
-              <select class="f5-select" id="tz" name="tz">
-                <option>Pacific Time (UTC−08:00)</option>
-                <option>Mountain Time (UTC−07:00)</option>
-                <option>Central Time (UTC−06:00)</option>
-                <option selected>Eastern Time (UTC−05:00)</option>
-                <option>London (UTC+00:00)</option>
-                <option>Berlin (UTC+01:00)</option>
-              </select>
+              <span class="f5-label" id="tz-label">Time zone</span>
+              <button type="button" class="f5-picker" id="tz" aria-haspopup="listbox" aria-controls="tz-pop" aria-labelledby="tz-label tz-value"><span class="f5-icon" aria-hidden="true">public</span><span class="f5-picker__value" id="tz-value">Eastern Time</span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+              <div class="f5-menu f5-combo" id="tz-pop" popover="manual">
+                <input name="tz" value="America/New_York" hidden>
+                <div class="f5-menu__list">
+                  <div class="f5-combo__search"><span class="f5-icon" aria-hidden="true">search</span><input class="f5-combo__input" type="search" role="combobox" aria-label="Search time zones" placeholder="City or zone"></div>
+                  <div class="f5-combo__listbox" role="listbox" aria-label="Time zones">
+                    <div class="f5-combo__group" role="group" aria-labelledby="tz-g0"><p class="f5-menu__heading" id="tz-g0">Americas</p>
+                      <div class="f5-option" role="option" data-value="Pacific/Honolulu" data-keywords="Honolulu" aria-selected="false"><span class="f5-menu__label">Hawaii</span><span class="f5-menu__hint">UTC−10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Anchorage" data-keywords="Anchorage" aria-selected="false"><span class="f5-menu__label">Alaska</span><span class="f5-menu__hint">UTC−09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Los_Angeles" data-keywords="Los Angeles San Francisco Seattle Vancouver" aria-selected="false"><span class="f5-menu__label">Pacific Time</span><span class="f5-menu__hint">UTC−08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Denver" data-keywords="Denver Phoenix Calgary" aria-selected="false"><span class="f5-menu__label">Mountain Time</span><span class="f5-menu__hint">UTC−07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Chicago" data-keywords="Chicago Dallas Mexico City" aria-selected="false"><span class="f5-menu__label">Central Time</span><span class="f5-menu__hint">UTC−06:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/New_York" data-keywords="New York Toronto Miami Boston" aria-selected="true"><span class="f5-menu__label">Eastern Time</span><span class="f5-menu__hint">UTC−05:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Halifax" data-keywords="Halifax" aria-selected="false"><span class="f5-menu__label">Atlantic Time</span><span class="f5-menu__hint">UTC−04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Sao_Paulo" data-keywords="Brasil Brazil" aria-selected="false"><span class="f5-menu__label">São Paulo</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="America/Argentina/Buenos_Aires" data-keywords="Argentina" aria-selected="false"><span class="f5-menu__label">Buenos Aires</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                    </div>
+                    <div class="f5-combo__group" role="group" aria-labelledby="tz-g1"><p class="f5-menu__heading" id="tz-g1">Europe and Africa</p>
+                      <div class="f5-option" role="option" data-value="Europe/London" data-keywords="GMT Dublin Lisbon UK" aria-selected="false"><span class="f5-menu__label">London</span><span class="f5-menu__hint">UTC+00:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Europe/Berlin" data-keywords="CET Paris Madrid Rome Amsterdam" aria-selected="false"><span class="f5-menu__label">Berlin</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Africa/Lagos" data-keywords="Nigeria" aria-selected="false"><span class="f5-menu__label">Lagos</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Europe/Athens" data-keywords="Helsinki Kyiv Bucharest" aria-selected="false"><span class="f5-menu__label">Athens</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Africa/Johannesburg" data-keywords="South Africa Cairo" aria-selected="false"><span class="f5-menu__label">Johannesburg</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Europe/Istanbul" data-keywords="Moscow Riyadh Nairobi" aria-selected="false"><span class="f5-menu__label">Istanbul</span><span class="f5-menu__hint">UTC+03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Asia/Dubai" data-keywords="Abu Dhabi" aria-selected="false"><span class="f5-menu__label">Dubai</span><span class="f5-menu__hint">UTC+04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                    </div>
+                    <div class="f5-combo__group" role="group" aria-labelledby="tz-g2"><p class="f5-menu__heading" id="tz-g2">Asia and Pacific</p>
+                      <div class="f5-option" role="option" data-value="Asia/Kolkata" data-keywords="Mumbai Delhi Bangalore Kolkata" aria-selected="false"><span class="f5-menu__label">India</span><span class="f5-menu__hint">UTC+05:30</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Asia/Bangkok" data-keywords="Jakarta Hanoi" aria-selected="false"><span class="f5-menu__label">Bangkok</span><span class="f5-menu__hint">UTC+07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Asia/Singapore" data-keywords="Hong Kong Beijing Shanghai Perth Taipei" aria-selected="false"><span class="f5-menu__label">Singapore</span><span class="f5-menu__hint">UTC+08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Asia/Tokyo" data-keywords="Seoul Japan Korea" aria-selected="false"><span class="f5-menu__label">Tokyo</span><span class="f5-menu__hint">UTC+09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Australia/Sydney" data-keywords="Melbourne Brisbane Australia" aria-selected="false"><span class="f5-menu__label">Sydney</span><span class="f5-menu__hint">UTC+10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                      <div class="f5-option" role="option" data-value="Pacific/Auckland" data-keywords="New Zealand Wellington" aria-selected="false"><span class="f5-menu__label">Auckland</span><span class="f5-menu__hint">UTC+12:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="f5-field full">
               <label class="f5-label" for="bio">Bio <span class="f5-label__opt">(optional)</span></label>
@@ -139,6 +173,14 @@
               <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Weekly report<span class="f5-choice__hint">Mondays at 8:00, your time zone</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-weekly" checked></label>
               <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Mentions and replies<span class="f5-choice__hint">When someone @mentions you</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-mentions" checked></label>
               <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Goal alerts<span class="f5-choice__hint">When a goal falls behind its pace</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-goals" checked></label>
+              <div class="f5-field goal-lag">
+                <span class="f5-label" id="lag-label">Alert when a goal is behind by</span>
+                <div class="f5-slider" data-f5-suffix="%" data-f5-ticks style="--v:.25">
+                  <input class="f5-slider__input" type="range" name="goal-lag" min="10" max="50" step="5" value="20" aria-labelledby="lag-label">
+                  <span class="f5-slider__fill" aria-hidden="true"></span>
+                  <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">20%</span></span>
+                </div>
+              </div>
               <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Product news<span class="f5-choice__hint">New features, about once a month</span></span><input class="f5-switch" type="checkbox" role="switch" name="n-news"></label>
             </div>
             <p class="f5-label group-label" id="channels-label">Send to</p>
@@ -174,6 +216,14 @@
                 <option>2026-12-11</option>
               </select>
               <p class="f5-hint" id="datefmt-hint">Reports you export use the same format.</p>
+            </div>
+            <div class="f5-field">
+              <span class="f5-label" id="fy-label">Fiscal year starts</span>
+              <button type="button" class="f5-picker" id="fy" aria-haspopup="dialog" aria-controls="fy-pop" aria-labelledby="fy-label fy-value" aria-describedby="fy-hint"><span class="f5-icon" aria-hidden="true">calendar_month</span><span class="f5-picker__value" id="fy-value" data-placeholder="Pick a date"></span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+              <div class="f5-menu f5-datepicker" id="fy-pop" popover="manual" aria-label="Choose when the fiscal year starts" data-f5-week-start="1">
+                <input name="fiscal-start" value="2027-02-01" hidden>
+              </div>
+              <p class="f5-hint" id="fy-hint">Quarterly goals and reports count from this day.</p>
             </div>
             <div class="f5-field">
               <label class="f5-label" for="currency">Reporting currency</label>
@@ -238,7 +288,19 @@
 <div class="f5-toast-region" aria-live="polite"></div>
 
 <script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/menu.js" defer></script>
+<script src="../framework5/forms.js" defer></script>
 <script>
+  // The calendar follows "Week starts on".
+  document.querySelectorAll('input[name="week"]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('fy-pop').dataset.f5WeekStart = r.value === 'sun' ? '0' : '1';
+  }));
+  // Demo only: the avatar previews the new photo.
+  document.getElementById('photo-upload').addEventListener('f5-upload-files', e => {
+    const f = e.detail.items[0]?.file, av = document.querySelector('.photo .f5-avatar');
+    if (f && av) av.innerHTML = `<img alt="" src="${URL.createObjectURL(f)}">`;
+  });
+  document.getElementById('settings-form').addEventListener('reset', () => { document.querySelector('.photo .f5-avatar').textContent = 'MR'; });
   // Demo only: pretend to save, then confirm with a toast.
   document.getElementById('settings-form').addEventListener('submit', e => {
     e.preventDefault();

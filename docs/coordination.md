@@ -113,3 +113,24 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+
+## Menus (thread: melting popup menus)
+- [menus] New files only: framework5/menu.css (imported from framework5.css after components.css) and framework5/menu.js (separate script; pages that use menus add `<script src="framework5/menu.js" defer>`). Shared edits: one @import line, a SPEC paragraph, the Menu section + toc chip + script tag in docs/components.html.
+- [menus] Melt: trigger pill = bump on the panel, concave fillets (r 12) to the panel's top edge, flush or full-shoulder sides; outline is clip-path path() from JS, hairline = outline minus the 1px inset outline (evenodd), edges snapped to device pixels.
+- [menus] Top layer + ghost: the menu is popover="manual" so nothing paints over it; it carries a bodyless clone of the trigger in the bump, and the real trigger goes opacity 0 (.is-melted-away) until the close animation ends.
+
+## Advanced form controls (thread: searchable select, slider, date picker, upload)
+- [forms] New files: framework5/forms.css (imported after menu.css) and framework5/forms.js (load after menu.js). Shared edits: one @import line, a SPEC paragraph, a section + toc chip + script tag in docs/components.html, and settings.html (time zone, fiscal year start, goal-alert slider, photo upload). menu.js and menu.css are untouched.
+- [forms] Popups reuse menu.js through window.F5Menu.open/close: a combo/date popup is a .f5-menu without .f5-menu__item children, and forms.js stops its own keys before menu.js's document handler (Escape and Tab still reach menu.js). To re-fit an open panel after filtering it dispatches a window resize (menu.js follows resize). A public F5Menu.reposition() would be cleaner if the menus thread wants to add one.
+- [forms] Carved rows (.f5-file) and the slider fill copy the button carve from components.css with the same --f5-carve-* tokens; .f5-file could join the shared "Carved pill" selector lists later.
+- [forms] The `.f5-error` clash (error state vs field message) is fixed on PR 1's branch: the error state is now `.f5-errorstate`.
+
+- [forms] (Andrew, Dec 12) Popup panels get a widget-style inset body: menu.css now draws the list as a darker inset (surface-1) inside an 8px rim of the panel (surface-2); panel r 36 = item 22 + inset p 6 + rim 8. The rim is a transparent border, so menu.js adds the border to the list's natural height (one line). Applies to menus, the searchable select and the date picker.
+- [forms] (Andrew, Dec 12) Slider: the remainder is its own pill, carved around the thumb like the fill, so the thumb has an empty ring on both sides.
+
+## Overlays (thread: dialogs, drawers, popovers, tooltips, accordions)
+- [overlays] New files: framework5/overlays.css (imported after forms.css) and framework5/overlays.js (load after menu.js), docs/overlays.html. Shared edits: one @import line, a SPEC paragraph. menu.js, forms.js and framework5.js are untouched.
+- [overlays] .f5-modal is now a SOLID surface-2 panel with a surface-1 inset body (was glass), so dialogs, drawers and popovers are one family with the menus, and because the melted alert outline can't be glass (Chrome clips backdrop-filter to the clip-path box). Neutral rim buttons get a surface-3 body.
+- [overlays] overlays.js catches [data-f5-close] inside dialogs in the capture phase (stops framework5.js's instant close) to play the exit animation; Escape goes through the dialog's cancel event the same way.
+- [overlays] Popovers reuse window.F5Menu.open/close and F5Menu.outline/pathOf (the alert emblem shape too). Keys inside a popover are stopped on the popover element so menu.js doesn't treat them as menu navigation; Escape still reaches menu.js.
+- [overlays] The CSS-only .f5-tooltip from components.css is restyled to the same pill + melted nub as the JS tooltip.
