@@ -113,3 +113,4 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+- Round 17: states.css: spinner, busy buttons (icon circle spins), skeletons (one shared shimmer), carved alerts/banners (icon circle in the corner), empty states (critical shape, neutral emblem, actions in the pill), field checks; docs/states.html, mockups/error.html. Close-ups in screenshots/states-zoom-*.png.
