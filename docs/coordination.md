@@ -113,3 +113,6 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+
+## Navigation agent
+- [navigation] 2026-12-12 framework5/navigation.css + navigation.js, docs/navigation.html. Breadcrumbs `.f5-crumbs` = announcement mirrored: carved pill in the top-right corner (in flow, `.f5-corners` row), neutral surface-3 page-icon circle at the end, crumbs are inset pills (concentric hover). Under 640px, 3+ crumbs fold to Home › … › Current. Pagination `.f5-pager` = carved at both ends (prev/next are the circles), current page solid accent circle, disabled step flat; under 480px numbers become "Page 3 of 12". navigation.js builds pagers from data-page/data-pages/data-href (window: first, last, current ±1) or fires `f5:page`.
