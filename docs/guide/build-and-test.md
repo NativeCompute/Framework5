@@ -61,6 +61,7 @@ npm run test:browser   # Playwright + Chromium
 - every script parses;
 - pages load `events.js` first and scripts in bundle order;
 - local links in pages and in this guide point at files that exist;
+- every class and token named in the guide (and `AGENTS.md`) exists;
 - every custom property used without a fallback is defined;
 - `dist/` is up to date.
 
@@ -78,7 +79,9 @@ npm run test:browser   # Playwright + Chromium
 - dialogs fire `f5:open`, a cancelable `f5:beforeclose` and one `f5:close`;
 - at most three toasts are on screen;
 - editing a guarded form morphs the navbar into the save prompt;
-- the bundle styles a page exactly like the sources.
+- the bundle styles a page exactly like the sources;
+- a page built only from the guide's markup (`tests/fixtures/guide-example.html`)
+  works: menu, date picker, save prompt, table selection, bulk action, dialog and toast.
 
 CI (`.github/workflows/test.yml`) runs the build check and every test on each
 pull request and on `main`.

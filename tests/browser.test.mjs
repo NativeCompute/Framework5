@@ -199,3 +199,36 @@ test('the bundle (dist/) styles a page exactly like the sources', async () => {
   const diff = src.map((s, i) => (s === dist[i] ? null : `${i}: ${s}  vs  ${dist[i]}`)).filter(Boolean);
   assert.deepEqual(diff.slice(0, 5), []);
 });
+
+test('a page built only from the guide works like the real components (tests/fixtures/guide-example.html)', async () => {
+  const { page, problems } = await open('tests/fixtures/guide-example.html');
+  await page.evaluate(() => { window.log = []; F5.on('open close select navbar-state bulkaction', e => log.push(e.type + ':' + (e.detail.component || e.detail.state || e.detail.action))); });
+  await page.click('#sort-btn');
+  await page.waitForSelector('#sort-menu:popover-open');
+  await page.click('#sort-menu .f5-menu__item >> nth=1');
+  await page.click('#due-btn');
+  await page.waitForSelector('#due-pop:popover-open');
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  assert.equal(await page.inputValue('input[name=due]'), '2026-12-19');
+  assert.equal(await page.locator('.f5-navbar.is-dirty').count(), 1, 'date change marks the form dirty');
+  await page.click('button[type=reset]');
+  await page.waitForTimeout(300);
+  await page.locator('#invoices tbody tr').first().locator('.f5-check').check();
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('.f5-navbar.is-bulk').count(), 1);
+  await page.click('[data-f5-bulk-action=archive]');
+  await page.click('#invite-btn');
+  await page.waitForSelector('#dlg-invite[open]');
+  await page.click('#dlg-invite .f5-modal__foot [data-f5-close]');
+  await page.waitForTimeout(500);
+  await page.click('#copy-btn');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('.f5-toast').count(), 1);
+  const log = await page.evaluate(() => log);
+  for (const e of ['f5:open:menu', 'f5:select:menu', 'f5:select:datepicker', 'f5:navbar-state:is-dirty', 'f5:navbar-state:is-bulk', 'f5:bulkaction:archive', 'f5:open:dialog', 'f5:close:dialog', 'f5:open:toast']) {
+    assert.ok(log.includes(e), `${e} fired`);
+  }
+  assert.deepEqual(problems, []);
+  await page.close();
+});

@@ -13,7 +13,8 @@ Copy `dist/` (keep `fonts/` next to the CSS) or `npm install github:NativeComput
 
 **Documentation: [docs/guide/](docs/guide/README.md)**: getting started, principles,
 tokens, breakpoints, every component, the JavaScript and event API, backgrounds,
-the logo, and how to build and test.
+the logo, and how to build and test. Agents: start with
+[docs/guide/quick-reference.md](docs/guide/quick-reference.md) (also `AGENTS.md`, `llms.txt`).
 
 ## What's in it
 

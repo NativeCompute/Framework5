@@ -12,6 +12,7 @@ jump straight to the component you need.
 
 | Page | What it covers |
 | --- | --- |
+| [Quick reference](quick-reference.md) | Everything on one page: the rules, page skeleton, every component's markup, tokens, JS API, common mistakes. Start here if you're an agent |
 | [Getting started](getting-started.md) | Install, the files to link, the page skeleton, accent themes, the build |
 | [Principles](principles.md) | The rulebook: ground rules, 39 numbered rules and the pre-ship checklist |
 | [Laws of UX](laws-of-ux.md) | The research behind the rules (every law from lawsofux.com, applied to Framework5) |
