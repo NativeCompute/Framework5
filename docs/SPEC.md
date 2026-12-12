@@ -269,6 +269,21 @@ input; `--compact` one-row variant) and carved 56px `.f5-file` rows (thumbnail
 or file icon circle, opaque accent progress tint, error rows that say how to
 fix; `data-f5-max-size`, event `f5-upload-files`).
 
+**Overlays** — `framework5/overlays.css` + `overlays.js` (load after
+`menu.js`). Every panel follows the menu family: solid surface-2 rim, darker
+surface-1 inset body, concentric corners. `.f5-modal` (dialog, 32 → 24, exit
+animation, Escape / backdrop / `data-f5-close` dismiss); `.f5-modal--alert`
+(`role=alertdialog`, 88px emblem bump melted into the panel top with concave
+fillets, tones `--danger/--warning/--success`, no backdrop dismiss,
+type-to-confirm via `data-f5-confirm` + `data-f5-requires`); `.f5-drawer`
+(floating side sheet 12px off the edges, `--start`, `--wide`, bottom sheet with
+drag-to-dismiss under 640px); `.f5-popover` (a `.f5-menu` holding content,
+trigger `aria-haspopup="dialog"`, melts from its trigger via menu.js);
+floating tooltip `data-f5-tooltip` / `data-f5-shortcut` (32px light pill,
+melted nub, top layer, flips/clamps); `.f5-accordion` (`<details>` rows, shell
+36 → item 28 → 40px circles, open item's icon circle solid accent, `--flush`).
+Docs: docs/overlays.html.
+
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,
 `.f5-input`, `.f5-hint`, `.f5-error`), textarea, select, switch, checkbox,
