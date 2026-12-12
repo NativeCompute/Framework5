@@ -281,7 +281,8 @@ drag-to-dismiss under 640px); `.f5-popover` (a `.f5-menu` holding content,
 trigger `aria-haspopup="dialog"`, melts from its trigger via menu.js);
 floating tooltip `data-f5-tooltip` / `data-f5-shortcut` (32px light pill,
 melted nub, top layer, flips/clamps); `.f5-accordion` (`<details>` rows, shell
-36 → item 28 → 40px circles, open item's icon circle solid accent, `--flush`).
+36 → item 28; full-row icon circle in the item's corner with the item carved
+around it like a button; open item's icon circle solid accent, `--flush`).
 Docs: docs/overlays.html.
 
 **Also needed** (components agent names them `f5-*` and documents in
