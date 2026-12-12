@@ -232,3 +232,26 @@ test('a page built only from the guide works like the real components (tests/fix
   assert.deepEqual(problems, []);
   await page.close();
 });
+
+test('"Built on Framework5" notice: on by default, top middle, off with data-f5-credit="off" or F5.credit(false)', async () => {
+  const { page, problems } = await open('mockups/dashboard.html');
+  const credit = () => page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement, '::before');
+    return { content: cs.content, display: cs.display, left: parseFloat(cs.left), width: parseFloat(cs.width), top: parseFloat(cs.top), bg: cs.backgroundImage.slice(0, 30) };
+  });
+  const on = await credit();
+  assert.match(on.content, /Built on/);
+  assert.equal(on.display, 'flex');
+  assert.ok(Math.abs(on.left - 640) < 1, 'centred');
+  assert.match(on.bg, /^url\("data:image\/svg\+xml/);
+  const mainTop = await page.evaluate(() => document.querySelector('main').getBoundingClientRect().top);
+  assert.ok(mainTop >= on.top + 36, 'content starts below the notice');
+  assert.equal(await page.evaluate(() => F5.credit()), true);
+  await page.evaluate(() => F5.credit(false));
+  assert.equal((await credit()).content, 'none');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.f5Credit), 'off');
+  await page.evaluate(() => F5.credit(true));
+  assert.match((await credit()).content, /Built on/);
+  assert.deepEqual(problems, []);
+  await page.close();
+});
