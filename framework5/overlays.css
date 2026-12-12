@@ -412,7 +412,9 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
      </details>
    </div>
    A widget-like shell (surface-1, r 36, gap 8) holding item rows. An item is
-   r 28 = 36 − 8; its 40px icon and chevron circles sit 8px in (r 20 = 28 − 8).
+   r 28 = 36 − 8. The icon circle is the row's full 56 in the item's corner,
+   the item carved around it like a button; the 40px chevron circle sits 8px
+   in (r 20 = 28 − 8).
    The open item lifts to surface-2 and its icon circle takes the solid accent
    (the selected-state rule). name="" on the items makes them exclusive
    (native); overlays.js animates the height either way.
@@ -485,6 +487,93 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron .f5-icon { transform: rotate(180deg); }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #111113); }
+/* Carved icon (Andrew): with an icon, the circle is as tall as the row and
+   sits in the item's top-left corner, and the item's body is cut around it
+   like a button or an alert: a concentric notch leaves an empty ring, its
+   tips rounded (same --f5-carve-* geometry, clip-path shape()). The body and
+   its 1px hairline are drawn on ::before / ::after so the notch is exact. */
+.f5-accordion__item:has(> summary > .f5-accordion__icon) {
+  --_h: var(--f5-acc-row);
+  --_r: calc(var(--_h) / 2);
+  --_w: 1px;
+  --_fx: calc(var(--_h) * var(--f5-carve-fx));
+  --_tx: calc(var(--_h) * var(--f5-carve-tx));
+  --_ty: calc(var(--_h) * var(--f5-carve-ty));
+  --_rn: calc(var(--_h) * var(--f5-carve-rn));
+  --_f: calc(var(--_h) * var(--f5-carve-f));
+  --_txi: calc(var(--_tx) + var(--_w) * var(--f5-carve-kx));
+  --_tyi: calc(var(--_ty) - var(--_w) * var(--f5-carve-ky));
+  --_body: transparent;
+  --_line: transparent;
+  position: relative;
+  z-index: 0;
+  border-radius: var(--_r);
+  background: none !important;
+  box-shadow: none !important;
+}
+.f5-accordion__item:has(> summary > .f5-accordion__icon)::before,
+.f5-accordion__item:has(> summary > .f5-accordion__icon)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: background var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-accordion__item:has(> summary > .f5-accordion__icon)::before {
+  background: var(--_body);
+  clip-path: shape(from var(--_fx) 0,
+    hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw,
+    vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw,
+    vline to var(--_fx),
+    arc to var(--_ty) var(--_tx) of var(--_f) cw,
+    arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+    arc to var(--_fx) 0 of var(--_f) cw,
+    close);
+}
+.f5-accordion__item:has(> summary > .f5-accordion__icon)::after {
+  background: var(--_line);
+  clip-path: shape(evenodd from var(--_fx) 0,
+    hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw,
+    vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw,
+    vline to var(--_fx),
+    arc to var(--_ty) var(--_tx) of var(--_f) cw,
+    arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+    arc to var(--_fx) 0 of var(--_f) cw,
+    close,
+    move to var(--_fx) var(--_w),
+    hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw,
+    vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw,
+    hline to var(--_r), arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw,
+    vline to var(--_fx),
+    arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw,
+    arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
+    arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
+    close);
+}
+.f5-accordion__item:has(> summary > .f5-accordion__icon):has(> summary:hover) { --_body: var(--f5-surface-2, #26262a); }
+.f5-accordion__item:has(> summary > .f5-accordion__icon)[open]:not(.is-closing) {
+  --_body: var(--f5-surface-2, #26262a);
+  --_line: color-mix(in oklab, #fff 7%, var(--f5-surface-1, #1a1a1d));
+}
+.f5-accordion__head:has(> .f5-accordion__icon) {
+  padding-inline-start: 0;
+  column-gap: calc(var(--f5-acc-row) * var(--f5-carve-gap) + 12px);
+  background: none !important;
+}
+.f5-accordion__head > .f5-accordion__icon {
+  width: var(--f5-acc-row);
+  height: var(--f5-acc-row);
+  align-self: flex-start;
+  margin-block: -8px;
+}
+.f5-accordion__head > .f5-accordion__icon .f5-icon { --f5-icon-size: 24px; }
+.f5-accordion__head:has(> .f5-accordion__icon):focus-visible { box-shadow: none; }
+.f5-accordion__head:has(> .f5-accordion__icon):focus-visible .f5-accordion__chevron { box-shadow: inset 0 0 0 2px var(--f5-ring, color-mix(in oklab, var(--f5-accent, #ff6b1a) 70%, #fff)); }
+.f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body { padding-inline-start: calc(var(--f5-acc-row) * (1 + var(--f5-carve-gap)) + 12px) !important; }
+
 .f5-accordion__body {
   padding: 2px 24px 22px 20px;
   color: var(--f5-text-2, #a3a3ab);
