@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Behaviour · Framework5</title>
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero .f5-display { max-width: 16ch; }
+    .docs-hero p { max-width: 62ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    code { font-family: var(--f5-font-mono, ui-monospace, monospace); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); }
+    .docs-section > header { margin-bottom: 28px; max-width: 72ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .docs-code {
+      margin: 24px 0 0; padding: 18px 20px; overflow-x: auto;
+      border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line);
+      font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--f5-text-2); white-space: pre;
+    }
+    .docs-split { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    @media (max-width: 900px) { .docs-split { grid-template-columns: 1fr; } }
+    .docs-log { list-style: none; margin: 0; padding: 0; height: 320px; overflow-y: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .docs-log li { display: flex; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--f5-line); color: var(--f5-text-2); }
+    .docs-log li b { color: var(--f5-accent); font-weight: 600; min-width: 15ch; }
+    .docs-log:empty::before { content: "Events show up here."; color: var(--f5-text-3); }
+    .docs-table td:first-child, .docs-table td:nth-child(2) { white-space: nowrap; }
+    @media (max-width: 640px) { .docs-hero { padding-block: 64px 32px; } }
+  </style>
+</head>
+<body class="f5-page">
+
+<div class="f5-container" style="padding-top: 16px;">
+
+  <section class="docs-hero">
+    <p class="f5-eyebrow">Framework5 / behaviour</p>
+    <h1 class="f5-display">Toasts from code, one event language.</h1>
+    <p class="f5-body f5-muted"><code>events.js</code> gives every component the same <code>f5:</code> events and a small <code>window.F5</code> API. <code>toast.js</code> builds on it: notifications that stack, leave by themselves, carry one action and respect reduced motion.</p>
+  </section>
+
+  <!-- ============================================================ TOASTS -->
+  <section class="docs-section" id="toasts">
+    <header>
+      <p class="f5-eyebrow">01</p>
+      <h2 class="f5-h2">Toasts</h2>
+      <p>The newest toast sits nearest the navbar, older ones glide up, and at most three are on screen (the rest wait their turn). Each leaves after a time that grows with its text, and never under 8 seconds when it has an action or is an error. Hovering or focusing the stack pauses the clock. <code>Alt+T</code> jumps to the newest toast, <code>Escape</code> closes it.</p>
+    </header>
+    <div class="docs-demo">
+      <button type="button" class="f5-btn" id="t-success"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Success</span></button>
+      <button type="button" class="f5-btn" id="t-undo"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">delete</span></span><span class="f5-btn__label">With undo</span></button>
+      <button type="button" class="f5-btn" id="t-offline"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">wifi_off</span></span><span class="f5-btn__label">Error (no duplicates)</span></button>
+      <button type="button" class="f5-btn" id="t-warning"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">warning</span></span><span class="f5-btn__label">Warning</span></button>
+      <button type="button" class="f5-btn" id="t-promise"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">progress_activity</span></span><span class="f5-btn__label">Promise</span></button>
+      <button type="button" class="f5-btn" data-f5-toast="Link copied" data-f5-toast-text="Paste it anywhere." data-f5-toast-tone="accent" data-f5-toast-icon="link"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">link</span></span><span class="f5-btn__label">From markup</span></button>
+      <button type="button" class="f5-btn" id="t-burst"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">stacks</span></span><span class="f5-btn__label">Five at once</span></button>
+      <button type="button" class="f5-btn f5-btn--ghost" id="t-clear">Dismiss all</button>
+    </div>
+<pre class="docs-code">F5.toast.success('Changes saved', 'Your profile is up to date.');
+
+const t = F5.toast({
+  title: 'Moved to trash', icon: 'delete',
+  action: { label: 'Undo', onClick: () =&gt; restore(file) },
+});
+
+F5.toast.error("You're offline", "We'll send it when you reconnect.", { id: 'offline', duration: 0 });
+
+F5.toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: e =&gt; ({ title: "Couldn't save", text: e.message }) });
+
+&lt;button data-f5-toast="Link copied" data-f5-toast-tone="accent" data-f5-toast-icon="link"&gt;Copy link&lt;/button&gt;</pre>
+  </section>
+
+  <!-- ============================================================ EVENTS -->
+  <section class="docs-section" id="events">
+    <header>
+      <p class="f5-eyebrow">02</p>
+      <h2 class="f5-h2">One event language</h2>
+      <p>Every component fires bubbling <code>f5:</code> events on its own element. Anything that opens and closes shares <code>f5:open</code> and <code>f5:close</code>, with <code>detail.component</code> naming it, so a single listener can follow menus, pickers, popovers, dialogs, drawers, accordions and toasts. Try the buttons, the dialog, or edit the field to make the navbar morph.</p>
+    </header>
+    <div class="docs-split">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Try it</h3></header>
+        <div class="f5-widget__body f5-stack f5-gap-5">
+          <div class="docs-demo">
+            <button type="button" class="f5-btn" popovertarget="ev-modal"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">open_in_new</span></span><span class="f5-btn__label">Open dialog</span></button>
+            <button type="button" class="f5-btn" id="ev-toast"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">notifications</span></span><span class="f5-btn__label">Toast with action</span></button>
+          </div>
+          <form id="ev-form" class="f5-field" onsubmit="event.preventDefault()">
+            <label class="f5-label" for="ev-name">Workspace name</label>
+            <input class="f5-input" id="ev-name" name="name" value="Kestrel" autocomplete="off">
+            <p class="f5-hint">Change it: the navbar turns into the save prompt and fires <code>f5:navbar-state</code>.</p>
+          </form>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Event log</h3></header>
+        <div class="f5-widget__body"><ol class="docs-log" id="ev-log" aria-live="off"></ol></div>
+      </section>
+    </div>
+<pre class="docs-code">// every open / close, whatever the component
+F5.on('open close', e =&gt; console.log(e.type, e.detail.component));
+
+// only selections from one menu (delegated: works for menus added later)
+F5.on('#sort-menu', 'select', e =&gt; sortBy(e.detail.value));
+
+// fire your own, cancelable
+if (F5.emit(card, 'archive', { id }, { cancelable: true })) archive(id);</pre>
+
+    <div class="f5-table-wrap" style="margin-top: 28px">
+      <table class="f5-table docs-table">
+        <thead><tr><th scope="col">Event</th><th scope="col">Fired by</th><th scope="col">detail</th></tr></thead>
+        <tbody>
+          <tr><td><code>f5:open</code> / <code>f5:close</code></td><td>menu, select, datepicker, popover, dialog, drawer, accordion, toast</td><td><code>component</code>, <code>trigger</code>; close adds <code>returnValue</code> (dialogs) or <code>reason</code> (toasts)</td></tr>
+          <tr><td><code>f5:select</code></td><td>menu item, select option, date</td><td><code>component</code>, <code>value</code>, plus <code>item</code> / <code>option</code> / <code>date</code> / <code>checked</code></td></tr>
+          <tr><td><code>f5:navbar-state</code></td><td>navbar</td><td><code>state</code> (<code>is-dirty</code> or <code>is-bulk</code>), <code>on</code></td></tr>
+          <tr><td><code>f5:action</code></td><td>toast action button</td><td><code>component</code>, <code>action</code>, <code>toast</code>; cancelable</td></tr>
+          <tr><td><code>f5:sort</code>, <code>f5:selectionchange</code>, <code>f5:bulkaction</code></td><td>table</td><td><code>column</code>, <code>direction</code> / <code>rows</code>, <code>count</code> / <code>action</code>, <code>rows</code></td></tr>
+          <tr><td><code>f5:page</code></td><td>pager</td><td><code>page</code></td></tr>
+          <tr><td><code>f5:upload-add</code> / <code>f5:upload-remove</code></td><td>upload zone</td><td><code>items</code> / <code>file</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="f5-modal" id="ev-modal" popover aria-labelledby="ev-title" role="dialog">
+  <div class="f5-modal__head">
+    <div><h3 class="f5-modal__title" id="ev-title">Rename board</h3><p class="f5-modal__desc">Opening and closing this fires f5:open and f5:close.</p></div>
+    <button class="f5-btn f5-btn--ghost f5-btn--icon" popovertarget="ev-modal" popovertargetaction="hide" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+  </div>
+  <div class="f5-modal__foot">
+    <button class="f5-btn" popovertarget="ev-modal" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary" data-f5-guard="ev-form">
+  <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+    <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+    <p class="f5-navbar__prompt-text" aria-live="polite"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
+    <button type="reset" form="ev-form" class="f5-btn f5-btn--ghost">Discard</button>
+    <button type="submit" form="ev-form" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Save</span></button>
+  </div>
+  <a class="f5-navbar__item" href="components.html"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="foundations.html"><span class="f5-navbar__label">Foundations</span><span class="f5-icon" aria-hidden="true">palette</span></a>
+  <a class="f5-navbar__item" href="behaviour.html" aria-current="page"><span class="f5-navbar__label">Behaviour</span><span class="f5-icon" aria-hidden="true">bolt</span></a>
+</nav>
+
+<script src="../framework5/events.js" defer></script>
+<script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/toast.js" defer></script>
+<script type="module">
+  // Demo wiring only.
+  const $ = id => document.getElementById(id);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  $('t-success').onclick = () => F5.toast.success('Changes saved', 'Your profile is up to date.');
+  $('t-undo').onclick = () => F5.toast({
+    title: 'Moved to trash', icon: 'delete',
+    action: { label: 'Undo', onClick: () => F5.toast.info('Restored', '"Q4 plan.pdf" is back.') },
+  });
+  $('t-offline').onclick = () => F5.toast.error("You're offline", "We'll send it when you reconnect.", {
+    id: 'offline', icon: 'wifi_off', action: { label: 'Retry', onClick: () => false },
+  });
+  $('t-warning').onclick = () => F5.toast.warning('Storage almost full', '9.2 of 10 GB used.');
+  let fail = false;
+  $('t-promise').onclick = () => {
+    fail = !fail;
+    F5.toast.promise(wait(1800).then(() => { if (!fail) throw new Error('The server took too long.'); return 12; }), {
+      loading: { title: 'Sending report', text: 'To the Growth team' },
+      success: n => ({ title: 'Report sent', text: `${n} people got it.` }),
+      error: e => ({ title: "Couldn't send report", text: e.message, action: { label: 'Retry', onClick: () => $('t-promise').click() } }),
+    });
+  };
+  $('t-burst').onclick = () => ['Invoice paid', 'New comment', 'Build passed', 'Backup done', 'Invite accepted']
+    .forEach((title, i) => setTimeout(() => F5.toast({ title, icon: ['receipt_long', 'chat_bubble', 'check_circle', 'cloud_done', 'person_add'][i] }), i * 120));
+  $('t-clear').onclick = () => F5.toast.dismissAll();
+  $('ev-toast').onclick = () => F5.toast({ title: 'Report ready', text: 'Q4 summary', icon: 'description', action: { id: 'open-report', label: 'Open' } });
+
+  const log = $('ev-log');
+  const fmt = e => {
+    const d = e.detail || {};
+    const bits = [];
+    for (const k of ['component', 'state', 'on', 'value', 'action', 'reason', 'returnValue']) {
+      if (d[k] !== undefined && d[k] !== '') bits.push(`${k}: ${d[k]}`);
+    }
+    return bits.join(', ');
+  };
+  F5.on('open close select action navbar-state sort selectionchange bulkaction page upload-add upload-remove', e => {
+    const li = document.createElement('li');
+    li.innerHTML = '<b></b><span></span>';
+    li.firstChild.textContent = e.type;
+    li.lastChild.textContent = fmt(e);
+    log.prepend(li);
+    while (log.children.length > 40) log.lastChild.remove();
+  });
+</script>
+</body>
+</html>

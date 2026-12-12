@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-f5-accent="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Content · Framework5</title>
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero .f5-display { max-width: 14ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; max-width: 60ch; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 32px; }
+    .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-section > header code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); }
+    .docs-label { display: block; margin: 32px 0 12px; font-family: var(--f5-font-ui); font-size: 13px; letter-spacing: .06em; color: var(--f5-text-3); }
+    .docs-code { margin: 20px 0 0; padding: 18px 20px; overflow-x: auto; border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line); font: 13px/1.6 var(--f5-font-mono); color: var(--f5-text-2); max-height: 320px; }
+    .docs-col { max-width: 760px; }
+    .docs-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  </style>
+</head>
+<body class="f5-page">
+<div class="f5-container">
+  <section class="docs-hero">
+    <p class="f5-eyebrow">Framework5 / content</p>
+    <h1 class="f5-display">Words, code and pictures.</h1>
+    <p class="f5-body f5-muted">The pieces long-form pages are made of, in <code>framework5/content.css</code> and <code>content.js</code>. Each one reuses a shape the framework already has: code blocks are widgets, quotes are carved like alerts, citations are carved like buttons, figures are widget shells with the picture as the inset.</p>
+    <nav class="docs-toc" aria-label="Sections">
+      <a class="f5-chip" href="#prose">Prose</a>
+      <a class="f5-chip" href="#code">Code</a>
+      <a class="f5-chip" href="#quotes">Quotes</a>
+      <a class="f5-chip" href="#figures">Figures</a>
+      <a class="f5-chip" href="#video">Video</a>
+    </nav>
+  </section>
+
+  <section class="docs-section" id="prose">
+    <header>
+      <h2 class="f5-h2">Prose</h2>
+      <p>Wrap article HTML in <code>.f5-prose</code>. Body text is 19px on a 1.7 line, a step quieter than headings. Links keep the text colour with an accent underline. Bullets are drawn dots, ordered items get their number in a small circle, and heading anchors are icon circles that appear on hover.</p>
+    </header>
+    <div class="f5-prose docs-col">
+      <h3 id="demo-h">A heading with an anchor <a class="f5-anchor" href="#demo-h" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h3>
+      <p>Paragraphs carry <strong>strong text</strong>, <em>emphasis</em>, <a href="#prose">links</a>, <code>inline code</code>, keys like <kbd>⌘</kbd> <kbd>K</kbd>, a <mark>highlighted phrase</mark> and a footnote.<sup><a class="f5-fnref" href="#dfn1" id="dfnref1" aria-label="Footnote 1">1</a></sup></p>
+      <ul>
+        <li>Unordered items use a 6px dot centred on the first line.</li>
+        <li>Nested lists step the dot down a shade.
+          <ul><li>Like this one.</li></ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Ordered items put the number in a 26px circle.</li>
+        <li>The circle centres on the first line, however long the item runs.</li>
+      </ol>
+      <ul class="f5-checklist">
+        <li>Done items get a check in a filled circle.</li>
+        <li class="is-open">Open items keep an empty ring.</li>
+      </ul>
+      <hr>
+      <table>
+        <thead><tr><th>Element</th><th>Use</th><th class="is-num">Size</th></tr></thead>
+        <tbody>
+          <tr><td>Body</td><td>Running text</td><td class="is-num">19px</td></tr>
+          <tr><td>Inline code</td><td>Names, commands</td><td class="is-num">0.84em</td></tr>
+          <tr><td>Footnote</td><td>Asides</td><td class="is-num">15px</td></tr>
+        </tbody>
+      </table>
+      <ol class="f5-footnotes" aria-label="Footnotes">
+        <li id="dfn1">Footnotes sit under a hairline in smaller type. <a class="f5-fnback" href="#dfnref1" aria-label="Back to text"><span class="f5-icon" aria-hidden="true">keyboard_return</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="docs-section" id="code">
+    <header>
+      <h2 class="f5-h2">Code block</h2>
+      <p>A widget: file name in the shell, code in the darker inset. The copy button sits in the actions slot at the shell gap, so its 48px circle is concentric with the corner (24 = 32 − 8). After copying, the circle turns solid green with a check and the tooltip says "Copied". <code>data-f5-lines</code> numbers lines, <code>data-f5-mark="3-4"</code> highlights them, and <code>data-f5-diff</code> colours <code>+</code> and <code>−</code> lines. Neighbouring bands melt into one block, like selected table rows.</p>
+    </header>
+    <div class="docs-col">
+      <figure class="f5-widget f5-code" data-f5-lines data-f5-mark="3-4">
+        <figcaption class="f5-widget__head">
+          <span class="f5-widget__title"><span class="f5-icon" aria-hidden="true">description</span>.ci/deploy.yml</span>
+          <div class="f5-widget__actions">
+            <span class="f5-code__lang">YAML</span>
+            <span class="f5-tooltip-host">
+              <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy code" aria-describedby="tt-copy"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+              <span class="f5-tooltip" role="tooltip" id="tt-copy">Copy code</span>
+            </span>
+          </div>
+        </figcaption>
+        <div class="f5-widget__body">
+<pre><code><span class="k">cache</span><span class="p">:</span>
+  <span class="c"># before: key: deps-${{ branch }}</span>
+  <span class="a">key</span><span class="p">:</span> <span class="s">deps-${{ hashFiles('package-lock.json') }}</span>
+  <span class="a">paths</span><span class="p">:</span> <span class="p">[</span><span class="s">node_modules</span><span class="p">,</span> <span class="s">.build-cache</span><span class="p">]</span>
+  <span class="a">restore-keys</span><span class="p">:</span> <span class="s">deps-</span>
+<span class="k">test</span><span class="p">:</span>
+  <span class="a">parallel</span><span class="p">:</span> <span class="n">6</span>   <span class="c"># split by timing data, not file count</span></code></pre>
+        </div>
+      </figure>
+      <pre class="docs-code"><code>&lt;figure class=&quot;f5-widget f5-code&quot; data-f5-lines data-f5-mark=&quot;3-4&quot;&gt;
+        &lt;figcaption class=&quot;f5-widget__head&quot;&gt;
+          &lt;span class=&quot;f5-widget__title&quot;&gt;&lt;span class=&quot;f5-icon&quot; aria-hidden=&quot;true&quot;&gt;description&lt;/span&gt;.ci/deploy.yml&lt;/span&gt;
+          &lt;div class=&quot;f5-widget__actions&quot;&gt;
+            &lt;span class=&quot;f5-code__lang&quot;&gt;YAML&lt;/span&gt;
+            &lt;span class=&quot;f5-tooltip-host&quot;&gt;
+              &lt;button class=&quot;f5-btn f5-btn--icon f5-btn--ghost f5-code__copy&quot; type=&quot;button&quot; data-f5-copy aria-label=&quot;Copy code&quot; aria-describedby=&quot;tt-copy&quot;&gt;&lt;span class=&quot;f5-btn__icon&quot;&gt;&lt;span class=&quot;f5-icon&quot; aria-hidden=&quot;true&quot;&gt;content_copy&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+              &lt;span class=&quot;f5-tooltip&quot; role=&quot;tooltip&quot; id=&quot;tt-copy&quot;&gt;Copy code&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/figcaption&gt;
+        &lt;div class=&quot;f5-widget__body&quot;&gt;
+&lt;pre&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;cache&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+  &lt;span class=&quot;c&quot;&gt;# before: key: deps-${{ branch }}&lt;/span&gt;
+  &lt;span class=&quot;a&quot;&gt;key&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;deps-${{ hashFiles(&#x27;package-lock.json&#x27;) }}&lt;/span&gt;
+  &lt;span class=&quot;a&quot;&gt;paths&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;node_modules&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;.build-cache&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt;
+  &lt;span class=&quot;a&quot;&gt;restore-keys&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;deps-&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+  &lt;span class=&quot;a&quot;&gt;parallel&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;6&lt;/span&gt;   &lt;span class=&quot;c&quot;&gt;# split by timing data, not file count&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+        &lt;/div&gt;
+      &lt;/figure&gt;</code></pre>
+      <span class="docs-label">DIFF</span>
+      <figure class="f5-widget f5-code" data-f5-diff>
+        <figcaption class="f5-widget__head">
+          <span class="f5-widget__title"><span class="f5-icon" aria-hidden="true">difference</span>test-runner.config.js</span>
+          <div class="f5-widget__actions">
+            <span class="f5-code__lang">JS</span>
+            <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy code"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+          </div>
+        </figcaption>
+        <div class="f5-widget__body">
+<pre><code> <span class="k">export default</span> <span class="p">{</span>
+   <span class="a">shards</span><span class="p">:</span> <span class="n">6</span><span class="p">,</span>
+-  <span class="a">splitBy</span><span class="p">:</span> <span class="s">'files'</span><span class="p">,</span>
++  <span class="a">splitBy</span><span class="p">:</span> <span class="s">'timings'</span><span class="p">,</span>
++  <span class="a">timings</span><span class="p">:</span> <span class="f">readTimings</span><span class="p">(</span><span class="s">'.build-cache/timings.json'</span><span class="p">),</span>
+ <span class="p">};</span></code></pre>
+        </div>
+      </figure>
+      <span class="docs-label">BARE, ONE LINE · copy button 40px at gap 4 (20 = 24 − 4)</span>
+      <div class="f5-code f5-code--bare f5-code--line">
+<pre><code><span class="pr">$ </span>npx pipeline-timer --watch --report steps.csv</code></pre>
+        <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy command"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+      </div>
+      <pre class="docs-code"><code>&lt;div class=&quot;f5-code f5-code--bare f5-code--line&quot;&gt;
+&lt;pre&gt;&lt;code&gt;&lt;span class=&quot;pr&quot;&gt;$ &lt;/span&gt;npx pipeline-timer --watch --report steps.csv&lt;/code&gt;&lt;/pre&gt;
+        &lt;button class=&quot;f5-btn f5-btn--icon f5-btn--ghost f5-code__copy&quot; type=&quot;button&quot; data-f5-copy aria-label=&quot;Copy command&quot;&gt;&lt;span class=&quot;f5-btn__icon&quot;&gt;&lt;span class=&quot;f5-icon&quot; aria-hidden=&quot;true&quot;&gt;content_copy&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="docs-section" id="quotes">
+    <header>
+      <h2 class="f5-h2">Quote and pull quote</h2>
+      <p><code>.f5-quote</code> is carved like an alert: the quote circle sits in the box's top-left corner and the box is cut around it, leaving the same empty ring as a button. <code>.f5-pullquote</code> is big type with hanging quote marks, and its citation <code>.f5-cite</code> is the announcement's carved pill in neutral: avatar circle, empty ring, name.</p>
+    </header>
+    <div class="docs-col f5-stack" style="--f5-gap: 48px">
+      <blockquote class="f5-quote">
+        <span class="f5-quote__icon" aria-hidden="true"><span class="f5-icon">format_quote</span></span>
+        <div class="f5-quote__body">
+          <p>I wrote two of those steps in 2021 to work around a bug in a tool we stopped using in 2022. Nobody asked, so I never removed them.</p>
+          <footer class="f5-quote__cite">Marcus Feld, <cite>in the deletion pull request</cite></footer>
+        </div>
+      </blockquote>
+      <pre class="docs-code"><code>&lt;blockquote class=&quot;f5-quote&quot;&gt;
+        &lt;span class=&quot;f5-quote__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;f5-icon&quot;&gt;format_quote&lt;/span&gt;&lt;/span&gt;
+        &lt;div class=&quot;f5-quote__body&quot;&gt;
+          &lt;p&gt;I wrote two of those steps in 2021 to work around a bug in a tool we stopped using in 2022. Nobody asked, so I never removed them.&lt;/p&gt;
+          &lt;footer class=&quot;f5-quote__cite&quot;&gt;Marcus Feld, &lt;cite&gt;in the deletion pull request&lt;/cite&gt;&lt;/footer&gt;
+        &lt;/div&gt;
+      &lt;/blockquote&gt;</code></pre>
+      <figure class="f5-pullquote">
+        <blockquote><p>The fastest step in a pipeline is the one you delete. The second fastest is the one you already ran yesterday.</p></blockquote>
+        <figcaption class="f5-cite">
+          <span class="f5-cite__avatar" aria-hidden="true">PN</span>
+          <span class="f5-cite__body"><strong>Priya Natarajan</strong>Platform engineer</span>
+        </figcaption>
+      </figure>
+      <pre class="docs-code"><code>&lt;figure class=&quot;f5-pullquote&quot;&gt;
+        &lt;blockquote&gt;&lt;p&gt;The fastest step in a pipeline is the one you delete. The second fastest is the one you already ran yesterday.&lt;/p&gt;&lt;/blockquote&gt;
+        &lt;figcaption class=&quot;f5-cite&quot;&gt;
+          &lt;span class=&quot;f5-cite__avatar&quot; aria-hidden=&quot;true&quot;&gt;PN&lt;/span&gt;
+          &lt;span class=&quot;f5-cite__body&quot;&gt;&lt;strong&gt;Priya Natarajan&lt;/strong&gt;Platform engineer&lt;/span&gt;
+        &lt;/figcaption&gt;
+      &lt;/figure&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="docs-section" id="figures">
+    <header>
+      <h2 class="f5-h2">Figure</h2>
+      <p>A widget shell whose inset is the picture, radius 32 − 8 = 24. The caption sits in the shell with a widget title's air: 14px from the picture, 16px to the edge, lined up with inset content. Use <code>.f5-figure__grid</code> for several pictures, <code>.f5-figure__body</code> for a table or chart, <code>--wide</code> to break out of the reading column, <code>--bare</code> for no shell.</p>
+    </header>
+    <div class="docs-col f5-stack" style="--f5-gap: 32px">
+      <figure class="f5-figure">
+        <div class="f5-figure__grid">
+          <img src="../mockups/media/cache-branch.webp" alt="Cache keyed by branch: 14 percent of runs hit the cache." width="900" height="675" loading="lazy">
+          <img src="../mockups/media/cache-lockfile.webp" alt="Cache keyed by lockfile: 93 percent of runs hit the cache." width="900" height="675" loading="lazy">
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Figure 3</span>Cache hit rate over 1,200 runs, before and after the key change.</span></figcaption>
+      </figure>
+      <figure class="f5-figure">
+        <div class="f5-figure__body">
+          <table>
+            <thead><tr><th>Split by</th><th class="is-num">Slowest shard</th><th class="is-num">Fastest shard</th><th class="is-num">Spread</th></tr></thead>
+            <tbody>
+              <tr><td>One process</td><td class="is-num">4:10</td><td class="is-num">4:10</td><td class="is-num">0:00</td></tr>
+              <tr><td>File count</td><td class="is-num">1:52</td><td class="is-num">0:21</td><td class="is-num">1:31</td></tr>
+              <tr><td><strong>Timing data</strong></td><td class="is-num"><strong>0:38</strong></td><td class="is-num"><strong>0:34</strong></td><td class="is-num"><strong>0:04</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Table 1</span>Six shards, median of 50 runs each.</span></figcaption>
+      </figure>
+      <pre class="docs-code"><code>&lt;figure class=&quot;f5-figure&quot;&gt;
+        &lt;div class=&quot;f5-figure__grid&quot;&gt;
+          &lt;img src=&quot;../mockups/media/cache-branch.webp&quot; alt=&quot;Cache keyed by branch: 14 percent of runs hit the cache.&quot; width=&quot;900&quot; height=&quot;675&quot; loading=&quot;lazy&quot;&gt;
+          &lt;img src=&quot;../mockups/media/cache-lockfile.webp&quot; alt=&quot;Cache keyed by lockfile: 93 percent of runs hit the cache.&quot; width=&quot;900&quot; height=&quot;675&quot; loading=&quot;lazy&quot;&gt;
+        &lt;/div&gt;
+        &lt;figcaption class=&quot;f5-figure__caption&quot;&gt;&lt;span&gt;&lt;span class=&quot;f5-figure__label&quot;&gt;Figure 3&lt;/span&gt;Cache hit rate over 1,200 runs, before and after the key change.&lt;/span&gt;&lt;/figcaption&gt;
+      &lt;/figure&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="docs-section" id="video">
+    <header>
+      <h2 class="f5-h2">Video</h2>
+      <p>A figure whose media is a poster and a carved play button. Without JS the button is a link to the video. With <code>content.js</code>, a click swaps in the player: an iframe from <code>data-f5-embed</code>, or the <code>&lt;video&gt;</code> inside.</p>
+    </header>
+    <div class="docs-col">
+      <figure class="f5-figure">
+        <div class="f5-video">
+          <img class="f5-video__poster" src="../mockups/media/talk-poster.webp" alt="" width="1600" height="900" loading="lazy">
+          <a class="f5-btn f5-video__play" href="#talk-video">
+            <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">play_arrow</span></span>
+            <span class="f5-btn__label">Play the talk</span><span class="f5-video__time">18:42</span>
+          </a>
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Deleting your way to fast deploys</span>Halden platform meetup, November 2026.</span><span class="f5-figure__credit">Captions in English</span></figcaption>
+      </figure>
+      <pre class="docs-code"><code>&lt;figure class=&quot;f5-figure&quot;&gt;
+        &lt;div class=&quot;f5-video&quot;&gt;
+          &lt;img class=&quot;f5-video__poster&quot; src=&quot;../mockups/media/talk-poster.webp&quot; alt=&quot;&quot; width=&quot;1600&quot; height=&quot;900&quot; loading=&quot;lazy&quot;&gt;
+          &lt;a class=&quot;f5-btn f5-video__play&quot; href=&quot;#talk-video&quot;&gt;
+            &lt;span class=&quot;f5-btn__icon&quot;&gt;&lt;span class=&quot;f5-icon&quot; aria-hidden=&quot;true&quot;&gt;play_arrow&lt;/span&gt;&lt;/span&gt;
+            &lt;span class=&quot;f5-btn__label&quot;&gt;Play the talk&lt;/span&gt;&lt;span class=&quot;f5-video__time&quot;&gt;18:42&lt;/span&gt;
+          &lt;/a&gt;
+        &lt;/div&gt;
+        &lt;figcaption class=&quot;f5-figure__caption&quot;&gt;&lt;span&gt;&lt;span class=&quot;f5-figure__label&quot;&gt;Deleting your way to fast deploys&lt;/span&gt;Halden platform meetup, November 2026.&lt;/span&gt;&lt;span class=&quot;f5-figure__credit&quot;&gt;Captions in English&lt;/span&gt;&lt;/figcaption&gt;
+      &lt;/figure&gt;</code></pre>
+    </div>
+  </section>
+</div>
+<script src="../framework5/events.js" defer></script>
+<script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/content.js" defer></script>
+</body>
+</html>
