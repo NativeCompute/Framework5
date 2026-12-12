@@ -243,7 +243,7 @@ the panel's edge, joined by concave fillets (the loading overlay's technique),
 with one 1px hairline around the whole outline. The path is built in JS from
 the trigger's real size and snapped to device pixels. Each panel side runs
 flush with the trigger's side or stands out by a full shoulder; it flips above
-and to the other side near the viewport. Panel r 30 = item pill 22 + p 8; icon
+and to the other side near the viewport. Panel r 36, 8px rim, darker inset body r 28 (like a widget), item pill 22 inset 6; icon
 circle 32 inside the 44 item. Checked items (`menuitemradio`/`checkbox`) are
 solid accent. The menu sits in the top layer (`popover="manual"`) and shows a
 bodyless ghost of the trigger in the bump. Opening grows the panel out of the
