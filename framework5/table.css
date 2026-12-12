@@ -149,6 +149,50 @@
 .f5-table tbody tr.is-leaving td { opacity: 0; transition: opacity var(--f5-dur, 200ms) var(--f5-ease, ease); }
 
 /* --------------------------------------------------------------------------
+   Selection band (Andrew): in a widget, the checkboxes leave the table and
+   sit in a band of the outer shell, left of the inset, so they read apart
+   from the data. The inset moves in by --f5-select-band; the select column
+   is pulled out over the band (and the shell gap) and centres its checkbox
+   between the shell edge and the inset edge. Row tints stay in the inset,
+   with corners concentric to it (body r − body p). The widget title shifts
+   by the band so it still lines up with the table's text.
+   Phones (≤ 640px) keep the checkboxes inside the table.
+   -------------------------------------------------------------------------- */
+@media (min-width: 641px) {
+  .f5-widget:has(> .f5-widget__body > .f5-table-wrap > .f5-table--select, > .f5-widget__body > .f5-table--select) {
+    --f5-select-band: 40px;
+  }
+  .f5-widget:has(> .f5-widget__body > .f5-table-wrap > .f5-table--select, > .f5-widget__body > .f5-table--select) > .f5-widget__head {
+    padding-inline-start: calc(var(--f5-widget-body-p, 24px) + var(--f5-select-band));
+  }
+  .f5-widget__body:has(> .f5-table-wrap > .f5-table--select, > .f5-table--select) {
+    margin-inline-start: var(--f5-select-band);
+  }
+  .f5-widget__body > :is(.f5-table-wrap:has(> .f5-table--select), .f5-table--select) {
+    margin-inline-start: calc(-1 * (var(--f5-select-band) + var(--f5-body-p) + var(--f5-p)));
+  }
+  .f5-widget__body .f5-table--select {
+    --f5-table-row-r: var(--f5-child-r, 16px);
+    /* checkbox centred in [shell edge, inset edge] */
+    --f5-select-start: calc((var(--f5-p) + var(--f5-select-band) - 24px) / 2);
+  }
+  .f5-widget__body .f5-table--select :is(th, td).f5-table__select {
+    padding-inline: var(--f5-select-start) calc(var(--f5-p) + var(--f5-select-band) + var(--f5-body-p) - var(--f5-select-start) - 24px);
+    background: transparent !important;
+    border-bottom-color: transparent !important;
+    border-radius: 0 !important;
+  }
+  /* the row's rounded ends move to the first data cell */
+  .f5-widget__body .f5-table--select tbody tr:is(:hover, .is-selected) td.f5-table__select + td {
+    border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r);
+  }
+  .f5-widget__body .f5-table--select tbody tr.is-selected:has(+ tr.is-selected) td.f5-table__select + td { border-end-start-radius: 0; }
+  .f5-widget__body .f5-table--select tbody tr.is-selected + tr.is-selected td.f5-table__select + td { border-start-start-radius: 0; }
+  .f5-widget__body .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td.f5-table__select + td { border-start-start-radius: 0; }
+  .f5-widget__body .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td.f5-table__select + td { border-end-start-radius: 0; }
+}
+
+/* --------------------------------------------------------------------------
    Navbar → bulk-selection prompt
    Same shell, carve and morph as the unsaved-changes prompt (components.css
    "Navbar → unsaved-changes prompt"). The carved circle shows the count in
