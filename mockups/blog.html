@@ -39,32 +39,9 @@
     .chart .v { font-size: var(--f5-fs-xs); font-family: var(--f5-font-ui); color: var(--f5-text-2); }
     .chart > div:last-child .v { color: var(--f5-text); font-weight: 600; }
     .chart-axis { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--f5-space-3); margin-top: var(--f5-space-3); padding-top: var(--f5-space-3); border-top: 1px solid var(--f5-line); text-align: center; }
-    .figcap { padding: var(--f5-space-1) var(--f5-space-4) var(--f5-space-2); }
 
-    /* Prose */
-    .prose { padding-top: var(--f5-space-7); font-size: 19px; line-height: 1.7; }
-    .prose > * + * { margin-top: 1.1em; }
-    .prose h2 { font-size: var(--f5-fs-2xl); margin-top: 1.9em; }
-    .prose h2 + p { margin-top: 0.7em; }
-    .prose p, .prose li { color: #d6d6db; }
-    .prose strong { color: var(--f5-text); font-weight: 700; }
-    .prose ul { padding-left: 1.2em; }
-    .prose li + li { margin-top: 0.5em; }
-    .prose li::marker { color: var(--f5-text-3); }
-    .prose a { color: var(--f5-text); text-decoration: underline; text-decoration-color: rgb(var(--f5-accent-rgb) / .7); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-    .prose a:hover { text-decoration-color: var(--f5-accent); }
-    .prose :not(pre) > code { font-family: var(--f5-font-mono); font-size: .84em; padding: 2px 7px; border-radius: var(--f5-radius-xs); background: var(--f5-surface-2); color: var(--f5-text); }
-    .pullquote { margin-block: 2em; padding: var(--f5-space-2) 0 var(--f5-space-2) var(--f5-space-6); border-left: 3px solid var(--f5-line-strong); }
-    .pullquote p { font-size: var(--f5-fs-2xl); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--f5-text); text-wrap: balance; }
-    .pullquote cite { display: block; margin-top: var(--f5-space-4); font-style: normal; }
-    .prose > .f5-widget { margin-block: 2em; }
-
-    /* Code block inside a widget body */
-    .code { margin: 0; overflow-x: auto; font: 15px/1.7 var(--f5-font-mono); color: var(--f5-text-2); tab-size: 2; }
-    .code .k { color: var(--f5-text); font-weight: 600; }
-    .code .s { color: #e3c98a; }
-    .code .c { color: var(--f5-text-3); font-style: italic; }
-    .code .n { color: #9cc7ff; }
+    /* Prose: typography, quotes, code, figures and video come from content.css */
+    .prose { padding-top: var(--f5-space-7); }
 
     /* After the article */
     .end { padding-top: var(--f5-space-8); }
@@ -92,13 +69,11 @@
       .newsletter-grid { grid-template-columns: 1fr; gap: var(--f5-space-5); }
     }
     @media (max-width: 640px) {
-      .prose { font-size: 18px; }
       .chart, .chart-axis { gap: var(--f5-space-2); }
       .chart { height: 170px; }
       .chart .v { font-size: 11px; }
       .newsletter-form { grid-template-columns: 1fr; }
       .newsletter .f5-widget__body { padding: var(--f5-space-5); }
-      .pullquote { padding-left: var(--f5-space-4); }
       .hide-sm { display: none; }
     }
   </style>
@@ -147,15 +122,15 @@
           </div>
           <div class="chart-axis f5-caption" aria-hidden="true"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span></div>
         </div>
-        <figcaption class="figcap f5-caption">Figure 1. The two big drops are the dependency cache (S3) and splitting the test suite (S6).</figcaption>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Figure 1</span>The two big drops are the dependency cache (S3) and splitting the test suite (S6).</span></figcaption>
       </figure>
     </div>
 
-    <div class="prose col">
-      <p>Fourteen minutes doesn't sound like much until you multiply it. Our team deploys about forty times a week, and every one of those deploys had someone watching a progress spinner instead of doing the next thing. That's <strong>nine hours a week</strong> of attention spent waiting.</p>
+    <div class="prose col f5-prose">
+      <p>Fourteen minutes doesn't sound like much until you multiply it. Our team deploys about forty times a week, and every one of those deploys had someone watching a progress spinner instead of doing the next thing. That's <strong>nine hours a week</strong> of attention spent waiting.<sup><a class="f5-fnref" href="#fn1" id="fnref1" aria-label="Footnote 1">1</a></sup></p>
       <p>We didn't set out to rebuild the pipeline. We set out to find out where the time went, and it turned out most of it went to work we had already done the day before.</p>
 
-      <h2>Step one: measure before you touch anything</h2>
+      <h2 id="measure">Step one: measure before you touch anything <a class="f5-anchor" href="#measure" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h2>
       <p>We added a timestamp at the start and end of every pipeline step and shipped the numbers to the same dashboard we use for product metrics. A week later the picture was clear:</p>
       <ul>
         <li><strong>Installing dependencies</strong> took 5 minutes 40 seconds, every time, even when the lockfile hadn't changed.</li>
@@ -163,40 +138,135 @@
         <li><strong>Three legacy steps</strong> took 1 minute 50 seconds combined, and nobody on the team could say what they did.</li>
       </ul>
 
-      <blockquote class="pullquote">
-        <p>The fastest step in a pipeline is the one you delete. The second fastest is the one you already ran yesterday.</p>
-        <cite class="f5-caption">Priya Natarajan</cite>
-      </blockquote>
+      <figure class="f5-figure f5-figure--wide">
+        <img src="media/pipeline.webp" alt="Timeline of one deploy. Before: install, build, test and legacy steps run one after another for 14 minutes 12 seconds. After: install and build take under a minute, then six test shards run side by side, finishing at 1 minute 30 seconds." width="1600" height="820" loading="lazy">
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Figure 2</span>One deploy, before and after. The six test shards now finish within four seconds of each other.</span><span class="f5-figure__credit">Pipeline traces, Dec 2026</span></figcaption>
+      </figure>
 
-      <h2>Step two: cache by lockfile, not by branch</h2>
+      <figure class="f5-pullquote">
+        <blockquote><p>The fastest step in a pipeline is the one you delete. The second fastest is the one you already ran yesterday.</p></blockquote>
+        <figcaption class="f5-cite">
+          <span class="f5-cite__avatar" aria-hidden="true">PN</span>
+          <span class="f5-cite__body"><strong>Priya Natarajan</strong>Platform engineer</span>
+        </figcaption>
+      </figure>
+
+      <h2 id="cache">Step two: cache by lockfile, not by branch <a class="f5-anchor" href="#cache" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h2>
       <p>Our old cache key included the branch name, so every new branch started cold. Keying the cache on a hash of the lockfile meant almost every run got a warm hit. The change was four lines:</p>
 
-      <section class="f5-widget">
-        <header class="f5-widget__head">
-          <h3 class="f5-widget__title"><span class="f5-icon" aria-hidden="true">description</span>.ci/deploy.yml</h3>
+      <figure class="f5-widget f5-code" data-f5-lines data-f5-mark="3-4">
+        <figcaption class="f5-widget__head">
+          <span class="f5-widget__title"><span class="f5-icon" aria-hidden="true">description</span>.ci/deploy.yml</span>
           <div class="f5-widget__actions">
+            <span class="f5-code__lang">YAML</span>
             <span class="f5-tooltip-host">
-              <button class="f5-btn f5-btn--icon f5-btn--ghost" type="button" aria-label="Copy code" aria-describedby="tt-copy"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+              <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy code" aria-describedby="tt-copy"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
               <span class="f5-tooltip" role="tooltip" id="tt-copy">Copy code</span>
             </span>
           </div>
-        </header>
+        </figcaption>
         <div class="f5-widget__body">
-<pre class="code"><code><span class="k">cache</span>:
+<pre><code><span class="k">cache</span><span class="p">:</span>
   <span class="c"># before: key: deps-${{ branch }}</span>
-  <span class="k">key</span>: <span class="s">deps-${{ hashFiles('package-lock.json') }}</span>
-  <span class="k">paths</span>: [<span class="s">node_modules</span>, <span class="s">.build-cache</span>]
-  <span class="k">restore-keys</span>: <span class="s">deps-</span>
-<span class="k">test</span>:
-  <span class="k">parallel</span>: <span class="n">6</span>   <span class="c"># split by timing data, not file count</span></code></pre>
+  <span class="a">key</span><span class="p">:</span> <span class="s">deps-${{ hashFiles('package-lock.json') }}</span>
+  <span class="a">paths</span><span class="p">:</span> <span class="p">[</span><span class="s">node_modules</span><span class="p">,</span> <span class="s">.build-cache</span><span class="p">]</span>
+  <span class="a">restore-keys</span><span class="p">:</span> <span class="s">deps-</span>
+<span class="k">test</span><span class="p">:</span>
+  <span class="a">parallel</span><span class="p">:</span> <span class="n">6</span>   <span class="c"># split by timing data, not file count</span></code></pre>
         </div>
-      </section>
+      </figure>
 
       <p>Install time dropped from 5:40 to 22 seconds on a warm cache. On a cold cache it's unchanged, but cold caches now happen about once a week.</p>
 
-      <h2>Step three: split tests by how long they take</h2>
+      <figure class="f5-figure">
+        <div class="f5-figure__grid">
+          <img src="media/cache-branch.webp" alt="Cache keyed by branch: 14 percent of runs hit the cache." width="900" height="675" loading="lazy">
+          <img src="media/cache-lockfile.webp" alt="Cache keyed by lockfile: 93 percent of runs hit the cache." width="900" height="675" loading="lazy">
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Figure 3</span>Cache hit rate over 1,200 runs, before and after the key change.</span></figcaption>
+      </figure>
+
+      <h2 id="split">Step three: split tests by how long they take <a class="f5-anchor" href="#split" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h2>
       <p>Splitting the suite into six shards by file count helped less than we hoped, because one shard always got the slow integration tests. Splitting by <a href="#timing">recorded timing data</a> instead gave six shards that finish within four seconds of each other.</p>
-      <p>And the three mystery steps? We turned them off for a week behind a flag. Nothing broke. We deleted them. If you want to try the same audit, our <code>pipeline-timer</code> script is on the <a href="#oss">open-source page</a>.</p>
+
+      <figure class="f5-figure">
+        <div class="f5-figure__body">
+          <table>
+            <thead><tr><th>Split by</th><th class="is-num">Slowest shard</th><th class="is-num">Fastest shard</th><th class="is-num">Spread</th></tr></thead>
+            <tbody>
+              <tr><td>One process</td><td class="is-num">4:10</td><td class="is-num">4:10</td><td class="is-num">0:00</td></tr>
+              <tr><td>File count</td><td class="is-num">1:52</td><td class="is-num">0:21</td><td class="is-num">1:31</td></tr>
+              <tr><td><strong>Timing data</strong></td><td class="is-num"><strong>0:38</strong></td><td class="is-num"><strong>0:34</strong></td><td class="is-num"><strong>0:04</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Table 1</span>Six shards, median of 50 runs each.</span></figcaption>
+      </figure>
+
+      <p>The runner reads last week's timings and deals tests out like cards, slowest first. The whole change to the runner config was this:</p>
+
+      <figure class="f5-widget f5-code" data-f5-diff>
+        <figcaption class="f5-widget__head">
+          <span class="f5-widget__title"><span class="f5-icon" aria-hidden="true">difference</span>test-runner.config.js</span>
+          <div class="f5-widget__actions">
+            <span class="f5-code__lang">JS</span>
+            <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy code"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+          </div>
+        </figcaption>
+        <div class="f5-widget__body">
+<pre><code> <span class="k">export default</span> <span class="p">{</span>
+   <span class="a">shards</span><span class="p">:</span> <span class="n">6</span><span class="p">,</span>
+-  <span class="a">splitBy</span><span class="p">:</span> <span class="s">'files'</span><span class="p">,</span>
++  <span class="a">splitBy</span><span class="p">:</span> <span class="s">'timings'</span><span class="p">,</span>
++  <span class="a">timings</span><span class="p">:</span> <span class="f">readTimings</span><span class="p">(</span><span class="s">'.build-cache/timings.json'</span><span class="p">),</span>
+ <span class="p">};</span></code></pre>
+        </div>
+      </figure>
+
+      <h2 id="delete">Step four: delete what nobody can explain <a class="f5-anchor" href="#delete" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h2>
+      <p>And the three mystery steps? We did the least dramatic thing we could think of:</p>
+      <ol>
+        <li>Put each step behind a flag, on by default.</li>
+        <li>Turned the flags off for a week and watched the error dashboard.</li>
+        <li>Nothing broke, so we deleted the steps and the flags.</li>
+      </ol>
+
+      <blockquote class="f5-quote">
+        <span class="f5-quote__icon" aria-hidden="true"><span class="f5-icon">format_quote</span></span>
+        <div class="f5-quote__body">
+          <p>I wrote two of those steps in 2021 to work around a bug in a tool we stopped using in 2022. Nobody asked, so I never removed them.</p>
+          <footer class="f5-quote__cite">Marcus Feld, <cite>in the deletion pull request</cite></footer>
+        </div>
+      </blockquote>
+
+      <p>If you want to try the same audit, our <code>pipeline-timer</code> script is on the <a href="#oss">open-source page</a>. Run it in the root of any repo, then press <kbd>Ctrl</kbd> <kbd>C</kbd> after a few deploys to see the report:</p>
+
+      <div class="f5-code f5-code--bare f5-code--line">
+<pre><code><span class="pr">$ </span>npx pipeline-timer --watch --report steps.csv</code></pre>
+        <button class="f5-btn f5-btn--icon f5-btn--ghost f5-code__copy" type="button" data-f5-copy aria-label="Copy command"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">content_copy</span></span></button>
+      </div>
+
+      <h2 id="talk">Watch the talk <a class="f5-anchor" href="#talk" aria-label="Link to this section"><span class="f5-icon" aria-hidden="true">link</span></a></h2>
+      <p>Priya walked through the whole audit at our platform meetup, including the step we almost didn't delete.</p>
+
+      <figure class="f5-figure f5-figure--wide">
+        <div class="f5-video">
+          <img class="f5-video__poster" src="media/talk-poster.webp" alt="" width="1600" height="900" loading="lazy">
+          <a class="f5-btn f5-video__play" href="#talk-video">
+            <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">play_arrow</span></span>
+            <span class="f5-btn__label">Play the talk</span><span class="f5-video__time">18:42</span>
+          </a>
+        </div>
+        <figcaption class="f5-figure__caption"><span><span class="f5-figure__label">Deleting your way to fast deploys</span>Halden platform meetup, November 2026.</span><span class="f5-figure__credit">Captions in English</span></figcaption>
+      </figure>
+
+      <hr>
+
+      <p>We're not done. The next target is the 22-second warm install, which we think can reach zero by baking dependencies into the runner image. We'll write that up when it works, or when it doesn't.</p>
+
+      <ol class="f5-footnotes" aria-label="Footnotes">
+        <li id="fn1">40 deploys a week at 14 minutes each is 9 hours 20 minutes. Some deploys overlapped, so the real number is a little lower. <a class="f5-fnback" href="#fnref1" aria-label="Back to text"><span class="f5-icon" aria-hidden="true">keyboard_return</span></a></li>
+      </ol>
     </div>
   </article>
 
@@ -282,5 +352,7 @@
   <a class="f5-navbar__item" href="blog.html" aria-current="page"><span class="f5-navbar__label">Journal</span><span class="f5-icon" aria-hidden="true">article</span></a>
   <a class="f5-navbar__item" href="landing.html#signin"><span class="f5-navbar__label">Account</span><span class="f5-icon" aria-hidden="true">person</span></a>
 </nav>
+<script src="../framework5/framework5.js"></script>
+<script src="../framework5/content.js"></script>
 </body>
 </html>

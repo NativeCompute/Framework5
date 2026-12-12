@@ -25,6 +25,7 @@ A dark-mode-first CSS design framework for building websites fast. Plain CSS, no
 | --- | --- |
 | `docs/foundations.html` | colors, accents, type scale, spacing, radii, concentric demo |
 | `docs/components.html` | every component and variant |
+| `docs/content.html` | prose, code blocks with copy, quotes, pull quotes, figures, video |
 | `docs/backgrounds.html` | background presets: halftone, concentric, waves, orbits, dots, aurora |
 | `mockups/landing.html` · `blog.html` · `dashboard.html` · `settings.html` | example pages |
 | `screenshots/` | renders of the mockups |
