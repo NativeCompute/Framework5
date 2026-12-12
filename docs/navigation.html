@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Navigation · Framework5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 96px 48px; }
+    .docs-hero p { max-width: 62ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); }
+    .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-label { display: block; margin: 0 0 12px; font-family: var(--f5-font-ui, inherit); font-size: 13px; letter-spacing: .06em; color: var(--f5-text-3); }
+    .docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .docs-demo + .docs-label, .docs-col + .docs-label { margin-top: 32px; }
+    .docs-code code { white-space: pre; }
+    .docs-code { margin: 28px 0 0; padding: 18px 20px; overflow-x: auto; border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--f5-text-2); }
+    .docs-page-stage { border-radius: 36px; padding: 0 28px 120px; background: var(--f5-surface-1); box-shadow: inset 0 0 0 1px var(--f5-line); }
+    .docs-page-stage .f5-corners { padding-top: 28px; }
+    .docs-page-stage h3 { margin-top: 72px; }
+    .docs-page-stage p { margin-top: 12px; max-width: 52ch; color: var(--f5-text-2); }
+    .docs-col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .docs-narrow { width: 360px; max-width: 100%; padding: 20px; border-radius: 28px; background: var(--f5-surface-1); box-shadow: inset 0 0 0 1px var(--f5-line); }
+    .docs-narrow .f5-crumbs { --demo: 1; }
+  </style>
+</head>
+<body class="f5-page" data-f5-bg="concentric">
+<div class="f5-container">
+
+  <div class="f5-corners">
+    <a class="f5-announce" href="components.html">
+      <span class="f5-announce__icon" aria-hidden="true"><span class="f5-icon">bolt</span></span>
+      <span class="f5-announce__body"><strong>New</strong> Breadcrumbs and pagination<span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <nav class="f5-crumbs" aria-label="Breadcrumb">
+      <ol class="f5-crumbs__list">
+        <li><a href="../README.md">Home</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><span aria-current="page">Navigation</span></li>
+      </ol>
+      <span class="f5-crumbs__icon" aria-hidden="true"><span class="f5-icon">description</span></span>
+    </nav>
+  </div>
+
+  <header class="docs-hero">
+    <p class="f5-eyebrow">Framework5 · Navigation</p>
+    <h1 class="f5-display">Breadcrumbs &amp; pagination</h1>
+    <p class="f5-lead f5-muted">Both are carved pills, the same shape as buttons and the announcement. Breadcrumbs sit in the top-right corner, in the page flow, mirroring the announcement on the left. Pagination is carved at both ends: previous and next are the circles, and the current page is solid accent like every selected state.</p>
+  </header>
+
+  <!-- ================================================================ CORNERS -->
+  <section class="docs-section" id="corners">
+    <header>
+      <p class="f5-eyebrow">01</p>
+      <h2 class="f5-h2">The corner row</h2>
+      <p>Framework5 is headless, so nothing is pinned to the top. The first line of a page is <code>.f5-corners</code>: announcement on the left (accent circle), breadcrumbs on the right (neutral circle with a page icon). It scrolls away with the page. Breadcrumbs alone still sit right.</p>
+    </header>
+    <div class="docs-page-stage">
+      <div class="f5-corners">
+        <a class="f5-announce" href="#corners">
+          <span class="f5-announce__icon" aria-hidden="true"><span class="f5-icon">bolt</span></span>
+          <span class="f5-announce__body"><strong>New</strong> Weekly digests<span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+        </a>
+        <nav class="f5-crumbs" aria-label="Breadcrumb">
+          <ol class="f5-crumbs__list">
+            <li><a href="#corners">Home</a></li>
+            <li><a href="#corners">Page</a></li>
+            <li><span aria-current="page">Page 2</span></li>
+          </ol>
+          <span class="f5-crumbs__icon" aria-hidden="true"><span class="f5-icon">description</span></span>
+        </nav>
+      </div>
+      <h3 class="f5-h2">Page 2</h3>
+      <p>Page content starts here. The corner row is ordinary flow content above the page title.</p>
+    </div>
+    <pre class="docs-code"><code>&lt;div class="f5-corners"&gt;
+  &lt;a class="f5-announce" href="…"&gt;…&lt;/a&gt;
+  &lt;nav class="f5-crumbs" aria-label="Breadcrumb"&gt;
+    &lt;ol class="f5-crumbs__list"&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/page"&gt;Page&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span aria-current="page"&gt;Page 2&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;span class="f5-crumbs__icon" aria-hidden="true"&gt;&lt;span class="f5-icon"&gt;description&lt;/span&gt;&lt;/span&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ CRUMBS -->
+  <section class="docs-section" id="crumbs">
+    <header>
+      <p class="f5-eyebrow">02</p>
+      <h2 class="f5-h2">Breadcrumbs</h2>
+      <p>Each crumb is a pill inset by the pill's padding, so its hover backing is concentric with the outer pill. The current page is bold and not a link. Pick the circle icon to match the page type. On screens under 640px a trail of three or more folds its middle into <code>…</code>.</p>
+    </header>
+
+    <span class="docs-label">Two, three and five levels</span>
+    <div class="docs-col">
+      <nav class="f5-crumbs" aria-label="Breadcrumb">
+        <ol class="f5-crumbs__list">
+          <li><a href="#crumbs">Home</a></li>
+          <li><span aria-current="page">Settings</span></li>
+        </ol>
+        <span class="f5-crumbs__icon" aria-hidden="true"><span class="f5-icon">settings</span></span>
+      </nav>
+      <nav class="f5-crumbs" aria-label="Breadcrumb">
+        <ol class="f5-crumbs__list">
+          <li><a href="#crumbs">Home</a></li>
+          <li><a href="#crumbs">Blog</a></li>
+          <li><span aria-current="page">Deploys in 90 seconds</span></li>
+        </ol>
+        <span class="f5-crumbs__icon" aria-hidden="true"><span class="f5-icon">article</span></span>
+      </nav>
+      <nav class="f5-crumbs" aria-label="Breadcrumb">
+        <ol class="f5-crumbs__list">
+          <li><a href="#crumbs">Home</a></li>
+          <li><a href="#crumbs">Projects</a></li>
+          <li><a href="#crumbs">Halden</a></li>
+          <li><a href="#crumbs">Docs</a></li>
+          <li><span aria-current="page">Roadmap</span></li>
+        </ol>
+        <a class="f5-crumbs__icon" href="#crumbs" aria-label="Page details"><span class="f5-icon" aria-hidden="true">description</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================================================================ PAGER -->
+  <section class="docs-section" id="pager">
+    <header>
+      <p class="f5-eyebrow">03</p>
+      <h2 class="f5-h2">Pagination</h2>
+      <p>The pill is carved around both circles. Numbers are circles inset by the padding; hover gives them a neutral backing, the current page is solid accent. A disabled step goes flat and dim. Under 480px the numbers give way to "Page 3 of 12".</p>
+    </header>
+
+    <span class="docs-label">First, middle and last page</span>
+    <div class="docs-col">
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="1" data-pages="12" data-href="#pager"></nav>
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="6" data-pages="12" data-href="#pager"></nav>
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="12" data-pages="12" data-href="#pager"></nav>
+    </div>
+
+    <span class="docs-label">Few pages · three-digit pages · small · compact</span>
+    <div class="docs-col">
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="2" data-pages="4" data-href="#pager"></nav>
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="118" data-pages="240" data-href="#pager"></nav>
+      <nav class="f5-pager f5-pager--sm" aria-label="Pagination" data-f5-pager data-page="3" data-pages="9" data-href="#pager"></nav>
+      <nav class="f5-pager f5-pager--compact" aria-label="Pagination" data-f5-pager data-page="3" data-pages="12" data-href="#pager"></nav>
+    </div>
+
+    <span class="docs-label">Live (buttons, fires f5:page)</span>
+    <div class="docs-demo">
+      <nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="4" data-pages="20" id="live-pager"></nav>
+      <span class="f5-caption" id="live-out">Showing results 31–40</span>
+    </div>
+
+    <pre class="docs-code"><code>&lt;!-- built by framework5/navigation.js --&gt;
+&lt;nav class="f5-pager" aria-label="Pagination" data-f5-pager data-page="6" data-pages="12" data-href="?page={n}"&gt;&lt;/nav&gt;
+
+&lt;!-- or by hand --&gt;
+&lt;nav class="f5-pager" aria-label="Pagination"&gt;
+  &lt;a class="f5-pager__step" href="?page=5" rel="prev" aria-label="Previous page"&gt;&lt;span class="f5-icon"&gt;chevron_left&lt;/span&gt;&lt;/a&gt;
+  &lt;ol class="f5-pager__pages"&gt;
+    &lt;li&gt;&lt;a class="f5-pager__page" href="?page=1"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="f5-pager__gap" aria-hidden="true"&gt;…&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="f5-pager__page" href="?page=6" aria-current="page"&gt;6&lt;/a&gt;&lt;/li&gt;
+    …
+  &lt;/ol&gt;
+  &lt;span class="f5-pager__status"&gt;Page &lt;strong&gt;6&lt;/strong&gt; of 12&lt;/span&gt;
+  &lt;a class="f5-pager__step" href="?page=7" rel="next" aria-label="Next page"&gt;&lt;span class="f5-icon"&gt;chevron_right&lt;/span&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+  </section>
+
+</div>
+<script>
+  document.getElementById('live-pager').addEventListener('f5:page', e => {
+    const p = e.detail.page;
+    document.getElementById('live-out').textContent = `Showing results ${(p - 1) * 10 + 1}–${p * 10}`;
+  });
+</script>
+<script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/navigation.js" defer></script>
+</body>
+</html>
