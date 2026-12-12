@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Charts · Framework5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero p { max-width: 62ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); }
+    .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-code { margin: 20px 0 0; padding: 18px 20px; overflow-x: auto; border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--f5-text-2); }
+    .dash { display: flex; flex-direction: column; gap: var(--f5-space-5); }
+    .tile__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tile .f5-spark { margin-top: var(--f5-space-4); }
+    .span-2 { grid-column: span 2; }
+    .body-col { display: flex; flex-direction: column; gap: var(--f5-space-4); }
+    .row-main { align-items: stretch; }
+    .acct { display: flex; align-items: center; gap: 12px; }
+    @media (max-width: 1024px) { .row-main { --f5-cols: 1; } .row-main > .span-2 { grid-column: auto; } }
+    @media (max-width: 640px) { .span-2 { grid-column: auto; } }
+  </style>
+</head>
+<body class="f5-page" data-f5-bg="orbits">
+<div class="f5-container">
+
+  <header class="docs-hero">
+    <p class="f5-eyebrow">Framework5 · Data</p>
+    <h1 class="f5-display">Charts</h1>
+    <p class="f5-lead f5-muted">Line, area, columns, donut, concentric rings, sparklines, bar lists and meters. One series wears the page accent; everything else is a neutral grey ramp. Columns are progress tracks standing up, rings are the same track bent into a circle, and the hover tooltip is the framework tooltip.</p>
+  </header>
+
+  <!-- ================================================================ IN CONTEXT -->
+  <section class="docs-section" id="in-context">
+    <header>
+      <p class="f5-eyebrow">01</p>
+      <h2 class="f5-h2">In a dashboard</h2>
+      <p>Every chart sits in a widget body and fills its width. Hover or focus a chart and use the arrow keys to read values.</p>
+    </header>
+
+    <div class="dash">
+      <section class="f5-grid f5-grid--4" aria-label="Key numbers">
+        <section class="f5-widget tile"><div class="f5-widget__body">
+          <div class="f5-stat"><span class="f5-stat__label">Revenue</span><span class="f5-stat__value">$67.2k</span><span class="f5-stat__delta f5-stat__delta--up">+12.4%</span></div>
+          <svg class="f5-spark f5-spark--accent f5-spark--area" data-f5-spark="6,8,7,11,10,14,13,17,16,21,22,27" aria-label="Revenue trend, rising"></svg>
+        </div></section>
+        <section class="f5-widget tile"><div class="f5-widget__body">
+          <div class="f5-stat"><span class="f5-stat__label">Active users</span><span class="f5-stat__value">8,214</span><span class="f5-stat__delta f5-stat__delta--up">+3.1%</span></div>
+          <svg class="f5-spark" data-f5-spark="7.1,7.2,7.0,7.3,7.4,7.3,7.6,7.7,7.6,7.9,8.0,8.2"></svg>
+        </div></section>
+        <section class="f5-widget tile"><div class="f5-widget__body">
+          <div class="f5-stat"><span class="f5-stat__label">Churn</span><span class="f5-stat__value">2.4%</span><span class="f5-stat__delta f5-stat__delta--down">+0.3 pts</span></div>
+          <svg class="f5-spark" data-f5-spark="2,3,2.5,2.8,3.4,3,3.6,3.2,3.9,3.7,4.1,4.4"></svg>
+        </div></section>
+        <section class="f5-widget tile"><div class="f5-widget__body">
+          <div class="f5-stat"><span class="f5-stat__label">Avg. reply</span><span class="f5-stat__value">1 h 52</span><span class="f5-stat__delta">flat</span></div>
+          <svg class="f5-spark" data-f5-spark="112,115,110,113,117,112,111,114,113,115,111,112"></svg>
+        </div></section>
+      </section>
+
+      <div class="f5-grid f5-grid--3 row-main">
+        <section class="f5-widget span-2" aria-labelledby="rev-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="rev-title">Monthly revenue <span class="f5-widget__subtitle">January to December 2026</span></h3>
+            <div class="f5-widget__actions">
+              <fieldset class="f5-segmented f5-segmented--sm" aria-label="Chart range">
+                <label class="f5-segmented__item"><input type="radio" name="rr" checked>12 m</label>
+                <label class="f5-segmented__item"><input type="radio" name="rr">6 m</label>
+              </fieldset>
+            </div>
+          </header>
+          <div class="f5-widget__body body-col">
+            <figure class="f5-chart f5-chart--fill" aria-label="Line chart. Subscription revenue grew from $18k in January to $44.2k in December 2026, ahead of 2025's $29k. Services grew from $12k to $23k."
+              data-f5-chart='{"type":"line","labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+                "format":{"prefix":"$","suffix":"k"},"min":0,
+                "series":[
+                  {"name":"Subscriptions","area":true,"values":[18,21,20,24,27,26,30,33,31,36,40,44.2]},
+                  {"name":"Services","values":[12,13,15,14,16,18,17,19,20,19,22,23]},
+                  {"name":"Subscriptions, 2025","dash":true,"values":[14,15,16,17,18,20,21,22,24,26,27,29]}]}'>
+              <div class="f5-chart__head">
+                <div class="f5-stat f5-stat--sm"><span class="f5-stat__label">Subscriptions, December</span><span class="f5-stat__value">$44.2k</span></div>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <section class="f5-widget" aria-labelledby="plan-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="plan-title">Revenue by plan <span class="f5-widget__subtitle">December</span></h3>
+          </header>
+          <div class="f5-widget__body">
+            <figure class="f5-chart f5-chart--stack" style="--f5-chart-h: 220px" aria-label="Donut chart of December revenue by plan: Business $31.4k, Enterprise $22.6k, Team $9.8k, Other $3.4k."
+              data-f5-chart='{"type":"donut","format":{"prefix":"$","suffix":"k"},"series":[
+                {"name":"Business","value":31.4,"highlight":true},{"name":"Enterprise","value":22.6},{"name":"Team","value":9.8},{"name":"Other","value":3.4}]}'></figure>
+          </div>
+        </section>
+      </div>
+
+      <div class="f5-grid f5-grid--3">
+        <section class="f5-widget" aria-labelledby="sign-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="sign-title">Sign-ups <span class="f5-widget__subtitle">This week · today in the accent</span></h3>
+          </header>
+          <div class="f5-widget__body body-col">
+            <figure class="f5-chart f5-chart--fill" style="--f5-chart-h: 200px" aria-label="Column chart of daily sign-ups this week. Monday 42, Tuesday 58, Wednesday 51, Thursday 66, Friday 74 (today)."
+              data-f5-chart='{"type":"bar","labels":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"highlight":4,
+                "series":[{"name":"Sign-ups","values":[42,58,51,66,74,0,0]}]}'></figure>
+          </div>
+        </section>
+
+        <section class="f5-widget" aria-labelledby="goal-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="goal-title">Q4 goals <span class="f5-widget__subtitle">20 days left</span></h3>
+          </header>
+          <div class="f5-widget__body">
+            <figure class="f5-chart f5-chart--stack" style="--f5-chart-h: 200px" aria-label="Concentric rings showing Q4 goals: New MRR 85% of target, new customers 71%, first reply under 2 hours 64% against 90%."
+              data-f5-chart='{"type":"rings","center":{"value":"2 / 3","label":"on track"},"series":[
+                {"name":"New MRR","value":38.4,"max":45,"display":"$38.4k / $45k"},
+                {"name":"New customers","value":212,"max":300},
+                {"name":"Reply &lt; 2 h","value":64,"max":100,"display":"64% / 90%"}]}'></figure>
+          </div>
+        </section>
+
+        <section class="f5-widget" aria-labelledby="src-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="src-title">Top sources <span class="f5-widget__subtitle">Visits, last 30 days</span></h3>
+          </header>
+          <div class="f5-widget__body">
+            <ol class="f5-barlist">
+              <li class="f5-barlist__item f5-tone-accent" style="--value:100%"><span class="f5-barlist__label"><span class="f5-icon" aria-hidden="true">search</span>Search</span><span class="f5-barlist__value">12,480<small>41%</small></span><span class="f5-barlist__track"><span class="f5-barlist__fill"></span></span></li>
+              <li class="f5-barlist__item" style="--value:62%"><span class="f5-barlist__label"><span class="f5-icon" aria-hidden="true">link</span>Direct</span><span class="f5-barlist__value">7,730<small>25%</small></span><span class="f5-barlist__track"><span class="f5-barlist__fill"></span></span></li>
+              <li class="f5-barlist__item" style="--value:38%"><span class="f5-barlist__label"><span class="f5-icon" aria-hidden="true">group</span>Referral</span><span class="f5-barlist__value">4,710<small>15%</small></span><span class="f5-barlist__track"><span class="f5-barlist__fill"></span></span></li>
+              <li class="f5-barlist__item" style="--value:24%"><span class="f5-barlist__label"><span class="f5-icon" aria-hidden="true">mail</span>Newsletter</span><span class="f5-barlist__value">2,950<small>10%</small></span><span class="f5-barlist__track"><span class="f5-barlist__fill"></span></span></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <div class="f5-grid f5-grid--3 row-main">
+        <section class="f5-widget" aria-labelledby="mix-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="mix-title">New MRR mix <span class="f5-widget__subtitle">Stacked columns, last 6 months</span></h3>
+          </header>
+          <div class="f5-widget__body">
+            <figure class="f5-chart" style="--f5-chart-h: 260px" aria-label="Stacked columns of new MRR by source, July to December. Expansion grew from $3k to $7.5k; new business from $5k to $8k."
+              data-f5-chart='{"type":"bar","labels":["Jul","Aug","Sep","Oct","Nov","Dec"],"format":{"prefix":"$","suffix":"k"},
+                "series":[{"name":"New business","values":[5,5.5,6,6.2,7.4,8]},{"name":"Expansion","values":[3,3.4,4.2,5,6.1,7.5],"highlight":true},{"name":"Reactivated","values":[1,0.8,1.2,1,1.4,1.6]}]}'></figure>
+          </div>
+        </section>
+
+        <section class="f5-widget span-2" aria-labelledby="acct-title">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title" id="acct-title">Top accounts <span class="f5-widget__subtitle">Trend and seat usage beside the numbers</span></h3>
+          </header>
+          <div class="f5-widget__body">
+            <div class="f5-table-wrap">
+              <table class="f5-table f5-table--hover">
+                <thead><tr><th scope="col">Account</th><th scope="col">Trend, 12 m</th><th scope="col">Seat usage</th><th scope="col" class="f5-table__num">MRR</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="acct"><span class="f5-avatar f5-avatar--sm">NW</span>Northwind Traders</span></td><td><svg class="f5-spark" data-f5-spark="5,6,6,7,7,8,8,8,9,9,9.4,9.6"></svg></td><td><span class="f5-meter" style="--value:92%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>92%</span></td><td class="f5-table__num">$9,600</td></tr>
+                  <tr><td><span class="acct"><span class="f5-avatar f5-avatar--sm">CO</span>Contoso</span></td><td><svg class="f5-spark" data-f5-spark="3,3.2,3.4,3.1,3.9,4.1,4.4,4.6,4.5,5,5.2,5.3"></svg></td><td><span class="f5-meter" style="--value:74%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>74%</span></td><td class="f5-table__num">$5,310</td></tr>
+                  <tr><td><span class="acct"><span class="f5-avatar f5-avatar--sm">LI</span>Litware</span></td><td><svg class="f5-spark" data-f5-spark="4.6,4.6,4.5,4.6,4.4,4.5,4.4,4.3,4.4,4.3,4.3,4.3"></svg></td><td><span class="f5-meter" style="--value:51%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>51%</span></td><td class="f5-table__num">$4,320</td></tr>
+                  <tr><td><span class="acct"><span class="f5-avatar f5-avatar--sm">FA</span>Fabrikam</span></td><td><svg class="f5-spark f5-spark--down" data-f5-spark="4.2,4.1,4,3.9,3.9,3.7,3.6,3.5,3.4,3.3,3.3,3.2" aria-label="Falling"></svg></td><td><span class="f5-meter" style="--value:38%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>38%</span></td><td class="f5-table__num">$3,240</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ LINE -->
+  <section class="docs-section" id="line">
+    <header>
+      <p class="f5-eyebrow">02</p>
+      <h2 class="f5-h2">Line and area</h2>
+      <p>Monotone curves (smooth, never overshooting the data). The highlighted series is a 2.5px accent line with an opaque fade into the body colour; the rest are 2px greys, dashed for comparisons. Hover shows a dashed guide, a dot ringed in the body colour, and the tooltip.</p>
+    </header>
+    <section class="f5-widget"><div class="f5-widget__body">
+      <figure class="f5-chart" aria-label="Line chart of weekly active users over 10 weeks, rising from 5.1k to 8.2k."
+        data-f5-chart='{"type":"line","labels":["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10"],"series":[{"name":"Active users","area":true,"values":[5100,5400,5300,6000,6400,6200,7000,7300,7800,8214]}]}'></figure>
+    </div></section>
+<pre class="docs-code">&lt;figure class="f5-chart" aria-label="One-sentence summary"
+  data-f5-chart='{"type":"line","labels":["W1","W2",…],
+    "series":[{"name":"Active users","area":true,"values":[5100,5400,…]},
+              {"name":"Last quarter","dash":true,"values":[…]}]}'&gt;&lt;/figure&gt;</pre>
+  </section>
+
+  <!-- ================================================================ COLUMNS -->
+  <section class="docs-section" id="columns">
+    <header>
+      <p class="f5-eyebrow">03</p>
+      <h2 class="f5-h2">Columns</h2>
+      <p>Default columns are progress tracks standing up: a pill track, a fill pill inset by p (concentric), and a fill never shorter than it is wide. <code>"highlight"</code> puts one category in the accent. Several series stack as separate pills with a p gap. For dense data on a grid, use <code>"tracks": false</code> (grouped bars, rounded tops).</p>
+    </header>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Tracks <span class="f5-widget__subtitle">12 categories, December highlighted</span></h3></header>
+        <div class="f5-widget__body body-col">
+          <figure class="f5-chart f5-chart--fill" style="--f5-chart-h: 220px" aria-label="Orders per month, peaking at 1,940 in December."
+            data-f5-chart='{"type":"bar","highlight":11,"labels":["J","F","M","A","M","J","J","A","S","O","N","D"],"series":[{"name":"Orders","values":[820,940,1010,980,1120,1260,1190,1300,1420,1510,1680,1940]}]}'></figure>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Grouped on a grid <span class="f5-widget__subtitle">"tracks": false</span></h3></header>
+        <div class="f5-widget__body">
+          <figure class="f5-chart" style="--f5-chart-h: 220px" aria-label="Grouped bars comparing tickets opened and closed per quarter."
+            data-f5-chart='{"type":"bar","tracks":false,"labels":["Q1","Q2","Q3","Q4"],"series":[{"name":"Closed","values":[410,520,610,690]},{"name":"Opened","values":[460,540,590,640]}]}'></figure>
+        </div>
+      </section>
+    </div>
+<pre class="docs-code">{"type":"bar","labels":[…],"highlight":11,"series":[{"name":"Orders","values":[…]}]}
+{"type":"bar","labels":[…],"series":[{"name":"New"},{"name":"Expansion","highlight":true},…]}   stacked
+{"type":"bar","tracks":false,"labels":[…],"series":[…]}                                          grouped</pre>
+  </section>
+
+  <!-- ================================================================ ROUND -->
+  <section class="docs-section" id="round">
+    <header>
+      <p class="f5-eyebrow">04</p>
+      <h2 class="f5-h2">Donut and rings</h2>
+      <p>Donut segments are round-capped pills with a clear gap between them; hovering one thickens it and puts its value in the centre. Rings are concentric progress tracks (one per goal) with the same gap between every ring. Keep a donut to four segments plus "Other". The legend is a row list with value and share.</p>
+    </header>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget"><div class="f5-widget__body">
+        <figure class="f5-chart" style="--f5-chart-h: 200px" aria-label="Storage used by type: Video 412 GB, Images 188 GB, Documents 64 GB."
+          data-f5-chart='{"type":"donut","format":{"suffix":" GB"},"center":{"value":"664 GB","label":"of 1 TB"},"series":[{"name":"Video","value":412,"highlight":true},{"name":"Images","value":188},{"name":"Documents","value":64}]}'></figure>
+      </div></section>
+      <section class="f5-widget"><div class="f5-widget__body">
+        <figure class="f5-chart" style="--f5-chart-h: 200px" aria-label="Onboarding progress: 7 of 10 steps done."
+          data-f5-chart='{"type":"rings","series":[{"name":"Onboarding","value":7,"max":10,"display":"7 of 10 steps"}]}'></figure>
+      </div></section>
+    </div>
+  </section>
+
+  <!-- ================================================================ SMALL -->
+  <section class="docs-section" id="small">
+    <header>
+      <p class="f5-eyebrow">05</p>
+      <h2 class="f5-h2">Sparklines, bar lists, meters, legends</h2>
+      <p>Small charts need no axes. A sparkline is a 2px grey trend with a dot on the latest value; <code>--accent</code> for the one tile that matters, <code>--up</code> / <code>--down</code> when the trend itself is the message. Bar lists and meters are CSS only and reuse the progress track.</p>
+    </header>
+    <div class="f5-grid f5-grid--3">
+      <section class="f5-widget"><header class="f5-widget__head"><h3 class="f5-widget__title">Sparklines</h3></header><div class="f5-widget__body f5-stack f5-gap-4">
+        <svg class="f5-spark" data-f5-spark="4,5,5,7,6,8,9,8,10,12"></svg>
+        <svg class="f5-spark f5-spark--accent f5-spark--area" data-f5-spark="4,5,5,7,6,8,9,8,10,12"></svg>
+        <svg class="f5-spark f5-spark--down" data-f5-spark="12,11,11,9,10,8,7,7,6,5"></svg>
+      </div></section>
+      <section class="f5-widget"><header class="f5-widget__head"><h3 class="f5-widget__title">Meters</h3></header><div class="f5-widget__body f5-stack f5-gap-4">
+        <span class="f5-meter" style="--value:92%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>92% of seats</span>
+        <span class="f5-meter" style="--value:38%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>38% of seats</span>
+        <span class="f5-meter f5-tone-accent" style="--value:64%"><span class="f5-meter__track"><span class="f5-meter__fill"></span></span>64%, the one that matters</span>
+      </div></section>
+      <section class="f5-widget"><header class="f5-widget__head"><h3 class="f5-widget__title">Legend keys</h3></header><div class="f5-widget__body">
+        <ul class="f5-legend" style="flex-direction:column;gap:14px">
+          <li class="f5-legend__item f5-tone-accent"><i class="f5-legend__key f5-legend__key--line"></i>Line, highlighted</li>
+          <li class="f5-legend__item f5-tone-1"><i class="f5-legend__key f5-legend__key--line"></i>Line, neutral</li>
+          <li class="f5-legend__item f5-tone-2"><i class="f5-legend__key f5-legend__key--dash"></i>Dashed comparison</li>
+          <li class="f5-legend__item f5-tone-3"><i class="f5-legend__key"></i>Bar or segment</li>
+        </ul>
+      </div></section>
+    </div>
+<pre class="docs-code">&lt;svg class="f5-spark f5-spark--accent f5-spark--area" data-f5-spark="3,5,4,8,7,9"&gt;&lt;/svg&gt;
+
+&lt;li class="f5-barlist__item f5-tone-accent" style="--value:62%"&gt;
+  &lt;span class="f5-barlist__label"&gt;Direct&lt;/span&gt;&lt;span class="f5-barlist__value"&gt;7,730&lt;/span&gt;
+  &lt;span class="f5-barlist__track"&gt;&lt;span class="f5-barlist__fill"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+
+&lt;span class="f5-meter" style="--value:74%"&gt;&lt;span class="f5-meter__track"&gt;&lt;span class="f5-meter__fill"&gt;&lt;/span&gt;&lt;/span&gt;74%&lt;/span&gt;
+
+&lt;ul class="f5-legend"&gt;&lt;li class="f5-legend__item f5-tone-accent"&gt;&lt;i class="f5-legend__key f5-legend__key--line"&gt;&lt;/i&gt;Subscriptions&lt;/li&gt;&lt;/ul&gt;</pre>
+  </section>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="components.html"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="#in-context" aria-current="page"><span class="f5-navbar__label">Charts</span><span class="f5-icon" aria-hidden="true">monitoring</span></a>
+  <a class="f5-navbar__item" href="foundations.html"><span class="f5-navbar__label">Foundations</span><span class="f5-icon" aria-hidden="true">palette</span></a>
+</nav>
+
+<script src="../framework5/framework5.js"></script>
+<script src="../framework5/charts.js"></script>
+</body>
+</html>

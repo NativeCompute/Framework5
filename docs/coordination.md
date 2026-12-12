@@ -113,3 +113,6 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+
+## Charts agent
+- [charts] 2026-12-12 framework5/charts.css + charts.js, docs/charts.html. Columns reuse the progress track (track pill, fill inset by p, fill min height = its width); rings are that track bent into circles with one gap between rings; donut = round-capped pills with empty gaps (no track when 2+ segments). One accent per chart (series `highlight`, or category `highlight` for single-series bars); neutrals from `--f5-chart-n1..n3`. Area fills and halos are colour mixed into `--f5-chart-bg` (opaque), never alpha. Tooltip copies `.f5-tooltip`. SVG is redrawn at pixel size on resize so 1px grid lines and circles stay crisp. Table helpers: `.f5-spark` (88x24 in tables) and `.f5-meter`.
