@@ -113,3 +113,8 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - Round 14: loading overlay (.f5-loading / .f5-loader), melted circle + pill backing via clip-path shape().
 - Round 15: error states (.f5-error--warning triangle / --critical circle X), melted into a message pill; tools/build-errors.py.
 - Round 16: error-state component renamed .f5-error -> .f5-errorstate so the form field error (.f5-error) works again; emblems use the page accent.
+
+## Behaviour (events + toasts)
+- [behaviour] 2026-12-12 framework5/events.js (load first) adds window.F5: on/off/once/emit/announce/reducedMotion/ready + getters for F5Menu, F5Forms, F5Table, F5Overlay, F5Pager, F5Charts, F5Navbar. All component events are `f5:<name>`; open/close is shared (`f5:open`/`f5:close` + detail.component); `f5:select` covers menus, selects and dates. A bridge renames the older `f5-*` events and derives lifecycle + `f5:navbar-state` so PRs 3/4/5/7 work unchanged. Per-PR migration table in SPEC.md ("Behaviour").
+- [behaviour] framework5/toast.js: F5.toast / F5.notify (stacking newest-nearest-navbar, max 3 + queue, auto-dismiss with pause, one action, id de-dupe, promise, data-f5-toast). toast.css: warning tone + busy icon. Demo docs/behaviour.html.
+- [behaviour] Mockups not touched (to avoid conflicts with PRs 4/5 that edit settings/dashboard). Their inline toast code can switch to F5.toast after merge.

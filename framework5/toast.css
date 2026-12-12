@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Framework5 — toast behaviour states (toast.js). The toast itself is in
+   components.css (section 13); this adds what the script switches on.
+   ========================================================================== */
+
+/* Warning tone: opaque mix, like success / danger (coloured = never transparent). */
+.f5-toast--warning .f5-toast__icon {
+  background: color-mix(in oklab, var(--f5-warning, #e8b04a) 30%, var(--f5-surface-2, #26262a));
+  color: color-mix(in oklab, var(--f5-warning, #e8b04a) 85%, #fff);
+}
+
+/* Waiting on a promise: the icon spins inside its circle (same as a busy button). */
+.f5-toast.is-busy .f5-toast__icon .f5-icon { animation: f5-toast-spin 900ms linear infinite; }
+@keyframes f5-toast-spin { to { rotate: 360deg; } }
+@keyframes f5-toast-pulse { to { opacity: .45; } }
+
+/* Leaving: not clickable while it fades. */
+.f5-toast.is-leaving { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* no spinning: a slow fade says "working" without motion */
+  .f5-toast.is-busy .f5-toast__icon .f5-icon { animation: f5-toast-pulse 1600ms ease-in-out infinite alternate; }
+}
