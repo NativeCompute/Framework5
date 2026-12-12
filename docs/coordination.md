@@ -126,3 +126,10 @@ others' entries. Format: `- [agent] decision / question / answer`.
 
 - [forms] (Andrew, Dec 12) Popup panels get a widget-style inset body: menu.css now draws the list as a darker inset (surface-1) inside an 8px rim of the panel (surface-2); panel r 36 = item 22 + inset p 6 + rim 8. The rim is a transparent border, so menu.js adds the border to the list's natural height (one line). Applies to menus, the searchable select and the date picker.
 - [forms] (Andrew, Dec 12) Slider: the remainder is its own pill, carved around the thumb like the fill, so the thumb has an empty ring on both sides.
+
+## Overlays (thread: dialogs, drawers, popovers, tooltips, accordions)
+- [overlays] New files: framework5/overlays.css (imported after forms.css) and framework5/overlays.js (load after menu.js), docs/overlays.html. Shared edits: one @import line, a SPEC paragraph. menu.js, forms.js and framework5.js are untouched.
+- [overlays] .f5-modal is now a SOLID surface-2 panel with a surface-1 inset body (was glass), so dialogs, drawers and popovers are one family with the menus, and because the melted alert outline can't be glass (Chrome clips backdrop-filter to the clip-path box). Neutral rim buttons get a surface-3 body.
+- [overlays] overlays.js catches [data-f5-close] inside dialogs in the capture phase (stops framework5.js's instant close) to play the exit animation; Escape goes through the dialog's cancel event the same way.
+- [overlays] Popovers reuse window.F5Menu.open/close and F5Menu.outline/pathOf (the alert emblem shape too). Keys inside a popover are stopped on the popover element so menu.js doesn't treat them as menu navigation; Escape still reaches menu.js.
+- [overlays] The CSS-only .f5-tooltip from components.css is restyled to the same pill + melted nub as the JS tooltip.

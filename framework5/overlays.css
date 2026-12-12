@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Framework5 — overlays.css
+   Dialogs, alert dialogs, drawers (side sheets), popovers, tooltips and
+   accordions. Imported from framework5.css after forms.css. The behaviour
+   (exit animations, backdrop dismiss, the alert's melted emblem, popovers,
+   floating tooltips, animated accordions) is in overlays.js; every part
+   still works without it.
+
+   One family with the menus (menu.css):
+   - panels are SOLID surface-2 with a 1px hairline, and hold a darker
+     surface-1 inset body inside an 8px rim (POPUP INSET);
+   - corners are concentric: dialog / drawer 32 → inset 24 → 48px pills at
+     the 8px rim (r 24); popover 36 → inset 28 → 44px pills at 6px (r 22);
+   - anything that grows out of something (popover from its trigger, alert
+     emblem from the dialog, tooltip nub from the tooltip) is MELTED: one
+     outline, concave fillets, no seams.
+   ========================================================================== */
+
+:root {
+  --f5-ov-panel: var(--f5-surface-2, #26262a);
+  --f5-ov-inset: var(--f5-surface-1, #1a1a1d);
+  --f5-ov-line: color-mix(in oklab, #fff 10%, var(--f5-surface-2, #26262a));
+  --f5-ov-inset-shadow: inset 0 1px 0 rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25);
+  --f5-ov-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 4px 14px rgba(0,0,0,.35);
+  --f5-ov-btn: var(--f5-surface-3, #333338);   /* a neutral pill sitting on the panel rim */
+}
+
+/* page behind an open dialog or drawer does not scroll */
+html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* ==========================================================================
+   1. Dialog (.f5-modal, from components.css) — solid panel + inset body
+   ========================================================================== */
+.f5-modal {
+  background: var(--f5-ov-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--f5-ov-line), var(--f5-ov-shadow);
+}
+.f5-modal__body {
+  background: var(--f5-ov-inset);
+  box-shadow: var(--f5-ov-inset-shadow);
+}
+.f5-modal__body--plain { background: transparent; box-shadow: none; }
+/* neutral pills on the rim are one step lighter than the panel, so they read as buttons */
+:is(.f5-modal, .f5-drawer) :is(.f5-modal__foot, .f5-drawer__foot) > .f5-btn:not(.f5-btn--primary):not(.f5-btn--danger):not(.f5-btn--ghost) {
+  --body: var(--f5-ov-btn);
+  --circle: color-mix(in oklab, var(--f5-surface-4, #404046) 80%, #fff);
+}
+.f5-modal::backdrop, .f5-drawer::backdrop {
+  background: var(--f5-scrim, rgba(6,6,8,.62));
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.f5-modal--sheet::before { background: color-mix(in oklab, #fff 22%, var(--f5-ov-panel)); }
+
+/* exit: overlays.js adds .is-closing, waits for the animation, then closes */
+.f5-modal.is-closing { animation: f5-ov-modal-out var(--f5-dur, 200ms) var(--f5-ease, ease) forwards; }
+.f5-modal.is-closing::backdrop, .f5-drawer.is-closing::backdrop { animation: f5-ov-fade-out var(--f5-dur, 200ms) linear forwards; }
+@keyframes f5-ov-modal-out { to { opacity: 0; translate: 0 12px; scale: .98; } }
+@keyframes f5-ov-fade-out { to { opacity: 0; } }
+
+/* A carved button stretched wider than its content (equal-width footers,
+   phone sheets) keeps its icon circle at the start, where the carve is; the
+   label centres in the rest. */
+:is(.f5-modal--alert .f5-modal__foot, .f5-popover__actions--block) > .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) { justify-content: flex-start; }
+:is(.f5-modal--alert .f5-modal__foot, .f5-popover__actions--block) > .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__label { flex: 1; text-align: center; }
+
+/* ==========================================================================
+   2. Alert dialog — an emblem circle melted into the top of the panel
+   <dialog class="f5-modal f5-modal--alert f5-modal--danger" role="alertdialog">
+     <div class="f5-modal__emblem"><span class="f5-icon">delete</span></div>
+     <div class="f5-modal__head">…</div> <div class="f5-modal__body">…</div>
+     <div class="f5-modal__foot">…</div>
+   </dialog>
+   The bump is the emblem's backing (88), its coloured circle (72) sits in it
+   at the 8px rim. overlays.js draws bump + panel as one outline with 12px
+   concave fillets (F5Menu.outline). Without JS the bump is a plain disc on
+   the panel: same colour, so it still reads as one piece.
+   ========================================================================== */
+.f5-modal--alert {
+  --f5-emblem: 88px;
+  --f5-emblem-rim: 8px;
+  --f5-emblem-drop: 32px;         /* how far the bump reaches into the panel (bump r − fillet: the fillet meets the bump at its widest) */
+  --tone: var(--f5-accent, #ff6b1a);
+  --tone-ink: var(--f5-on-accent, #111113);
+  width: min(440px, calc(100vw - 32px));
+  padding-top: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  text-align: center;
+  filter: drop-shadow(0 26px 40px rgba(0,0,0,.55)) drop-shadow(0 3px 8px rgba(0,0,0,.35));
+}
+.f5-modal--alert::before, .f5-modal--alert::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.f5-modal--alert::before {
+  z-index: -1;
+  inset: calc(var(--f5-emblem) - var(--f5-emblem-drop)) 0 0;
+  border-radius: var(--f5-r);
+  background: var(--f5-ov-panel);
+  box-shadow: inset 0 0 0 1px var(--f5-ov-line);
+}
+.f5-modal--alert.has-shape::before { inset: 0; border-radius: 0; box-shadow: none; clip-path: var(--f5-ov-shape); }
+.f5-modal--alert.has-shape::after { inset: 0; z-index: 3; background: var(--f5-ov-line); clip-path: var(--f5-ov-line-shape); }
+.f5-modal--danger  { --tone: color-mix(in oklab, var(--f5-danger, #ff6369) 78%, var(--f5-surface-2, #26262a)); --tone-ink: #fff; }
+.f5-modal--warning { --tone: var(--f5-warning, #e8b04a); --tone-ink: #1a1305; }
+.f5-modal--success { --tone: var(--f5-success, #4cc38a); --tone-ink: #06140d; }
+
+.f5-modal__emblem {
+  position: relative;
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--f5-emblem);
+  height: var(--f5-emblem);
+  margin-bottom: calc(var(--f5-p) * -1);   /* the head starts right under the bump */
+  border-radius: 50%;
+  background: var(--f5-ov-panel);           /* the bump, for the no-JS look */
+}
+.has-shape > .f5-modal__emblem { background: none; }
+.f5-modal__emblem::before {               /* the coloured circle, concentric in the bump */
+  content: "";
+  position: absolute;
+  inset: var(--f5-emblem-rim);
+  border-radius: 50%;
+  background: var(--tone);
+  -webkit-mask: var(--f5-round-mask, none);
+          mask: var(--f5-round-mask, none);
+}
+.f5-modal__emblem .f5-icon { position: relative; --f5-icon-size: 36px; --f5-icon-fill: 1; color: var(--tone-ink); }
+.f5-modal--alert .f5-modal__head { flex-direction: column; align-items: center; padding: 14px 24px 6px; }
+.f5-modal--alert .f5-modal__desc { max-width: 34ch; margin-inline: auto; line-height: 1.45; }
+.f5-modal--alert .f5-modal__body { text-align: start; }
+.f5-modal--alert .f5-modal__foot { flex-wrap: nowrap; }
+.f5-modal--alert .f5-modal__foot > .f5-btn { flex: 1 1 0; min-width: 0; }
+.f5-modal--alert[open], .f5-modal--alert:popover-open { animation-name: f5-ov-alert-in; }
+@keyframes f5-ov-alert-in { from { opacity: 0; scale: .94; } }
+.f5-modal--alert.is-closing { animation-name: f5-ov-alert-out; }
+@keyframes f5-ov-alert-out { to { opacity: 0; scale: .96; } }
+
+/* type-to-confirm: the field says exactly what to type */
+.f5-confirm { display: flex; flex-direction: column; gap: 8px; }
+.f5-confirm__phrase { font-family: var(--f5-font-mono, monospace); font-size: .92em; color: var(--f5-text, #f4f4f5); padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2, #26262a); white-space: nowrap; }
+
+/* ==========================================================================
+   3. Drawer / side sheet
+   <dialog class="f5-drawer" aria-labelledby="…">
+     <header class="f5-drawer__head"><div><h2 class="f5-drawer__title">…</h2>
+       <p class="f5-drawer__desc">…</p></div> <button close (48, icon)></header>
+     <div class="f5-drawer__body">…</div>          (inset, scrolls)
+     <footer class="f5-drawer__foot">…</footer>   (48px pills at the rim)
+   </dialog>
+   Floats 12px off the viewport edges (like the navbar floats), full height,
+   slides in from the end side (--start: from the start side). On phones it
+   becomes a bottom sheet with a grabber you can drag down to dismiss.
+   ========================================================================== */
+.f5-drawer {
+  --f5-r: var(--f5-radius-xl, 32px);
+  --f5-p: 8px;
+  --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+  --f5-child-r: var(--f5-inner-r);
+  --f5-drawer-w: 440px;
+  --f5-drawer-edge: 12px;
+  position: fixed;
+  inset: var(--f5-drawer-edge) var(--f5-drawer-edge) var(--f5-drawer-edge) auto;
+  margin: 0;
+  width: min(var(--f5-drawer-w), calc(100vw - 2 * var(--f5-drawer-edge)));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  padding: var(--f5-p);
+  border: 0;
+  border-radius: var(--f5-r);
+  background: var(--f5-ov-panel);
+  box-shadow: inset 0 0 0 1px var(--f5-ov-line), var(--f5-ov-shadow);
+  color: var(--f5-text, #f4f4f5);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.f5-drawer:not([open]):not(:popover-open) { display: none; }
+.f5-drawer[open], .f5-drawer:popover-open { display: flex; flex-direction: column; gap: var(--f5-p); }
+.f5-drawer--start { inset: var(--f5-drawer-edge) auto var(--f5-drawer-edge) var(--f5-drawer-edge); }
+.f5-drawer--wide { --f5-drawer-w: 640px; }
+
+.f5-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--f5-widget-head-pt, 16px) 0 calc(var(--f5-widget-head-pb, 14px) - var(--f5-p)) 20px;
+}
+.f5-drawer__head > div { flex: 1; min-width: 0; }
+.f5-drawer__head > .f5-btn { flex: none; margin: calc(var(--f5-widget-head-pt, 16px) * -1) 0 0 auto; }   /* 48 circle at the 8px rim → r 24 = 32 − 8 */
+.f5-drawer__title { margin: 0; font-size: var(--f5-fs-xl, 28px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.f5-drawer__desc { margin: 6px 0 0; color: var(--f5-text-2, #a3a3ab); font-size: var(--f5-fs-sm, 16px); }
+.f5-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--f5-widget-body-p, 24px);
+  border-radius: var(--f5-inner-r);
+  background: var(--f5-ov-inset);
+  box-shadow: var(--f5-ov-inset-shadow);
+  --f5-child-r: max(calc(var(--f5-inner-r) - var(--f5-widget-body-p, 24px)), 0px);
+}
+.f5-drawer__body > :first-child { margin-top: 0; }
+.f5-drawer__body > :last-child { margin-bottom: 0; }
+.f5-drawer__body--flush { padding: 6px; --f5-child-r: max(calc(var(--f5-inner-r) - 6px), 0px); }
+.f5-drawer__foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--f5-space-2, 8px); }
+.f5-drawer__foot > .f5-drawer__spacer { margin-inline-end: auto; }
+/* a section heading inside the body, Numans like eyebrows */
+.f5-drawer__section { margin: 28px 0 12px; font-family: var(--f5-font-eyebrow, inherit); font-size: 12px; letter-spacing: var(--f5-tracking-wide, .14em); text-transform: uppercase; color: var(--f5-text-3, #8a8a94); }
+.f5-drawer__section:first-child { margin-top: 0; }
+
+/* grabber: only on the bottom-sheet form */
+.f5-drawer__grab { display: none; }
+
+.f5-drawer[open], .f5-drawer:popover-open { animation: f5-ov-drawer-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards; }
+.f5-drawer[open]::backdrop, .f5-drawer:popover-open::backdrop { animation: f5-fade-in var(--f5-dur, 200ms) linear both; }
+.f5-drawer.is-closing { animation: f5-ov-drawer-out var(--f5-dur, 200ms) var(--f5-ease-in-out, ease) forwards; }
+@keyframes f5-ov-drawer-in  { from { translate: calc(100% + var(--f5-drawer-edge)) 0; } }
+@keyframes f5-ov-drawer-out { to   { translate: calc(100% + var(--f5-drawer-edge)) 0; } }
+.f5-drawer--start[open], .f5-drawer--start:popover-open { animation-name: f5-ov-drawer-in-start; }
+.f5-drawer--start.is-closing { animation-name: f5-ov-drawer-out-start; }
+@keyframes f5-ov-drawer-in-start  { from { translate: calc(-100% - var(--f5-drawer-edge)) 0; } }
+@keyframes f5-ov-drawer-out-start { to   { translate: calc(-100% - var(--f5-drawer-edge)) 0; } }
+[dir="rtl"] .f5-drawer { inset: var(--f5-drawer-edge) auto var(--f5-drawer-edge) var(--f5-drawer-edge); }
+
+@media (max-width: 640px) {
+  .f5-drawer, .f5-drawer--start, [dir="rtl"] .f5-drawer {
+    --f5-drawer-edge: 8px;
+    inset: auto var(--f5-drawer-edge) var(--f5-drawer-edge);
+    width: auto;
+    max-height: calc(100dvh - 48px);
+    touch-action: none;
+  }
+  .f5-drawer__grab {
+    display: block;
+    flex: none;
+    align-self: stretch;
+    height: 20px;
+    margin: -4px 0 -12px;
+    cursor: grab;
+    position: relative;
+  }
+  .f5-drawer__grab::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 8px;
+    width: 40px; height: 5px; translate: -50% 0;
+    border-radius: 999px;
+    background: color-mix(in oklab, #fff 22%, var(--f5-ov-panel));
+  }
+  .f5-drawer__body { touch-action: pan-y; }
+  .f5-drawer[open], .f5-drawer:popover-open,
+  .f5-drawer--start[open], .f5-drawer--start:popover-open { animation-name: f5-ov-sheet-in; }
+  .f5-drawer.is-closing, .f5-drawer--start.is-closing { animation-name: f5-ov-sheet-out; }
+  .f5-drawer.is-dragging { animation: none; transition: none; }
+  .f5-drawer.is-settling { transition: translate var(--f5-dur, 200ms) var(--f5-ease, ease); }
+  .f5-drawer__foot > .f5-btn { flex: 1 1 auto; }
+  .f5-drawer__foot > .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) { justify-content: flex-start; }
+  .f5-drawer__foot > .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) > .f5-btn__label { flex: 1; text-align: center; }
+}
+@keyframes f5-ov-sheet-in  { from { translate: 0 calc(100% + 8px); } }
+@keyframes f5-ov-sheet-out { to   { translate: 0 calc(100% + 8px); } }
+
+/* ==========================================================================
+   4. Popover — a .f5-menu that holds content instead of items. It melts out
+   of its trigger exactly like a menu (menu.js draws it); overlays.js wires
+   the trigger, focus and keys.
+   <button class="f5-btn" aria-haspopup="dialog" aria-controls="share">Share</button>
+   <div class="f5-menu f5-popover" id="share" popover="manual" role="dialog" aria-labelledby="share-t">
+     <div class="f5-menu__list">
+       <div class="f5-popover__body"><h3 class="f5-popover__title" id="share-t">…</h3> <p class="f5-popover__text">…</p></div>
+       <div class="f5-popover__actions"><button class="f5-btn">…</button> …</div>
+     </div>
+   </div>
+   Radii are the menu's: panel 36, rim 8, inset 28, 44px action pills 6px
+   from the inset edge (r 22 = 28 − 6), concentric down to the pill.
+   ========================================================================== */
+.f5-popover { --f5-menu-min-w: 240px; --f5-popover-w: 300px; }
+.f5-popover .f5-menu__list { gap: 0; }
+.f5-popover__body {
+  box-sizing: border-box;
+  width: min(var(--f5-popover-w), calc(100vw - 16px - 2 * (var(--f5-menu-p, 8px) + var(--f5-menu-inset-p, 6px))));
+  padding: 14px 14px 12px;
+}
+.f5-popover--wide { --f5-popover-w: 380px; }
+.f5-popover__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.f5-popover__text { margin: 6px 0 0; color: var(--f5-text-2, #a3a3ab); font-size: var(--f5-fs-sm, 15px); line-height: 1.45; }
+.f5-popover__body > .f5-field, .f5-popover__body > .f5-popover__row { margin-top: 14px; }
+.f5-popover__row { display: flex; align-items: center; gap: 10px; }
+.f5-popover__row > .f5-input { flex: 1; min-width: 0; }
+.f5-popover__body .f5-input { height: 44px; border-radius: 22px; }
+.f5-popover__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+}
+.f5-popover__actions > .f5-btn { --h: 44px; --p: 4px; --pad-label: 18px; }
+.f5-popover__actions--block > .f5-btn { flex: 1 1 0; }
+/* a choice list inside a popover (filters): menu-item sized rows */
+.f5-popover__choices { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+.f5-popover__choice {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 0 6px 0 14px; margin-inline: -8px;
+  border-radius: 22px;
+  font-size: var(--f5-fs-sm, 15px); font-weight: 550;
+  cursor: pointer;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-popover__choice:hover { background: var(--f5-surface-2, #26262a); }
+
+/* ==========================================================================
+   5. Tooltip — a light pill with a melted nub
+   Two ways in:
+   - CSS only (components.css): .f5-tooltip-host > .f5-tooltip;
+   - floating (overlays.js): data-f5-tooltip="Copy link" (+ data-f5-shortcut="⌘C")
+     on any element. One shared tooltip in the top layer, never clipped by an
+     overflow, flips below when there's no room above, slides along the edge
+     to stay on screen while its nub keeps pointing at the trigger. 400ms
+     hover delay (none while another tooltip was just open), instant on
+     keyboard focus, Escape hides it, hovering the tooltip keeps it.
+   Height 32, r 16; a shortcut kbd sits 5px in: 22 high, r 11 = 16 − 5.
+   The nub joins the pill with concave fillets, like every melt.
+   ========================================================================== */
+:root {
+  --f5-tip-nub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M0 0H24V1C19.2 1 16.9 2.4 15 5.3Q12 9.9 9 5.3C7.1 2.4 4.8 1 0 1Z'/%3E%3C/svg%3E");
+}
+.f5-tooltip, .f5-tip {
+  --f5-tip-h: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--f5-tip-h);
+  padding: 0 14px;
+  border-radius: calc(var(--f5-tip-h) / 2);
+  font-family: var(--f5-font, inherit);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+.f5-tooltip::after, .f5-tip::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: var(--f5-nub-x, 50%);
+  width: 24px;
+  height: 9px;
+  translate: -50% 0;
+  rotate: none;
+  border-radius: 0;
+  background: inherit;
+  -webkit-mask: var(--f5-tip-nub) no-repeat 0 0 / 100% 100%;
+          mask: var(--f5-tip-nub) no-repeat 0 0 / 100% 100%;
+}
+.f5-tooltip--below::after, .f5-tip--below::after { top: auto; bottom: calc(100% - 1px); translate: -50% 0; scale: 1 -1; border-radius: 0; }
+.f5-tooltip kbd, .f5-tip kbd {
+  display: inline-grid;
+  place-items: center;
+  height: calc(var(--f5-tip-h) - 10px);
+  min-width: calc(var(--f5-tip-h) - 10px);
+  margin: 0 -9px 0 2px;          /* 5px from the pill's end: concentric */
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--f5-tooltip-text, #111113) 11%, var(--f5-tooltip-bg, #f4f4f5));
+  color: color-mix(in oklab, var(--f5-tooltip-text, #111113) 72%, var(--f5-tooltip-bg, #f4f4f5));
+  font: 600 12px/1 var(--f5-font-ui, inherit);
+}
+
+.f5-tip {
+  /* popover UA reset: it lives in the top layer */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  max-width: min(320px, calc(100vw - 16px));
+  background: var(--f5-tooltip-bg, #f4f4f5);
+  color: var(--f5-tooltip-text, #111113);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity var(--f5-dur-fast, 120ms) var(--f5-ease, ease), translate var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-tip > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.f5-tip--below { translate: 0 -4px; }
+.f5-tip.is-shown { opacity: 1; translate: 0 0; pointer-events: auto; }
+.f5-tip:not(:popover-open):not(.is-shown):not(.is-leaving) { display: none; }
+
+/* ==========================================================================
+   6. Accordion
+   <div class="f5-accordion">
+     <details class="f5-accordion__item" name="faq" open>
+       <summary class="f5-accordion__head">
+         <span class="f5-accordion__icon"><span class="f5-icon">bolt</span></span>   (optional)
+         <span class="f5-accordion__title">…<span class="f5-accordion__meta">…</span></span>
+         <span class="f5-accordion__chevron"><span class="f5-icon">expand_more</span></span>
+       </summary>
+       <div class="f5-accordion__body">…</div>
+     </details>
+   </div>
+   A widget-like shell (surface-1, r 36, gap 8) holding item rows. An item is
+   r 28 = 36 − 8; its 40px icon and chevron circles sit 8px in (r 20 = 28 − 8).
+   The open item lifts to surface-2 and its icon circle takes the solid accent
+   (the selected-state rule). name="" on the items makes them exclusive
+   (native); overlays.js animates the height either way.
+   --flush: no shell, for use inside a widget body.
+   ========================================================================== */
+.f5-accordion {
+  --f5-acc-r: 36px;
+  --f5-acc-p: 8px;
+  --f5-acc-item-r: calc(var(--f5-acc-r) - var(--f5-acc-p));   /* 28 */
+  --f5-acc-row: 56px;
+  --f5-acc-circle: calc(var(--f5-acc-row) - 2 * 8px);         /* 40 */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--f5-acc-p);
+  border-radius: var(--f5-acc-r);
+  background: var(--f5-surface-1, #1a1a1d);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+}
+.f5-accordion--flush { padding: 0; background: none; box-shadow: none; --f5-acc-item-r: var(--f5-child-r, 24px); }
+.f5-accordion__item {
+  border-radius: var(--f5-acc-item-r);
+  background: transparent;
+  transition: background var(--f5-dur, 200ms) var(--f5-ease, ease), box-shadow var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-accordion__item[open]:not(.is-closing) {
+  background: var(--f5-surface-2, #26262a);
+  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
+}
+.f5-accordion__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--f5-acc-row);
+  padding: 8px 8px 8px 20px;
+  box-sizing: border-box;
+  border-radius: var(--f5-acc-item-r);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--f5-fs-md, 18px);
+  font-weight: 650;
+  line-height: 1.25;
+  outline: none;
+  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+.f5-accordion__head::-webkit-details-marker { display: none; }
+.f5-accordion__head::marker { content: ""; }
+.f5-accordion__head:has(> .f5-accordion__icon) { padding-inline-start: 8px; }
+.f5-accordion__item:not([open]) > .f5-accordion__head:hover,
+.f5-accordion__item.is-closing > .f5-accordion__head:hover { background: var(--f5-surface-2, #26262a); }
+.f5-accordion__head:focus-visible { box-shadow: inset 0 0 0 2px var(--f5-ring, color-mix(in oklab, var(--f5-accent, #ff6b1a) 70%, #fff)); }
+.f5-accordion__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.f5-accordion__meta { font-family: var(--f5-font-ui, inherit); font-size: 13px; font-weight: 400; color: var(--f5-text-3, #8a8a94); }
+.f5-accordion__icon, .f5-accordion__chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--f5-acc-circle);
+  height: var(--f5-acc-circle);
+  border-radius: 50%;
+  background: var(--f5-surface-3, #333338);
+  -webkit-mask: var(--f5-round-mask, none);
+          mask: var(--f5-round-mask, none);
+  transition: background var(--f5-dur, 200ms) var(--f5-ease, ease), color var(--f5-dur, 200ms) var(--f5-ease, ease);
+}
+.f5-accordion__icon .f5-icon { --f5-icon-size: 20px; --f5-icon-fill: 1; }
+.f5-accordion__chevron { background: transparent; color: var(--f5-text-2, #a3a3ab); }
+.f5-accordion__chevron .f5-icon { --f5-icon-size: 24px; transition: transform var(--f5-dur-slow, 320ms) var(--f5-ease, ease); }
+.f5-accordion__head:hover .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
+.f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
+.f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron .f5-icon { transform: rotate(180deg); }
+.f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #111113); }
+.f5-accordion__body {
+  padding: 2px 24px 22px 20px;
+  color: var(--f5-text-2, #a3a3ab);
+  font-size: var(--f5-fs-sm, 16px);
+  line-height: 1.55;
+}
+.f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body { padding-inline-start: calc(8px + var(--f5-acc-circle) + 14px); }   /* lines up with the title */
+.f5-accordion__body > :first-child { margin-top: 0; }
+.f5-accordion__body > :last-child { margin-bottom: 0; }
+.f5-accordion__body.is-animating { overflow: hidden; }
+
+/* ==========================================================================
+   Reduced motion / transparency
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .f5-drawer[open], .f5-drawer:popover-open, .f5-drawer.is-closing,
+  .f5-modal.is-closing, .f5-modal--alert[open] { animation: f5-fade-in var(--f5-dur-fast, 120ms) linear both !important; }
+  .f5-drawer.is-closing, .f5-modal.is-closing { animation: f5-ov-fade-out var(--f5-dur-fast, 120ms) linear forwards !important; }
+  .f5-tip { translate: none !important; }
+  .f5-accordion__chevron .f5-icon { transition: none; }
+}
