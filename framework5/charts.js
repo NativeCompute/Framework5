@@ -360,18 +360,26 @@
         const x = Math.round(x0 + slot * i + (slot - tw) / 2);
         svgEl('rect', { x, y: y0, width: tw, height: y1 - y0, rx: tw / 2, class: 'f5-chart__track' }, g);
         const iw = tw - 2 * p, avail = y1 - y0 - 2 * p;
-        let cur = y1 - p, drawn = 0;
-        series.forEach((s, k) => {
-          const v = +s.values[i] || 0;
-          if (v <= 0) return;
-          if (drawn++) cur -= p;                         // gap between stacked pills = p
-          let h = Math.max(iw, v / hi * avail);
+        // Stacked: the ends of the stack stay round (concentric with the
+        // track); where two segments meet they turn boxy with small corners.
+        const joinR = Math.max(2, Math.min(4, iw / 4));
+        const segs = series.map((s, k) => ({ k, v: +s.values[i] || 0 })).filter(o => o.v > 0);
+        let cur = y1 - p;
+        segs.forEach((o, j) => {
+          if (j) cur -= p;                                // gap between stacked parts = p
+          const rb = j === 0 ? iw / 2 : joinR;
+          const rt = j === segs.length - 1 ? iw / 2 : joinR;
+          let h = Math.max(rb + rt, o.v / hi * avail);
           h = Math.min(h, cur - (y0 + p));
           if (h <= 0) return;
-          const tone = accentCat ? (i === data.highlight ? 'f5-tone-accent' : c.tones[0]) : c.tones[k];
-          svgEl('rect', { x: x + p, y: r2(cur - h), width: iw, height: r2(h), rx: iw / 2, class: 'f5-chart__fill ' + tone }, g);
+          const tone = accentCat ? (i === data.highlight ? 'f5-tone-accent' : c.tones[0]) : c.tones[o.k];
+          const xl = x + p, xr = x + p + iw, yt = cur - h, yb = cur;
+          svgEl('path', { class: 'f5-chart__fill ' + tone, d:
+            `M${r2(xl)},${r2(yt + rt)}A${r2(rt)},${r2(rt)} 0 0 1 ${r2(xl + rt)},${r2(yt)}H${r2(xr - rt)}A${r2(rt)},${r2(rt)} 0 0 1 ${r2(xr)},${r2(yt + rt)}` +
+            `V${r2(yb - rb)}A${r2(rb)},${r2(rb)} 0 0 1 ${r2(xr - rb)},${r2(yb)}H${r2(xl + rb)}A${r2(rb)},${r2(rb)} 0 0 1 ${r2(xl)},${r2(yb - rb)}Z` }, g);
           cur -= h;
         });
+        const drawn = segs.length;
         c.tops.push(drawn ? cur : y1 - p);
         c.cols.push(g);
       } else {
