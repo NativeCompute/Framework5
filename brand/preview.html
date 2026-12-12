@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framework5 logo concepts</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #0f0f11; color: #f4f4f5;
+    font: 15px/1.5 "Urbanist", ui-sans-serif, system-ui, sans-serif;
+    padding: 48px; width: 1600px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { color: #a3a3ab; margin: 6px 0 32px; }
+  .concept {
+    background: #1a1a1d; border-radius: 32px; padding: 8px; margin-bottom: 24px;
+  }
+  .head { display: flex; align-items: baseline; gap: 14px; padding: 16px 16px 14px; }
+  .head h2 { font-size: 20px; font-weight: 600; }
+  .head p { color: #a3a3ab; }
+  .inset {
+    background: #121214; border-radius: 24px; padding: 32px;
+    display: grid; grid-template-columns: 220px 1fr 1fr; gap: 32px; align-items: start;
+  }
+  .cell { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .label { font-size: 13px; color: #8a8a94; text-transform: uppercase; letter-spacing: 0.14em; }
+  .mark img { width: 112px; height: 112px; }
+  .lockup, .wordmark { min-height: 140px; justify-content: flex-start; }
+  .lockup img, .wordmark img { margin-top: 20px; }
+  .lockup img { height: 72px; }
+  .wordmark img { height: 52px; }
+  .row2 {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 40px;
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px;
+  }
+  .sizes { display: flex; align-items: flex-end; gap: 18px; }
+  .themes { display: flex; gap: 40px; margin-left: auto; }
+  .themes img { height: 40px; }
+  .tile {
+    width: 64px; height: 64px; border-radius: 16px; background: #26262a;
+    display: grid; place-items: center;
+  }
+  .tile img { width: 40px; height: 40px; }
+</style>
+</head>
+<body>
+  <h1>Framework5 logo concepts</h1>
+  <p class="sub">Three directions, each as mark, mark + wordmark, and wordmark. Orange theme shown large; lime and blue on the right.</p>
+
+  <section class="concept" data-c="carve">
+    <div class="head"><h2>A · Carve</h2><p>An F built from pills. The middle arm is carved around an accent circle, the same notch as the framework's buttons.</p></div>
+    <div class="inset"></div>
+  </section>
+  <section class="concept" data-c="monogram">
+    <div class="head"><h2>B · Monogram</h2><p>A 5 whose top half is an F. White F, accent bowl, split by the same small gap.</p></div>
+    <div class="inset"></div>
+  </section>
+  <section class="concept" data-c="concentric">
+    <div class="head"><h2>C · Concentric</h2><p>Ring, gap, tile: each radius is the outer one minus the gap. The 5 is cut out of the accent tile.</p></div>
+    <div class="inset"></div>
+  </section>
+
+<script>
+  for (const s of document.querySelectorAll(".concept")) {
+    const c = s.dataset.c, f = (v, t = "orange") => `logos/${c}/${c}-${v}-${t}.svg`;
+    s.querySelector(".inset").innerHTML = `
+      <div class="cell mark"><span class="label">Mark</span><img src="${f("mark")}" alt=""></div>
+      <div class="cell lockup"><span class="label">Mark + wordmark</span><img src="${f("lockup")}" alt=""></div>
+      <div class="cell wordmark"><span class="label">Wordmark</span><img src="${f("wordmark")}" alt=""></div>
+      <div class="row2">
+        <div class="cell"><span class="label">Small sizes</span>
+          <div class="sizes">
+            <img src="${f("mark")}" width="48" height="48" alt="">
+            <img src="${f("mark")}" width="32" height="32" alt="">
+            <img src="${f("mark")}" width="16" height="16" alt="">
+            <div class="tile"><img src="${f("mark")}" alt=""></div>
+          </div></div>
+        <div class="themes">
+          <div class="cell"><span class="label">Lime</span><img src="${f("lockup", "lime")}" alt=""></div>
+          <div class="cell"><span class="label">Blue</span><img src="${f("lockup", "blue")}" alt=""></div>
+        </div>
+      </div>`;
+  }
+</script>
+</body>
+</html>
