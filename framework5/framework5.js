@@ -138,7 +138,7 @@
    .f5-errorstate--compact, so a short word never sits on a wide, empty pill. */
 (() => {
   const fit = el => {
-    if (el.classList.contains('f5-errorstate--wide') || el.querySelector('.f5-errorstate__text')) return;
+    if (el.classList.contains('f5-errorstate--wide') || el.querySelector('.f5-errorstate__text, .f5-errorstate__actions')) return;
     const title = el.querySelector('.f5-errorstate__title');
     if (!title) return;
     el.classList.remove('f5-errorstate--compact');

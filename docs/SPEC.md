@@ -361,3 +361,49 @@ the emblem, joined to it at its corners, so a short word never sits on a
 wide, empty pill.
 Outlines and the 1px hairline are vector paths from `tools/build-errors.py`.
 Use `role="status"` for warnings and `role="alert"` for critical errors.
+
+## States: loading, empty, error (framework5/states.css)
+
+Live sheet: `docs/states.html`. Error page mockup: `mockups/error.html` (404; `#500` for the server error).
+
+**Which state.** Under 400ms: nothing. An action: busy button. Content
+arriving: skeletons. Blocked page/container: loading overlay. Something to
+know: alert or banner. Nothing here: empty state. Content can't load: error
+state or error page.
+
+**Spinner.** `.f5-spinner` is the loader's spinner at any size (`--sm` 16,
+24, `--lg` 40, `--xl` 56 or `--d`): accent arc with round ends on an opaque
+track. `--ink` draws it in the current colour. `.f5-inline-loading` = spinner + small text.
+
+**Busy button.** `aria-busy="true"` on a `.f5-btn` with an icon circle: the
+glyph fades and the circle itself spins (concentric ring in the circle's
+ink on an opaque ink/circle mix). No width change. Label-only buttons take a
+`.f5-spinner--ink` before the label.
+
+**Skeleton.** `.f5-skeleton` blocks in opaque surface-2. One shimmer band
+for the whole page (`background-attachment: fixed`). Variants `--text`,
+`--title`, `--circle`, `--pill`, `--stat`; layouts `.f5-skeleton-lines`,
+`.f5-skeleton-row`. Blocks take the widget body's concentric child radius
+(floored at 10px). Region gets `aria-busy="true"`, placeholders `aria-hidden`.
+Reduced motion: no shimmer.
+
+**Alert / banner.** `.f5-alert`: the icon circle (44px) sits in the box's
+top-left corner with the corner's radius (box r = 22), and the box is carved
+around it with the button's ring and fillets (vector `clip-path: shape()`
+body + 1px hairline). One line = exactly a carved pill. Parts: `__icon`,
+`__body` (`__title`, `__text`, `__list`, `__actions`), `__close` (36px circle
+4px in: concentric with the corner). Tones `--success`, `--warning`,
+`--danger` mix into the surface (opaque); `--accent` is a solid accent circle
+and counts as the view's accent. `--banner` is full width with actions at the
+end of the line, in the page flow (never pinned: headless).
+
+**Empty state.** `.f5-errorstate--empty` shares the critical shape (one path
+from `tools/build-errors.py`) with a neutral emblem and no floating shadow.
+`.f5-errorstate__actions` (any error state) puts buttons inside the pill:
+10u under the text, 16u above the pill's bottom (the same room the pill gives
+text), so the spacing reads even (Andrew). Buttons scale with `--u`. `--sm` (u 0.8) for inside widgets, text keeps its size.
+
+**Field states.** Errored field labels take the danger tone; error icons are
+filled. `.f5-input-wrap--end` holds a trailing `.f5-spinner` (checking) or
+`.f5-input-status` icon (`--success`, `--danger`). Long forms that fail on
+submit put an `.f5-alert--danger` with `__list` links at the top.
