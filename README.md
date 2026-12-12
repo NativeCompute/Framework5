@@ -28,6 +28,7 @@ A dark-mode-first CSS design framework for building websites fast. Plain CSS, no
 | `docs/charts.html` | charts: line/area, columns, donut, rings, sparklines, bar lists, meters (`framework5/charts.js`) |
 | `docs/navigation.html` | breadcrumbs (top-right carved pill) and pagination (`framework5/navigation.js`) |
 | `docs/behaviour.html` | toasts from code (`F5.toast`) and the shared `f5:` event API (`events.js`, `toast.js`) |
+| `docs/content.html` | prose, code blocks with copy, quotes, pull quotes, figures, video |
 | `docs/backgrounds.html` | background presets: halftone, concentric, waves, orbits, dots, aurora |
 | `mockups/landing.html` · `blog.html` · `dashboard.html` · `settings.html` | example pages |
 | `screenshots/` | renders of the mockups |
