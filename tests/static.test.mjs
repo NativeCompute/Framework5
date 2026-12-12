@@ -122,3 +122,24 @@ test('custom properties used without a fallback are defined somewhere', () => {
 test('dist/ matches the sources (run npm run build)', () => {
   execFileSync(process.execPath, [join(ROOT, 'tools/build.mjs'), '--check'], { stdio: 'pipe' });
 });
+
+test('links in the guide point at files and headings that exist', () => {
+  const slug = h => h.trim().toLowerCase().replace(/<[^>]+>/g, '').replace(/[`*_]/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
+  const anchorsOf = file => new Set(readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '')
+    .split('\n').filter(l => /^#{1,6} /.test(l)).map(l => slug(l.replace(/^#+ /, ''))));
+  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.md') ? [join(d, e.name)] : []);
+  const bad = [];
+  for (const file of walk(join(ROOT, 'docs/guide'))) {
+    const text = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:)/.test(href)) continue;
+      const [path, hash] = href.split('#');
+      const target = path ? resolve(dirname(file), path) : file;
+      if (!existsSync(target)) { bad.push(`${file.slice(ROOT.length + 1)}: ${href}`); continue; }
+      if (hash && target.endsWith('.md') && !anchorsOf(target).has(hash)) bad.push(`${file.slice(ROOT.length + 1)}: ${href} (no heading)`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});

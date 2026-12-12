@@ -1,12 +1,19 @@
 # Framework5
 
-A dark-mode-first CSS design framework for building websites fast. Plain CSS, no build step.
+A dark-mode-first CSS design framework for building websites fast. Plain CSS
+and optional, dependency-free JavaScript. Fonts and icons are self-hosted.
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
-<link rel="stylesheet" href="framework5/framework5.css">
 <html data-f5-accent="orange">  <!-- orange · lime · blue · pink · yellow -->
+<link rel="stylesheet" href="dist/framework5.min.css">
+<script src="dist/framework5.min.js" defer></script>
 ```
+
+Copy `dist/` (keep `fonts/` next to the CSS) or `npm install github:NativeCompute/Framework5`.
+
+**Documentation: [docs/guide/](docs/guide/README.md)**: getting started, principles,
+tokens, breakpoints, every component, the JavaScript and event API, backgrounds,
+the logo, and how to build and test.
 
 ## What's in it
 
@@ -31,6 +38,7 @@ A dark-mode-first CSS design framework for building websites fast. Plain CSS, no
 | `docs/content.html` | prose, code blocks with copy, quotes, pull quotes, figures, video |
 | `docs/backgrounds.html` | background presets: halftone, concentric, waves, orbits, dots, aurora |
 | `mockups/landing.html` · `blog.html` · `dashboard.html` · `settings.html` | example pages |
+| `docs/states.html` · `docs/overlays.html` | loading, empty and error states · dialogs, drawers, popovers, tooltips, accordions |
 | `screenshots/` | renders of the mockups |
 
-`docs/SPEC.md` is the build contract and `docs/coordination.md` is the decision log from building it.
+`npm run build` writes the bundle to `dist/`; `npm test` runs the static and browser tests. `docs/SPEC.md` is the build contract and `docs/coordination.md` is the decision log from building it.

@@ -5,8 +5,11 @@ class names here are fixed so tokens, components and mockups can be built in
 parallel. If you need to change or add something, append it to
 `docs/coordination.md` (see bottom) instead of silently diverging.
 
-Plain CSS, no build step. Pages include one stylesheet: `framework5/framework5.css`
-(which `@import`s the rest) plus the Google Fonts link (see Typography).
+Plain CSS, no build step needed. Pages include one stylesheet: `framework5/framework5.css`
+(which `@import`s the rest, self-hosted fonts first), or the bundle in `dist/`
+(`npm run build`). The user documentation is `docs/guide/`; this file stays the
+build contract. Breakpoints: `--f5-bp-xs/sm/md/lg/xl` (420/480/640/1024/1280);
+media queries use only these widths.
 One tiny optional JS file is allowed (`framework5/framework5.js`) only for things
 CSS cannot do; everything in the spec must work without it.
 
@@ -115,7 +118,7 @@ one thing the page wants you to do/see (Von Restorff); never decorative.
 
 ## Typography
 
-Fonts (Google Fonts): **Urbanist** primary for display and body. Questrial for
+Fonts (from Google Fonts, self-hosted in `framework5/fonts/`): **Urbanist** primary for display and body. Questrial for
 small UI text where Urbanist gets thin (captions, labels, navbar labels) is
 allowed. Numans optional for overlines/eyebrows. **Orbit is dropped** unless the
 tokens agent finds a strong reason (it is a Korean retro display face and
