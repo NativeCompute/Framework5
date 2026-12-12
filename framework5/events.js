@@ -46,6 +46,8 @@
      F5.breakpoints                           { xs, sm, md, lg, xl } in px (tokens.css)
      F5.below('md') / F5.above('md')          true at/below 640px / from 641px
      F5.media('md', 'below' | 'above')        the MediaQueryList, to listen for changes
+     F5.credit(false | true)                  hide / show the "Built on Framework5" notice;
+                                              F5.credit() → whether it shows
      F5.menu, F5.forms, F5.table, F5.overlay, F5.pager, F5.charts, F5.navbar
                                               the component APIs (window.F5Menu …),
                                               undefined until their script loads
@@ -188,6 +190,13 @@
     below, above, media,
   });
   Object.defineProperty(F5, 'breakpoints', { get: breakpoints, enumerable: true, configurable: true });
+  // "Built on Framework5" notice (credit.css): on by default.
+  F5.credit = on => {
+    if (on === undefined) return document.documentElement.dataset.f5Credit !== 'off';
+    if (on) delete document.documentElement.dataset.f5Credit;
+    else document.documentElement.dataset.f5Credit = 'off';
+    return !!on;
+  };
   const apis = { menu: 'F5Menu', forms: 'F5Forms', table: 'F5Table', overlay: 'F5Overlay',
                  pager: 'F5Pager', charts: 'F5Charts', navbar: 'F5Navbar' };
   for (const [k, g] of Object.entries(apis)) {

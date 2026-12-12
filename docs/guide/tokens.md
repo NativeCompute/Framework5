@@ -175,6 +175,19 @@ section to section 48 to 64.
 | `--f5-navbar-clearance` | 120px bottom padding of `.f5-page` |
 | `--f5-hit` | 44px minimum hit area |
 
+## "Built on Framework5" notice
+
+| Token | Value |
+| --- | --- |
+| `--f5-credit-h` | 36px pill height |
+| `--f5-credit-logo-h` | 15px logo height |
+| `--f5-credit-top` | 16px from the top of the page |
+| `--f5-credit-space` | the room it takes at the top (`.f5-page` uses it as its top padding) |
+| `--f5-credit-logo` | the white cut lockup as a data URI |
+
+Turn the notice off with `<html data-f5-credit="off">`; see
+[Getting started](getting-started.md#the-built-on-framework5-notice).
+
 ## Breakpoints
 
 | Token | Value |

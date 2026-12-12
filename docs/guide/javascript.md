@@ -40,6 +40,7 @@ F5.ready(fn)                              // run fn once the DOM is parsed
 F5.breakpoints                            // { xs, sm, md, lg, xl } in px, read from tokens.css
 F5.below('md') / F5.above('md')           // viewport at/below 640px / from 641px
 F5.media('md', 'below' | 'above')         // the MediaQueryList, to listen for changes
+F5.credit(false | true)                   // hide / show the "Built on Framework5" notice; F5.credit() → shown?
 F5.version                                // '1.0.0'
 ```
 
@@ -118,6 +119,7 @@ alone; the built-in dialogs, drawers and navbar already do.
 | Attribute | Script | Meaning |
 | --- | --- | --- |
 | `data-f5-accent` | CSS | accent theme on `<html>` |
+| `data-f5-credit="off"` | CSS | on `<html>`: hide the "Built on Framework5" notice (`F5.credit(false)` sets it) |
 | `data-f5-bg`, `data-f5-bg-tone`, `data-f5-grain` | CSS | [backgrounds](backgrounds.md) |
 | `data-f5-open="id"` / `data-f5-close` | framework5.js, overlays.js | open / close a dialog or drawer |
 | `data-f5-guard="formId"` | framework5.js | the navbar's unsaved-changes guard |

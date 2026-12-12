@@ -35,7 +35,10 @@ Every class and token named here is checked against the framework by the tests.
    the current page, 44px hit areas, `aria-label` on charts.
 9. **Breakpoints** only at 420 / 480 / 640 / 1024 / 1280px
    (`--f5-bp-xs/sm/md/lg/xl`), written `(max-width: N)` or `(min-width: N+1)`.
-10. **Motion** ≤ 320ms (`--f5-dur-*`), nothing over 400ms, honour reduced motion.
+10. **"Built on Framework5"** shows at the top middle by default. Keep it
+    unless the site owner asks to remove it: `<html data-f5-credit="off">` or
+    `F5.credit(false)`.
+11. **Motion** ≤ 320ms (`--f5-dur-*`), nothing over 400ms, honour reduced motion.
 
 ## Page skeleton
 
@@ -110,6 +113,7 @@ content` (`.js`, all `defer`, in that order, only the ones you need).
 | Article text | `article.f5-prose` | | [content](components/content.md#prose) |
 | Code block | `figure.f5-widget.f5-code` with `button.f5-code__copy[data-f5-copy]` | content | [content](components/content.md#code-block) |
 | Quote / figure / video | `.f5-quote`, `.f5-pullquote`, `.f5-figure`, `.f5-video` | content (video) | [content](components/content.md) |
+| "Built on Framework5" notice | on by default; off: `html[data-f5-credit="off"]` | (`F5.credit(false)`) | [getting started](getting-started.md#the-built-on-framework5-notice) |
 | Background | `body[data-f5-bg="halftone|concentric|waves|orbits|dots|aurora"]` | | [backgrounds](backgrounds.md) |
 
 ### Modifiers you'll use most
@@ -150,6 +154,7 @@ F5.on('#menu-id', 'select', e => e.detail.value)
 F5.emit(el, 'my-event', { … }, { cancelable: true })
 F5.toast({ title, text, tone, icon, action, duration, id })
 F5.below('md')                                 // viewport ≤ 640px
+F5.credit(false)                               // hide the "Built on Framework5" notice
 F5Navbar.setState(nav, 'is-dirty', true)
 F5Overlay.open(dialog); F5Overlay.close(dialog, value)
 F5Table.selected(table); F5Table.clear(table)
