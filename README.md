@@ -25,6 +25,7 @@ A dark-mode-first CSS design framework for building websites fast. Plain CSS, no
 | --- | --- |
 | `docs/foundations.html` | colors, accents, type scale, spacing, radii, concentric demo |
 | `docs/components.html` | every component and variant |
+| `docs/behaviour.html` | toasts from code (`F5.toast`) and the shared `f5:` event API (`events.js`, `toast.js`) |
 | `docs/backgrounds.html` | background presets: halftone, concentric, waves, orbits, dots, aurora |
 | `mockups/landing.html` · `blog.html` · `dashboard.html` · `settings.html` | example pages |
 | `screenshots/` | renders of the mockups |

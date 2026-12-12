@@ -244,6 +244,51 @@ segmented control, chip/badge, stat (big number + label + delta), list rows,
 avatar, progress bar (concentric track/fill), tabs, toast, modal/sheet (glass),
 action bar (glass pill docked above the navbar; replaces any top bar), table, tooltip, divider.
 
+## Behaviour: events and toasts (events.js, toast.js)
+
+Scripts load in this order, all `defer`: `events.js` first, then
+`framework5.js`, `menu.js`, `forms.js`, `overlays.js`, `table.js`,
+`navigation.js`, `charts.js`, `toast.js`. Demo: `docs/behaviour.html`.
+
+**Event contract.** Every component event is a bubbling, composed
+`CustomEvent` named `f5:<name>`, fired on the component's own element, payload
+in `detail`. Open/close is shared: `f5:open` / `f5:close` with
+`detail.component` = menu | select | datepicker | popover | dialog | drawer |
+accordion | toast. Selections are `f5:select` with `detail.value` for menus,
+selects and dates alike. Navbar morphs fire `f5:navbar-state` { state, on }.
+Buttons inside toasts fire a cancelable `f5:action`. Table (`f5:sort`,
+`f5:selectionchange`, `f5:bulkaction`), pager (`f5:page`) and upload
+(`f5:upload-add`, `f5:upload-remove`) keep their names. New components emit
+with `F5.emit(el, name, detail, { cancelable })`, never a hand-made
+`CustomEvent`, and listen with `F5.on`.
+
+**Toasts.** `F5.toast({ title, text, tone, icon, action, close, duration, id })`
+returns a handle (`update`, `dismiss`, `closed`). Shortcuts `.success`,
+`.error`, `.warning`, `.info`, `.promise`, `.dismissAll`, `.config`; `F5.notify`
+is the same function; `data-f5-toast` triggers one from markup. Newest toast
+nearest the navbar, at most 3 on screen, the rest queued. Auto-dismiss 4–9 s by
+text length, at least 8 s with an action or for danger, `duration: 0` stays;
+the clock pauses on hover, focus and hidden tab. Alt+T focuses the newest
+toast, Escape closes it. One announcement per toast through `F5.announce`
+(danger assertive); the region is not itself live. Reduced motion: fade only.
+Warning tone and the busy (spinning icon) state are in `toast.css`.
+
+**Bridge (until each component PR emits through F5.emit).** `events.js`
+renames the older events (`f5-menu-select`, `f5-select` → `f5:select`;
+`f5-upload-files` → `f5:upload-add`; `f5-upload-remove` → `f5:upload-remove`)
+and derives `f5:open` / `f5:close` from popover / `<details>` toggle events and
+the `<dialog>` open attribute, and `f5:navbar-state` from the navbar's classes.
+A component that emits lifecycle events itself sets `data-f5-emits="lifecycle"`
+on its element so the bridge skips it. Integration per open PR:
+
+| PR | Change when it rebases on this |
+| --- | --- |
+| 3 menus (`menu.js`) | `dispatchEvent('f5-menu-select')` → `F5.emit(menu, 'select', { component: 'menu', value, item, checked })`; optionally emit open/close in `show`/`hide` (with `trigger`) and mark menus `data-f5-emits="lifecycle"`. |
+| 4 forms (`forms.js`) | `f5-select` → `F5.emit(pop, 'select', { component: 'select' \| 'datepicker', value, … })`; `f5-upload-files` → `'upload-add'`, `f5-upload-remove` → `'upload-remove'`. Keep firing native `input`/`change` on the hidden input. |
+| 5 tables (`table.js`, `framework5.js`) | Already `f5:`-named; switch to `F5.emit`. `F5Navbar.setState` should `F5.emit(nav, 'navbar-state', { state, on })` (the bridge does it today from the class). |
+| 7 overlays (`overlays.js`) | `F5Overlay.open/close` emit `f5:open` / `f5:close` { component: 'dialog' \| 'drawer', returnValue } and set `data-f5-emits="lifecycle"`; a cancelable `f5:beforeclose` there would let pages block a close. Accordions are covered by the bridge. |
+| 6 states, 8 charts, 9 navigation | `navigation.js` already fires `f5:page`. Charts: replace their private live region with `F5.announce`. States: optional, `F5.toast.promise` reuses the busy look. |
+
 ## Coordination
 
 `docs/coordination.md` is the shared channel between agents. Before starting,
