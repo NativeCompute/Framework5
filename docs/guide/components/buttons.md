@@ -47,6 +47,21 @@ and `<label>`.
 
 Every button keeps a hit area of at least 44px (`--f5-hit`).
 
+## Hover
+
+- The icon circle brightens and the glyph scales up a little (1.14x) in
+  place. It doesn't move sideways.
+- On a carved button, the hover colour (`--fill`) sweeps across the pill
+  **from the icon's side**: left to right when the circle is at the start,
+  right to left with `--icon-end`. It grows out from behind the circle as a
+  pill of its own (round leading edge) with `--f5-ease` (ease-out) over
+  `--f5-dur-slow`, and sweeps back the same way when the pointer leaves.
+- A label-only pill just lifts its colour a touch.
+- Reduced motion: the fill appears at once and the glyph doesn't scale.
+
+The sweep is the `--f5-sweep` number (0 to 1, registered with `@property`)
+on the pill's `::before`, so it costs no extra markup.
+
 ## Busy
 
 `aria-busy="true"` on a button with an icon circle: the glyph fades and the
@@ -79,6 +94,7 @@ A button reads these properties, so variants are cheap:
 | `--h` | height |
 | `--p` | circle inset |
 | `--body` | pill colour |
+| `--fill` | hover colour that sweeps across a carved pill; keep it opaque (the ghost variant fades the whole layer instead) |
 | `--circle` | circle colour |
 | `--ink` / `--circle-ink` | label / icon colour |
 | `--pad-label` | label padding |
