@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Components · Framework5</title>
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero .f5-display { max-width: 14ch; }
+    .docs-hero p { max-width: 60ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 96px; }
+    .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-label { display: block; margin: 0 0 12px; font-family: var(--f5-font-ui, inherit); font-size: 13px; letter-spacing: .06em; color: var(--f5-text-3); }
+    .docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .docs-demo + .docs-label, .docs-demo + .docs-demo, .docs-code + .docs-label { margin-top: 28px; }
+    .docs-code {
+      margin: 20px 0 0; padding: 18px 20px; overflow-x: auto;
+      border-radius: 20px; background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line);
+      font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--f5-text-2);
+    }
+    .docs-glass-stage {
+      position: relative; padding: 40px; border-radius: 36px; overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 30%, color-mix(in oklab, var(--f5-accent) 70%, transparent) 0, transparent 34%),
+        radial-gradient(circle at 80% 70%, #3a5bff 0, transparent 38%),
+        radial-gradient(circle at 60% 10%, #b03ad6 0, transparent 30%),
+        #17171a;
+    }
+    .docs-nav-stage {
+      display: flex; justify-content: center; align-items: flex-end;
+      min-height: 200px; padding: 32px; border-radius: 36px;
+      background:
+        linear-gradient(180deg, transparent, rgba(0,0,0,.4)),
+        radial-gradient(circle at 30% 40%, #2b2b33 0, transparent 50%),
+        radial-gradient(circle at 75% 60%, color-mix(in oklab, var(--f5-accent) 35%, transparent) 0, transparent 40%),
+        #141417;
+    }
+    .docs-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .docs-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .docs-w-sm { max-width: 420px; }
+    .docs-inline-modal { width: 100% !important; max-width: 560px; }
+    @media (max-width: 640px) {
+      .docs-hero { padding-block: 64px 32px; }
+      .docs-glass-stage { padding: 16px !important; border-radius: 28px; }
+      .docs-glass-stage[style*="span 2"] { grid-column: auto !important; }
+      #accent-picker { display: none !important; }
+    }
+    .docs-field-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  </style>
+</head>
+<body class="f5-page">
+
+<div class="f5-container" style="padding-top: 16px;">
+
+  <section class="docs-hero">
+    <p class="f5-eyebrow">Framework5 / v1</p>
+    <h1 class="f5-display">Every component, every variant.</h1>
+    <p class="f5-body f5-muted">A living sheet of the class API in <code>framework5/components.css</code>. Corners are concentric everywhere: an inner radius is always the outer radius minus the gap between them.</p>
+    <fieldset class="f5-segmented f5-segmented--sm" aria-label="Accent theme" id="accent-picker" style="display:none">
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="orange" checked>Orange</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="lime">Lime</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="blue">Blue</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="pink">Pink</label>
+      <label class="f5-segmented__item"><input type="radio" name="accent" value="yellow">Yellow</label>
+    </fieldset>
+    <nav class="docs-toc" aria-label="Components">
+      <a class="f5-chip" href="#widget">Widget</a>
+      <a class="f5-chip" href="#button">Button</a>
+      <a class="f5-chip" href="#navbar">Navbar</a>
+      <a class="f5-chip" href="#forms">Forms</a>
+      <a class="f5-chip" href="#choices">Switch &amp; check</a>
+      <a class="f5-chip" href="#segmented">Segmented</a>
+      <a class="f5-chip" href="#chips">Chips &amp; badges</a>
+      <a class="f5-chip" href="#stat">Stat</a>
+      <a class="f5-chip" href="#list">List</a>
+      <a class="f5-chip" href="#avatar">Avatar</a>
+      <a class="f5-chip" href="#progress">Progress</a>
+      <a class="f5-chip" href="#tabs">Tabs</a>
+      <a class="f5-chip" href="#menu">Menu</a>
+      <a class="f5-chip" href="#pickers">Select, date, slider, upload</a>
+      <a class="f5-chip" href="#loading">Loading</a>
+      <a class="f5-chip" href="#errors">Errors</a>
+      <a class="f5-chip" href="states.html">Loading, empty &amp; error states ↗</a>
+      <a class="f5-chip" href="#toast">Toast</a>
+      <a class="f5-chip" href="#modal">Modal &amp; sheet</a>
+      <a class="f5-chip" href="#announce">Announcement</a>
+      <a class="f5-chip" href="#action-bar">Action bar</a>
+      <a class="f5-chip" href="backgrounds.html">Backgrounds ↗</a>
+      <a class="f5-chip" href="#table">Table</a>
+      <a class="f5-chip" href="#tooltip">Tooltip</a>
+      <a class="f5-chip" href="#divider">Divider</a>
+    </nav>
+  </section>
+
+  <!-- ================================================================ WIDGET -->
+  <section class="docs-section" id="widget">
+    <header>
+      <p class="f5-eyebrow">01</p>
+      <h2 class="f5-h2">Widget</h2>
+      <p>A shell (<code>surface-1</code>) holding a darker inset body. With a header, the body starts lower and the title sits in the shell. The shell is 32px round with an 8px gap, so the body is 24px round, and a 48px button in the header is concentric with the shell corner.</p>
+    </header>
+
+    <div class="f5-grid f5-grid--3">
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">Revenue <span class="f5-widget__subtitle">Last 30 days</span></h3>
+          <div class="f5-widget__actions">
+            <button class="f5-btn f5-btn--icon" aria-label="More options"><span class="f5-btn__icon"><span class="f5-icon">more_horiz</span></span></button>
+          </div>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Net revenue</span>
+            <span class="f5-stat__value">$48,210</span>
+            <span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>12.4%</span><span>vs last month</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="f5-widget">
+        <div class="f5-widget__body">
+          <p class="f5-eyebrow" style="margin:0 0 8px">No header</p>
+          <p style="margin:0" class="f5-muted">Without a head the body fills the shell, inset by the same 8px on every side.</p>
+        </div>
+      </section>
+
+      <section class="f5-widget f5-widget--flush">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">--flush</h3>
+          <div class="f5-widget__actions"><span class="f5-badge">New</span></div>
+        </header>
+        <p style="margin:0" class="f5-muted">No inset: content sits directly on the shell, padded 24px. Good for short, single-purpose cards.</p>
+      </section>
+
+      <section class="f5-widget f5-widget--accent">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">--accent</h3>
+          <div class="f5-widget__actions">
+            <button class="f5-btn f5-btn--icon" aria-label="Open"><span class="f5-btn__icon"><span class="f5-icon">arrow_outward</span></span></button>
+          </div>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Goal reached</span>
+            <span class="f5-stat__value">92%</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="docs-glass-stage" style="grid-column: span 2; padding: 32px;">
+        <section class="f5-widget f5-widget--glass">
+          <header class="f5-widget__head">
+            <h3 class="f5-widget__title">--glass</h3>
+            <div class="f5-widget__actions">
+              <button class="f5-btn f5-btn--sm">
+                <span class="f5-btn__icon"><span class="f5-icon">tune</span></span>
+                <span class="f5-btn__label">Filter</span>
+              </button>
+            </div>
+          </header>
+          <div class="f5-widget__body">
+            <p style="margin:0" class="f5-muted">For floating layers over imagery or color. Small (40px) header buttons step 4px further in, so their 20px radius stays concentric (32 − 12 = 20).</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <span class="docs-label" style="margin-top:28px">Bands: extra shell space on the left (<code>__start</code>), right (<code>__end</code>) or bottom (<code>__foot</code>). Size with <code>--f5-band</code> or <code>.f5-band--sm / --md / --lg</code>; <code>.f5-band--media</code> fills a band with an image whose corners stay concentric.</span>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">Revenue <span class="f5-widget__subtitle">Last 30 days</span></h3>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Net revenue</span>
+            <span class="f5-stat__value">$48,210</span>
+          </div>
+        </div>
+        <footer class="f5-widget__foot">
+          <span>Source: Stripe</span>
+          <span>Updated 2 min ago</span>
+        </footer>
+      </section>
+
+      <section class="f5-widget">
+        <div class="f5-widget__start f5-band--media f5-band--md"><svg viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="240" fill="var(--f5-surface-3)"/><circle cx="60" cy="70" r="110" fill="var(--f5-accent)"/><circle cx="190" cy="200" r="90" fill="color-mix(in oklab, var(--f5-accent) 45%, var(--f5-surface-2))"/><circle cx="170" cy="60" r="34" fill="var(--f5-text)"/></svg></div>
+        <div class="f5-widget__body">
+          <p class="f5-eyebrow" style="margin:0 0 8px">Start band, media, --md</p>
+          <h3 class="f5-h3" style="margin:0 0 8px">Weekly digest</h3>
+          <p style="margin:0" class="f5-muted">The image sits in the shell's left band, 8px from the inset, with the inset's 24px radius, so every corner stays concentric.</p>
+        </div>
+      </section>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h3 class="f5-widget__title">Storage</h3>
+        </header>
+        <div class="f5-widget__body">
+          <div class="f5-stat">
+            <span class="f5-stat__label">Used</span>
+            <span class="f5-stat__value">68%</span>
+          </div>
+        </div>
+        <div class="f5-widget__end f5-band--sm">
+          <span>Plan</span>
+          <strong style="color:var(--f5-text)">Team</strong>
+          <span>Renews Jan 4</span>
+        </div>
+      </section>
+
+      <section class="f5-widget">
+        <div class="f5-widget__start" style="--f5-band: 88px; align-items:center; justify-content:center">
+          <span class="f5-avatar f5-avatar--lg" aria-hidden="true">MR</span>
+        </div>
+        <div class="f5-widget__body">
+          <h3 class="f5-h3" style="margin:0 0 4px">Maya Reyes</h3>
+          <p style="margin:0" class="f5-muted">Custom size: <code>style="--f5-band: 88px"</code>.</p>
+        </div>
+        <footer class="f5-widget__foot f5-band--sm">
+          <span>Design systems team</span>
+          <button class="f5-btn f5-btn--sm"><span class="f5-btn__icon"><span class="f5-icon">chat_bubble</span></span><span class="f5-btn__label">Message</span></button>
+        </footer>
+      </section>
+    </div>
+
+    <span class="docs-label" style="margin-top:28px">Nested widgets: 32 → 24 → 16 → 10 (shell → body → nested shell → nested body)</span>
+    <section class="f5-widget">
+      <header class="f5-widget__head">
+        <h3 class="f5-widget__title">Workspace</h3>
+        <div class="f5-widget__actions">
+          <button class="f5-btn f5-btn--primary">
+            <span class="f5-btn__icon"><span class="f5-icon">add</span></span>
+            <span class="f5-btn__label">New project</span>
+          </button>
+        </div>
+      </header>
+      <div class="f5-widget__body">
+        <div class="f5-grid f5-grid--3">
+          <section class="f5-widget">
+            <header class="f5-widget__head"><h4 class="f5-widget__title">Design</h4></header>
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span>Progress</span><strong>64%</strong></div>
+              <div class="f5-progress" role="progressbar" aria-label="Design progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value:64%"><div class="f5-progress__fill"></div></div>
+            </div>
+          </section>
+          <section class="f5-widget">
+            <header class="f5-widget__head"><h4 class="f5-widget__title">Build</h4></header>
+            <div class="f5-widget__body">
+              <div class="f5-progress-meta"><span>Progress</span><strong>31%</strong></div>
+              <div class="f5-progress" role="progressbar" aria-label="Build progress" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100" style="--value:31%"><div class="f5-progress__fill"></div></div>
+            </div>
+          </section>
+          <section class="f5-widget f5-widget--flush">
+            <header class="f5-widget__head"><h4 class="f5-widget__title">Ship</h4><div class="f5-widget__actions"><span class="f5-badge f5-badge--accent">Next</span></div></header>
+            <div class="f5-stat f5-stat--sm"><span class="f5-stat__label">Launch in</span><span class="f5-stat__value">12 days</span></div>
+          </section>
+        </div>
+      </div>
+    </section>
+<pre class="docs-code">&lt;section class="f5-widget"&gt;
+  &lt;header class="f5-widget__head"&gt;
+    &lt;h3 class="f5-widget__title"&gt;Revenue&lt;/h3&gt;
+    &lt;div class="f5-widget__actions"&gt;…&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class="f5-widget__body"&gt;…&lt;/div&gt;   &lt;!-- add --tight when it holds nested shapes (automatic for direct child widgets) --&gt;
+&lt;/section&gt;</pre>
+  </section>
+
+  <!-- ================================================================ BUTTON -->
+  <section class="docs-section" id="button">
+    <header>
+      <p class="f5-eyebrow">02</p>
+      <h2 class="f5-h2">Button</h2>
+      <p>A pill with a lighter circle for the icon, inset 4px so it shares the pill's corner pivot. Hover brightens the circle and nudges the icon; press scales down; keyboard focus shows a ring. One <code>--primary</code> per view.</p>
+    </header>
+
+    <span class="docs-label">Variants</span>
+    <div class="docs-demo" id="btn-variants">
+      <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">Get started</span></button>
+      <button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">Download</span></button>
+      <button class="f5-btn f5-btn--ghost"><span class="f5-btn__icon"><span class="f5-icon">share</span></span><span class="f5-btn__label">Share</span></button>
+      <button class="f5-btn f5-btn--danger"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete project</span></button>
+    </div>
+
+    <span class="docs-label">Icon at the end, label only, icon only</span>
+    <div class="docs-demo">
+      <button class="f5-btn f5-btn--primary f5-btn--icon-end"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">Continue</span></button>
+      <button class="f5-btn f5-btn--icon-end"><span class="f5-btn__icon"><span class="f5-icon">expand_more</span></span><span class="f5-btn__label">Sort by date</span></button>
+      <button class="f5-btn">Cancel</button>
+      <button class="f5-btn f5-btn--ghost">Skip for now</button>
+      <button class="f5-btn f5-btn--icon" aria-label="Add"><span class="f5-btn__icon"><span class="f5-icon">add</span></span></button>
+      <button class="f5-btn f5-btn--icon f5-btn--primary" aria-label="Play"><span class="f5-btn__icon"><span class="f5-icon">play_arrow</span></span></button>
+      <button class="f5-btn f5-btn--icon f5-btn--ghost" aria-label="Favorite"><span class="f5-btn__icon"><span class="f5-icon">favorite</span></span></button>
+    </div>
+
+    <span class="docs-label">Sizes: --sm 40 (44px hit area), default 48, --lg 60</span>
+    <div class="docs-demo">
+      <button class="f5-btn f5-btn--sm"><span class="f5-btn__icon"><span class="f5-icon">edit</span></span><span class="f5-btn__label">Edit</span></button>
+      <button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">edit</span></span><span class="f5-btn__label">Edit</span></button>
+      <button class="f5-btn f5-btn--lg"><span class="f5-btn__icon"><span class="f5-icon">edit</span></span><span class="f5-btn__label">Edit</span></button>
+      <button class="f5-btn f5-btn--lg f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">rocket_launch</span></span><span class="f5-btn__label">Launch</span></button>
+      <button class="f5-btn f5-btn--sm f5-btn--icon" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+      <button class="f5-btn f5-btn--lg f5-btn--icon" aria-label="Microphone"><span class="f5-btn__icon"><span class="f5-icon">mic</span></span></button>
+    </div>
+
+    <span class="docs-label">States: disabled, block</span>
+    <div class="docs-demo">
+      <button class="f5-btn f5-btn--primary" disabled><span class="f5-btn__icon"><span class="f5-icon">lock</span></span><span class="f5-btn__label">Disabled</span></button>
+      <button class="f5-btn" disabled>Disabled</button>
+      <div class="docs-w-sm" style="flex:1 1 320px"><button class="f5-btn f5-btn--primary f5-btn--block f5-btn--lg"><span class="f5-btn__icon"><span class="f5-icon">shopping_bag</span></span><span class="f5-btn__label">Check out</span></button></div>
+    </div>
+<pre class="docs-code">&lt;button class="f5-btn f5-btn--primary"&gt;
+  &lt;span class="f5-btn__icon"&gt;&lt;span class="f5-icon"&gt;arrow_forward&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="f5-btn__label"&gt;Get started&lt;/span&gt;
+&lt;/button&gt;
+&lt;!-- modifiers: --primary --ghost --danger · --sm --lg · --icon-end · --icon (needs aria-label) · --block --&gt;</pre>
+  </section>
+
+  <!-- ================================================================ NAVBAR -->
+  <section class="docs-section" id="navbar">
+    <header>
+      <p class="f5-eyebrow">03</p>
+      <h2 class="f5-h2">Floating navbar</h2>
+      <p>Fixed to the bottom, 20px off the edge, glass, icons only. Hover or keyboard-focus an item: the bar grows upward only (its bottom edge is pinned) and the item's name appears centred in the new strip. The bar's radius (item/2 + gap) never changes, so it stays concentric with the item highlight as it turns from pill to rounded rectangle. The live one is at the bottom of this page; on touch screens the current page's name is shown.</p>
+    </header>
+    <div class="docs-nav-stage">
+      <nav class="f5-navbar f5-navbar--static" aria-label="Demo navigation" id="nav-demo">
+        <a class="f5-navbar__item" href="#navbar" aria-current="page"><span class="f5-navbar__label">Home</span><span class="f5-icon" aria-hidden="true">home</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Search</span><span class="f5-icon" aria-hidden="true">search</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Library</span><span class="f5-icon" aria-hidden="true">grid_view</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Notifications</span><span class="f5-icon" aria-hidden="true">notifications</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Profile</span><span class="f5-icon" aria-hidden="true">person</span></a>
+      </nav>
+    </div>
+<pre class="docs-code">&lt;nav class="f5-navbar" aria-label="Primary"&gt;
+  &lt;a class="f5-navbar__item" href="/" aria-current="page"&gt;
+    &lt;span class="f5-navbar__label"&gt;Home&lt;/span&gt;   &lt;!-- the accessible name; hidden with opacity only --&gt;
+    &lt;span class="f5-icon" aria-hidden="true"&gt;home&lt;/span&gt;
+  &lt;/a&gt; …
+&lt;/nav&gt;
+&lt;!-- .f5-navbar--static places it in flow (docs); .is-open keeps it grown with the current label shown --&gt;</pre>
+
+    <h3 class="f5-h4" style="margin-top:var(--f5-space-7)">Navbar as the save prompt</h3>
+    <p>While a form has unsaved changes you can't leave without saving or discarding, so the navbar turns into the prompt, then turns back once you choose. Type in the field below to try it (needs <code>framework5.js</code>).</p>
+    <form id="nav-guard-form" class="f5-field" style="max-width:420px" onsubmit="event.preventDefault()">
+      <label class="f5-label" for="guard-name">Workspace name</label>
+      <input class="f5-input" id="guard-name" name="name" value="Kestrel">
+    </form>
+    <div class="docs-nav-stage">
+      <nav class="f5-navbar f5-navbar--static" aria-label="Demo navigation with save prompt" data-f5-guard="nav-guard-form">
+        <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+          <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+          <p class="f5-navbar__prompt-text" aria-live="polite"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
+          <button type="reset" form="nav-guard-form" class="f5-btn f5-btn--ghost">Discard</button>
+          <button type="submit" form="nav-guard-form" class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Save</span></button>
+        </div>
+        <a class="f5-navbar__item" href="#navbar" aria-current="page"><span class="f5-navbar__label">Home</span><span class="f5-icon" aria-hidden="true">home</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Search</span><span class="f5-icon" aria-hidden="true">search</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Library</span><span class="f5-icon" aria-hidden="true">grid_view</span></a>
+        <a class="f5-navbar__item" href="#navbar"><span class="f5-navbar__label">Profile</span><span class="f5-icon" aria-hidden="true">person</span></a>
+      </nav>
+    </div>
+<pre class="docs-code">&lt;nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form"&gt;
+  &lt;div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes"&gt;
+    &lt;span class="f5-navbar__prompt-icon"&gt;…edit_note…&lt;/span&gt;
+    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt; changes&lt;/p&gt;
+    &lt;button type="reset"  form="settings-form" class="f5-btn f5-btn--ghost"&gt;Discard&lt;/button&gt;
+    &lt;button type="submit" form="settings-form" class="f5-btn f5-btn--primary"&gt;…Save&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;a class="f5-navbar__item" …&gt;…&lt;/a&gt; …
+&lt;/nav&gt;</pre>
+  </section>
+
+  <!-- ================================================================ FORMS -->
+  <section class="docs-section" id="forms">
+    <header>
+      <p class="f5-eyebrow">04</p>
+      <h2 class="f5-h2">Field, input, textarea, select</h2>
+      <p>Every input has a visible label. Hints say what format is accepted; errors say how to fix it and appear after blur, not while typing.</p>
+    </header>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h3 class="f5-widget__title">Account</h3></header>
+      <div class="f5-widget__body">
+        <div class="docs-field-grid">
+          <div class="f5-field">
+            <label class="f5-label" for="f-name">Full name</label>
+            <input class="f5-input" id="f-name" value="Ada Lovelace" autocomplete="name">
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-phone">Phone <span class="f5-label__opt">(optional)</span></label>
+            <input class="f5-input" id="f-phone" inputmode="tel" placeholder="+44 20 7946 0958" aria-describedby="f-phone-hint">
+            <p class="f5-hint" id="f-phone-hint">Spaces and dashes are fine.</p>
+          </div>
+          <div class="f5-field f5-field--error">
+            <label class="f5-label" for="f-email">Email</label>
+            <input class="f5-input" id="f-email" value="ada@analytical" aria-invalid="true" aria-describedby="f-email-err">
+            <p class="f5-error" id="f-email-err"><span class="f5-icon" aria-hidden="true">error</span>Add a domain ending, like ada@analytical.org.</p>
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-search">Search</label>
+            <div class="f5-input-wrap">
+              <span class="f5-icon" aria-hidden="true">search</span>
+              <input class="f5-input f5-input--pill" id="f-search" type="search" placeholder="Projects, people…">
+            </div>
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-role">Role</label>
+            <select class="f5-select" id="f-role">
+              <option>Designer</option><option>Engineer</option><option>Product</option>
+            </select>
+          </div>
+          <div class="f5-field">
+            <label class="f5-label" for="f-dis">Workspace ID</label>
+            <input class="f5-input" id="f-dis" value="F5-2026-0042" disabled>
+          </div>
+          <div class="f5-field" style="grid-column: 1 / -1">
+            <label class="f5-label" for="f-bio">Bio</label>
+            <textarea class="f5-textarea" id="f-bio" placeholder="A sentence or two about you"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================================================================ CHOICES -->
+  <section class="docs-section" id="choices">
+    <header>
+      <p class="f5-eyebrow">05</p>
+      <h2 class="f5-h2">Switch, checkbox, radio</h2>
+      <p>Native inputs styled with <code>appearance: none</code>. Wrap in <code>.f5-choice</code> so the label is part of a 44px target. The switch thumb is inset 4px in its pill, so it stays concentric.</p>
+    </header>
+    <div class="f5-grid f5-grid--3">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Switch</h3></header>
+        <div class="f5-widget__body f5-stack" style="gap:4px">
+          <label class="f5-choice f5-choice--between"><span class="f5-choice__text">Notifications<span class="f5-choice__hint">Push and email</span></span><input class="f5-switch" type="checkbox" role="switch" checked></label>
+          <label class="f5-choice f5-choice--between"><span>Auto-play</span><input class="f5-switch" type="checkbox" role="switch"></label>
+          <label class="f5-choice f5-choice--between"><span>Beta features</span><input class="f5-switch" type="checkbox" role="switch" disabled></label>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Checkbox</h3></header>
+        <div class="f5-widget__body f5-stack" style="gap:4px">
+          <label class="f5-choice"><input class="f5-check" type="checkbox" checked><span>Remember me</span></label>
+          <label class="f5-choice"><input class="f5-check" type="checkbox" id="indet"><span>Select all</span></label>
+          <label class="f5-choice"><input class="f5-check" type="checkbox"><span>Send a copy</span></label>
+          <label class="f5-choice"><input class="f5-check" type="checkbox" disabled><span>Unavailable</span></label>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Radio</h3></header>
+        <fieldset class="f5-widget__body f5-stack" style="gap:4px; border:0; margin:0">
+          <legend class="f5-label" style="float:left; padding:0 0 8px">Delivery</legend>
+          <label class="f5-choice" style="clear:left"><input class="f5-radio" type="radio" name="ship" checked><span>Standard</span></label>
+          <label class="f5-choice"><input class="f5-radio" type="radio" name="ship"><span>Express</span></label>
+          <label class="f5-choice"><input class="f5-radio" type="radio" name="ship"><span>Pick up</span></label>
+        </fieldset>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================================================================ SEGMENTED -->
+  <section class="docs-section" id="segmented">
+    <header>
+      <p class="f5-eyebrow">06</p>
+      <h2 class="f5-h2">Segmented control</h2>
+      <p>Radio inputs inside a pill track: no JavaScript needed, arrow keys work natively. Five options at most. Buttons with <code>aria-pressed</code> also work.</p>
+    </header>
+    <div class="docs-demo">
+      <fieldset class="f5-segmented" aria-label="Range">
+        <label class="f5-segmented__item"><input type="radio" name="range" value="d">Day</label>
+        <label class="f5-segmented__item"><input type="radio" name="range" value="w" checked>Week</label>
+        <label class="f5-segmented__item"><input type="radio" name="range" value="m">Month</label>
+        <label class="f5-segmented__item"><input type="radio" name="range" value="y">Year</label>
+      </fieldset>
+      <fieldset class="f5-segmented" aria-label="View">
+        <label class="f5-segmented__item" aria-label="Grid"><input type="radio" name="view" checked><span class="f5-icon" aria-hidden="true">grid_view</span></label>
+        <label class="f5-segmented__item" aria-label="List"><input type="radio" name="view"><span class="f5-icon" aria-hidden="true">view_list</span></label>
+      </fieldset>
+      <fieldset class="f5-segmented f5-segmented--sm" aria-label="Units">
+        <label class="f5-segmented__item"><input type="radio" name="unit" checked>Metric</label>
+        <label class="f5-segmented__item"><input type="radio" name="unit">Imperial</label>
+      </fieldset>
+    </div>
+    <div class="docs-demo docs-w-sm">
+      <fieldset class="f5-segmented f5-segmented--block" aria-label="Plan">
+        <label class="f5-segmented__item"><input type="radio" name="plan" checked><span class="f5-icon" aria-hidden="true">person</span>Personal</label>
+        <label class="f5-segmented__item"><input type="radio" name="plan"><span class="f5-icon" aria-hidden="true">groups</span>Team</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ================================================================ CHIPS -->
+  <section class="docs-section" id="chips">
+    <header>
+      <p class="f5-eyebrow">07</p>
+      <h2 class="f5-h2">Chip and badge</h2>
+      <p>Chips are compact pills for filters and tags; interactive chips get a 44px hit area. Badges are small counts and states.</p>
+    </header>
+    <span class="docs-label">Chips</span>
+    <div class="docs-demo">
+      <span class="f5-chip">Static tag</span>
+      <span class="f5-chip"><span class="f5-icon" aria-hidden="true">schedule</span>2 days left</span>
+      <button class="f5-chip" aria-pressed="true"><span class="f5-icon" aria-hidden="true">check</span>Design</button>
+      <button class="f5-chip" aria-pressed="false">Engineering</button>
+      <label class="f5-chip"><input type="checkbox">Research</label>
+      <span class="f5-chip"><span class="f5-avatar" aria-hidden="true">AL</span>Ada Lovelace<button class="f5-chip__remove" aria-label="Remove Ada Lovelace"><span class="f5-icon" style="font-size:16px">close</span></button></span>
+      <span class="f5-chip f5-chip--accent"><span class="f5-icon" aria-hidden="true">bolt</span>Live</span>
+    </div>
+    <span class="docs-label">Badges</span>
+    <div class="docs-demo">
+      <span class="f5-badge">12</span>
+      <span class="f5-badge f5-badge--accent">3 new</span>
+      <span class="f5-badge f5-badge--success"><span class="f5-icon" aria-hidden="true">check_circle</span>Paid</span>
+      <span class="f5-badge f5-badge--danger"><span class="f5-icon" aria-hidden="true">error</span>Overdue</span>
+      <span class="f5-badge f5-badge--outline">Draft</span>
+      <span class="f5-badge f5-badge--dot" role="img" aria-label="Unread"></span>
+      <span class="f5-badge f5-badge--dot f5-badge--success" role="img" aria-label="Online"></span>
+    </div>
+  </section>
+
+  <!-- ================================================================ STAT -->
+  <section class="docs-section" id="stat">
+    <header>
+      <p class="f5-eyebrow">08</p>
+      <h2 class="f5-h2">Stat</h2>
+      <p>Big tabular number, quiet label, a delta that is coloured only by direction.</p>
+    </header>
+    <div class="f5-grid f5-grid--4">
+      <section class="f5-widget"><div class="f5-widget__body">
+        <div class="f5-stat"><span class="f5-stat__label">Active users</span><span class="f5-stat__value">8,412</span><span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>4.1%</span></span></div>
+      </div></section>
+      <section class="f5-widget"><div class="f5-widget__body">
+        <div class="f5-stat"><span class="f5-stat__label">Churn</span><span class="f5-stat__value">2.3<small>%</small></span><span class="f5-stat__delta f5-stat__delta--down"><span class="f5-icon" aria-hidden="true">arrow_downward</span><span>0.4 pts</span></span></div>
+      </div></section>
+      <section class="f5-widget"><div class="f5-widget__body">
+        <div class="f5-stat"><span class="f5-stat__label">Avg. session</span><span class="f5-stat__value">6<small>min</small> 12<small>s</small></span><span class="f5-stat__delta"><span class="f5-icon" aria-hidden="true">remove</span><span>flat</span></span></div>
+      </div></section>
+      <section class="f5-widget f5-widget--flush">
+        <div class="f5-stat f5-stat--sm"><span class="f5-stat__label">--sm on flush</span><span class="f5-stat__value">1,204</span><span class="f5-stat__delta f5-stat__delta--up"><span class="f5-icon" aria-hidden="true">arrow_upward</span><span>18</span><span>today</span></span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================================================================ LIST -->
+  <section class="docs-section" id="list">
+    <header>
+      <p class="f5-eyebrow">09</p>
+      <h2 class="f5-h2">List rows</h2>
+      <p>Lead (icon or avatar), title and meta, trailing value or chevron. Rows that are links get a soft hover; hairlines hide around the hovered row.</p>
+    </header>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Recent activity</h3>
+          <div class="f5-widget__actions"><a class="f5-btn f5-btn--ghost" href="#list">See all</a></div>
+        </header>
+        <div class="f5-widget__body f5-widget__body--tight">
+          <ul class="f5-list f5-list--inset">
+            <li><a class="f5-list__item" href="#list"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">payments</span></span><span class="f5-list__body"><span class="f5-list__title">Payment received</span><span class="f5-list__meta">Northwind · 2 min ago</span></span><span class="f5-list__trail">+$1,280</span></a></li>
+            <li><a class="f5-list__item" href="#list"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">upload_file</span></span><span class="f5-list__body"><span class="f5-list__title">Brand guidelines.pdf</span><span class="f5-list__meta">Uploaded by Mia · 1 h ago</span></span><span class="f5-list__trail"><span class="f5-icon" aria-hidden="true">chevron_right</span></span></a></li>
+            <li><a class="f5-list__item" href="#list"><span class="f5-list__lead f5-list__lead--accent"><span class="f5-icon" aria-hidden="true">flag</span></span><span class="f5-list__body"><span class="f5-list__title">Review needed</span><span class="f5-list__meta">3 changes wait for you</span></span><span class="f5-list__trail"><span class="f5-badge f5-badge--accent">3</span></span></a></li>
+            <li><a class="f5-list__item" href="#list"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">group_add</span></span><span class="f5-list__body"><span class="f5-list__title">Two people joined</span><span class="f5-list__meta">Design team · yesterday</span></span><span class="f5-list__trail"><span class="f5-icon" aria-hidden="true">chevron_right</span></span></a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Team</h3></header>
+        <div class="f5-widget__body f5-widget__body--tight">
+          <ul class="f5-list f5-list--inset">
+            <li><div class="f5-list__item"><span class="f5-avatar-wrap"><span class="f5-avatar" aria-hidden="true">AL</span><span class="f5-badge f5-badge--dot f5-badge--success" role="img" aria-label="Online"></span></span><span class="f5-list__body"><span class="f5-list__title">Ada Lovelace</span><span class="f5-list__meta">Owner</span></span><span class="f5-list__trail"><span class="f5-badge f5-badge--outline">Admin</span></span></div></li>
+            <li><div class="f5-list__item"><span class="f5-avatar" aria-hidden="true">GH</span><span class="f5-list__body"><span class="f5-list__title">Grace Hopper</span><span class="f5-list__meta">Engineer</span></span><span class="f5-list__trail"><input class="f5-switch" type="checkbox" role="switch" checked aria-label="Grace Hopper has access"></span></div></li>
+            <li><div class="f5-list__item"><span class="f5-avatar" aria-hidden="true">AT</span><span class="f5-list__body"><span class="f5-list__title">Alan Turing</span><span class="f5-list__meta">Researcher</span></span><span class="f5-list__trail"><input class="f5-switch" type="checkbox" role="switch" aria-label="Alan Turing has access"></span></div></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================================================================ AVATAR -->
+  <section class="docs-section" id="avatar">
+    <header>
+      <p class="f5-eyebrow">10</p>
+      <h2 class="f5-h2">Avatar</h2>
+      <p>Circle with initials or an image. Sizes --sm 32, default 40, --lg 56, --xl 80. Groups overlap with a ring the color of the surface behind them (<code>--f5-ring</code>).</p>
+    </header>
+    <div class="docs-demo">
+      <span class="f5-avatar f5-avatar--sm" aria-hidden="true">AL</span>
+      <span class="f5-avatar" aria-hidden="true">GH</span>
+      <span class="f5-avatar f5-avatar--lg" aria-hidden="true">AT</span>
+      <span class="f5-avatar f5-avatar--xl f5-avatar--accent" aria-hidden="true">KJ</span>
+      <span class="f5-avatar-wrap"><span class="f5-avatar f5-avatar--lg" aria-hidden="true">MH</span><span class="f5-badge f5-badge--dot f5-badge--success" role="img" aria-label="Online" style="--f5-ring: var(--f5-bg)"></span></span>
+      <span class="f5-avatar-group" style="--f5-ring: var(--f5-bg)" role="img" aria-label="5 collaborators">
+        <span class="f5-avatar">AL</span><span class="f5-avatar">GH</span><span class="f5-avatar">AT</span><span class="f5-avatar">MH</span><span class="f5-avatar" style="color:var(--f5-text-2)">+1</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ================================================================ PROGRESS -->
+  <section class="docs-section" id="progress">
+    <header>
+      <p class="f5-eyebrow">11</p>
+      <h2 class="f5-h2">Progress</h2>
+      <p>A pill track with a pill fill inset by its padding, so both ends stay concentric. Set the value with <code>--value</code> and mirror it in <code>aria-valuenow</code>. For flows of three or more steps, use <code>.f5-steps</code>.</p>
+    </header>
+    <div class="f5-grid f5-grid--2">
+      <section class="f5-widget">
+        <div class="f5-widget__body f5-stack" style="gap:28px">
+          <div>
+            <div class="f5-progress-meta"><span>Storage</span><strong>72 of 100 GB</strong></div>
+            <div class="f5-progress f5-progress--lg" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--value:72%"><div class="f5-progress__fill"></div></div>
+          </div>
+          <div>
+            <div class="f5-progress-meta"><span>Upload</span><strong>38%</strong></div>
+            <div class="f5-progress f5-progress--accent" role="progressbar" aria-label="Upload" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" style="--value:38%"><div class="f5-progress__fill"></div></div>
+          </div>
+          <div>
+            <div class="f5-progress-meta"><span>Backup complete</span><strong>100%</strong></div>
+            <div class="f5-progress f5-progress--sm f5-progress--success" role="progressbar" aria-label="Backup" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value:100%"><div class="f5-progress__fill"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="f5-widget">
+        <div class="f5-widget__body f5-stack" style="gap:28px">
+          <div>
+            <div class="f5-progress-meta"><span>Setup</span><strong>Step 2 of 4</strong></div>
+            <ol class="f5-steps" aria-label="Setup progress, step 2 of 4">
+              <li class="is-done"></li><li aria-current="step"></li><li></li><li></li>
+            </ol>
+          </div>
+          <div>
+            <div class="f5-progress-meta"><span>Syncing…</span></div>
+            <div class="f5-progress f5-progress--indeterminate" role="progressbar" aria-label="Syncing"><div class="f5-progress__fill"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================================================================ TABS -->
+  <section class="docs-section" id="tabs">
+    <header>
+      <p class="f5-eyebrow">12</p>
+      <h2 class="f5-h2">Tabs</h2>
+      <p>A long pill, in the same language as the navbar and segmented control: pill track, pill tabs, and the selected tab is a solid accent fill. Add <code>.f5-tabs--block</code> to stretch it full width. Without JavaScript, use links (<code>aria-current="page"</code>). With the optional <code>framework5.js</code>, <code>role="tablist"</code> tabs switch panels and support arrow keys.</p>
+    </header>
+    <section class="f5-widget">
+      <div class="f5-widget__body">
+        <div class="f5-tabs" role="tablist" aria-label="Project">
+          <button class="f5-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+          <button class="f5-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Activity <span class="f5-badge">8</span></button>
+          <button class="f5-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="f5-icon" aria-hidden="true">settings</span>Settings</button>
+        </div>
+        <div class="f5-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1"><p class="f5-muted" style="margin:0">Overview panel. One idea per panel.</p></div>
+        <div class="f5-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden><p class="f5-muted" style="margin:0">Activity panel.</p></div>
+        <div class="f5-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden><p class="f5-muted" style="margin:0">Settings panel.</p></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================================================================ MENU -->
+  <section class="docs-section" id="menu">
+    <header>
+      <p class="f5-eyebrow">Menu</p>
+      <h2 class="f5-h2">Popup menu</h2>
+      <p>The open menu and the button it came from are one shape: the button's pill becomes a bump on the panel, joined by concave fillets like the loading overlay, with one 1px hairline around the whole outline. It grows out of the button, flips above it or to the other side near the viewport edges, and closes on Escape, a click outside, or the button. Arrow keys, Home/End and type-ahead move between items. Checked items are solid accent. Needs <code>framework5/menu.js</code>.</p>
+    </header>
+    <div class="docs-demo" style="gap:24px; align-items:flex-start; min-height:340px">
+      <button class="f5-btn f5-btn--icon-end" aria-haspopup="menu" aria-controls="m-sort" id="t-sort"><span class="f5-btn__icon"><span class="f5-icon f5-menu-chevron">expand_more</span></span><span class="f5-btn__label">Sort by date</span></button>
+      <div class="f5-menu" id="m-sort" popover="manual">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-sort">
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="true"><span class="f5-menu__icon"><span class="f5-icon">schedule</span></span><span class="f5-menu__label">Date</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">sort_by_alpha</span></span><span class="f5-menu__label">Name</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">hard_drive</span></span><span class="f5-menu__label">Size</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__icon"><span class="f5-icon">person</span></span><span class="f5-menu__label">Owner</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+        </div>
+      </div>
+
+      <button class="f5-btn" aria-haspopup="menu" aria-controls="m-file" id="t-file"><span class="f5-btn__icon"><span class="f5-icon">folder</span></span><span class="f5-btn__label">File</span></button>
+      <div class="f5-menu" id="m-file" popover="manual">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-file">
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">add</span></span><span class="f5-menu__label">New project</span><kbd class="f5-menu__hint">⌘N</kbd></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">content_copy</span></span><span class="f5-menu__label">Duplicate</span><kbd class="f5-menu__hint">⌘D</kbd></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">share</span></span><span class="f5-menu__label">Share</span></button>
+          <hr class="f5-menu__sep">
+          <button class="f5-menu__item f5-menu__item--danger" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">delete</span></span><span class="f5-menu__label">Delete</span><kbd class="f5-menu__hint">⌫</kbd></button>
+        </div>
+      </div>
+
+      <button class="f5-btn" aria-haspopup="menu" aria-controls="m-view" id="t-view">View</button>
+      <div class="f5-menu" id="m-view" popover="manual" data-f5-align="center">
+        <div class="f5-menu__list" role="menu" aria-labelledby="t-view">
+          <div class="f5-menu__group" role="group" aria-labelledby="g-layout">
+            <p class="f5-menu__heading" id="g-layout">Layout</p>
+            <button class="f5-menu__item" role="menuitemradio" aria-checked="true"><span class="f5-menu__label">Grid</span></button>
+            <button class="f5-menu__item" role="menuitemradio" aria-checked="false"><span class="f5-menu__label">List</span></button>
+          </div>
+          <hr class="f5-menu__sep">
+          <div class="f5-menu__group" role="group" aria-labelledby="g-show">
+            <p class="f5-menu__heading" id="g-show">Show</p>
+            <button class="f5-menu__item" role="menuitemcheckbox" aria-checked="true"><span class="f5-menu__label">Thumbnails</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+            <button class="f5-menu__item" role="menuitemcheckbox" aria-checked="false"><span class="f5-menu__label">Hidden files</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="f5-btn f5-btn--icon" aria-label="More actions" aria-haspopup="menu" aria-controls="m-more" style="margin-inline-start:auto"><span class="f5-btn__icon"><span class="f5-icon">more_horiz</span></span></button>
+      <div class="f5-menu" id="m-more" popover="manual" data-f5-align="end">
+        <div class="f5-menu__list" role="menu" aria-label="More actions">
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">edit</span></span><span class="f5-menu__label">Rename</span></button>
+          <button class="f5-menu__item" role="menuitem"><span class="f5-menu__icon"><span class="f5-icon">push_pin</span></span><span class="f5-menu__label">Pin to top</span></button>
+          <button class="f5-menu__item" role="menuitem" aria-disabled="true"><span class="f5-menu__icon"><span class="f5-icon">archive</span></span><span class="f5-menu__label">Archive</span></button>
+        </div>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;button class="f5-btn" aria-haspopup="menu" aria-controls="file-menu"&gt;File&lt;/button&gt;
+&lt;div class="f5-menu" id="file-menu" popover="manual" data-f5-align="start"&gt;
+  &lt;div class="f5-menu__list" role="menu" aria-label="File"&gt;
+    &lt;button class="f5-menu__item" role="menuitem"&gt;
+      &lt;span class="f5-menu__icon"&gt;&lt;span class="f5-icon"&gt;add&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="f5-menu__label"&gt;New project&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;hr class="f5-menu__sep"&gt;
+    &lt;button class="f5-menu__item" role="menuitemradio" aria-checked="true"&gt;…&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script src="framework5/menu.js" defer&gt;&lt;/script&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ ADVANCED FORMS -->
+  <section class="docs-section" id="pickers">
+    <header>
+      <p class="f5-eyebrow">Advanced forms</p>
+      <h2 class="f5-h2">Searchable select, date picker, slider, upload</h2>
+      <p>The select and the date picker are field-shaped buttons whose popup melts out of the field, exactly like a popup menu: one outline, one hairline, concave fillets. A button with an icon circle melts from the circle. The slider's accent fill is carved around a full-height thumb that shows the value. Uploads drop onto a dashed zone and list as carved rows that fill as they upload. Everything works from the keyboard and writes into a real form input. Needs <code>framework5/menu.js</code> then <code>framework5/forms.js</code>.</p>
+    </header>
+    <section class="f5-widget">
+      <div class="f5-widget__body">
+        <div class="docs-field-grid">
+          <div class="f5-field">
+            <span class="f5-label" id="d-tz-label">Time zone</span>
+            <button type="button" class="f5-picker" id="d-tz" aria-haspopup="listbox" aria-controls="d-tz-pop" aria-labelledby="d-tz-label d-tz-value"><span class="f5-icon" aria-hidden="true">public</span><span class="f5-picker__value" id="d-tz-value">Eastern Time</span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-combo" id="d-tz-pop" popover="manual">
+              <input name="tz" value="America/New_York" hidden>
+              <div class="f5-menu__list">
+                <div class="f5-combo__search"><span class="f5-icon" aria-hidden="true">search</span><input class="f5-combo__input" type="search" role="combobox" aria-label="Search time zones" placeholder="City or zone"></div>
+                <div class="f5-combo__listbox" role="listbox" aria-label="Time zones">
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g0"><p class="f5-menu__heading" id="d-tz-g0">Americas</p>
+            <div class="f5-option" role="option" data-value="Pacific/Honolulu" data-keywords="Honolulu" aria-selected="false"><span class="f5-menu__label">Hawaii</span><span class="f5-menu__hint">UTC−10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Anchorage" data-keywords="Anchorage" aria-selected="false"><span class="f5-menu__label">Alaska</span><span class="f5-menu__hint">UTC−09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Los_Angeles" data-keywords="Los Angeles San Francisco Seattle Vancouver" aria-selected="false"><span class="f5-menu__label">Pacific Time</span><span class="f5-menu__hint">UTC−08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Denver" data-keywords="Denver Phoenix Calgary" aria-selected="false"><span class="f5-menu__label">Mountain Time</span><span class="f5-menu__hint">UTC−07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Chicago" data-keywords="Chicago Dallas Mexico City" aria-selected="false"><span class="f5-menu__label">Central Time</span><span class="f5-menu__hint">UTC−06:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/New_York" data-keywords="New York Toronto Miami Boston" aria-selected="true"><span class="f5-menu__label">Eastern Time</span><span class="f5-menu__hint">UTC−05:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Halifax" data-keywords="Halifax" aria-selected="false"><span class="f5-menu__label">Atlantic Time</span><span class="f5-menu__hint">UTC−04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Sao_Paulo" data-keywords="Brasil Brazil" aria-selected="false"><span class="f5-menu__label">São Paulo</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="America/Argentina/Buenos_Aires" data-keywords="Argentina" aria-selected="false"><span class="f5-menu__label">Buenos Aires</span><span class="f5-menu__hint">UTC−03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g1"><p class="f5-menu__heading" id="d-tz-g1">Europe and Africa</p>
+            <div class="f5-option" role="option" data-value="Europe/London" data-keywords="GMT Dublin Lisbon UK" aria-selected="false"><span class="f5-menu__label">London</span><span class="f5-menu__hint">UTC+00:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Berlin" data-keywords="CET Paris Madrid Rome Amsterdam" aria-selected="false"><span class="f5-menu__label">Berlin</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Africa/Lagos" data-keywords="Nigeria" aria-selected="false"><span class="f5-menu__label">Lagos</span><span class="f5-menu__hint">UTC+01:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Athens" data-keywords="Helsinki Kyiv Bucharest" aria-selected="false"><span class="f5-menu__label">Athens</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Africa/Johannesburg" data-keywords="South Africa Cairo" aria-selected="false"><span class="f5-menu__label">Johannesburg</span><span class="f5-menu__hint">UTC+02:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Europe/Istanbul" data-keywords="Moscow Riyadh Nairobi" aria-selected="false"><span class="f5-menu__label">Istanbul</span><span class="f5-menu__hint">UTC+03:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Dubai" data-keywords="Abu Dhabi" aria-selected="false"><span class="f5-menu__label">Dubai</span><span class="f5-menu__hint">UTC+04:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+          <div class="f5-combo__group" role="group" aria-labelledby="d-tz-g2"><p class="f5-menu__heading" id="d-tz-g2">Asia and Pacific</p>
+            <div class="f5-option" role="option" data-value="Asia/Kolkata" data-keywords="Mumbai Delhi Bangalore Kolkata" aria-selected="false"><span class="f5-menu__label">India</span><span class="f5-menu__hint">UTC+05:30</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Bangkok" data-keywords="Jakarta Hanoi" aria-selected="false"><span class="f5-menu__label">Bangkok</span><span class="f5-menu__hint">UTC+07:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Singapore" data-keywords="Hong Kong Beijing Shanghai Perth Taipei" aria-selected="false"><span class="f5-menu__label">Singapore</span><span class="f5-menu__hint">UTC+08:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Asia/Tokyo" data-keywords="Seoul Japan Korea" aria-selected="false"><span class="f5-menu__label">Tokyo</span><span class="f5-menu__hint">UTC+09:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Australia/Sydney" data-keywords="Melbourne Brisbane Australia" aria-selected="false"><span class="f5-menu__label">Sydney</span><span class="f5-menu__hint">UTC+10:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+            <div class="f5-option" role="option" data-value="Pacific/Auckland" data-keywords="New Zealand Wellington" aria-selected="false"><span class="f5-menu__label">Auckland</span><span class="f5-menu__hint">UTC+12:00</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          </div>
+                </div>
+              </div>
+            </div>
+            <p class="f5-hint">Search by city, like "Paris" or "Seoul".</p>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-proj-label">Project</span>
+            <button type="button" class="f5-picker" id="d-proj" aria-haspopup="listbox" aria-controls="d-proj-pop" aria-labelledby="d-proj-label d-proj-value"><span class="f5-picker__value" id="d-proj-value">Mobile app</span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-combo" id="d-proj-pop" popover="manual">
+              <input name="project" value="mobile" hidden>
+              <div class="f5-menu__list">
+                <div class="f5-combo__search"><span class="f5-icon" aria-hidden="true">search</span><input class="f5-combo__input" type="search" role="combobox" aria-label="Search projects" placeholder="Search projects"></div>
+                <div class="f5-combo__listbox" role="listbox" aria-label="Projects">
+          <div class="f5-option" role="option" data-value="kestrel" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">language</span></span><span class="f5-menu__label">Kestrel web</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="mobile" aria-selected="true"><span class="f5-menu__icon"><span class="f5-icon">smartphone</span></span><span class="f5-menu__label">Mobile app</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="api" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">api</span></span><span class="f5-menu__label">Public API</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="billing" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">credit_card</span></span><span class="f5-menu__label">Billing revamp</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="onboard" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">waving_hand</span></span><span class="f5-menu__label">Onboarding</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="growth" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">science</span></span><span class="f5-menu__label">Growth experiments</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="design" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">palette</span></span><span class="f5-menu__label">Design system</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+          <div class="f5-option" role="option" data-value="infra" aria-selected="false"><span class="f5-menu__icon"><span class="f5-icon">dns</span></span><span class="f5-menu__label">Infrastructure</span><span class="f5-icon f5-menu__check" aria-hidden="true">check</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-due-label">Due date</span>
+            <button type="button" class="f5-picker" id="d-due" aria-haspopup="dialog" aria-controls="d-due-pop" aria-labelledby="d-due-label d-due-value"><span class="f5-icon" aria-hidden="true">calendar_month</span><span class="f5-picker__value" id="d-due-value" data-placeholder="Pick a date"></span><span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+            <div class="f5-menu f5-datepicker" id="d-due-pop" popover="manual" aria-label="Choose a due date" data-f5-week-start="1">
+              <input name="due" value="2026-12-18" hidden>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-vol-label">Volume</span>
+            <div class="f5-slider" data-f5-suffix="%" style="--v:.64">
+              <input class="f5-slider__input" type="range" min="0" max="100" value="64" aria-labelledby="d-vol-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">64%</span></span>
+            </div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-lag-label">Alert when a goal is behind by</span>
+            <div class="f5-slider" data-f5-suffix="%" data-f5-ticks style="--v:.25">
+              <input class="f5-slider__input" type="range" min="10" max="50" step="5" value="20" aria-labelledby="d-lag-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">20%</span></span>
+            </div>
+            <div class="f5-slider-scale" aria-hidden="true"><span>10%</span><span>50%</span></div>
+          </div>
+          <div class="f5-field">
+            <span class="f5-label" id="d-dis-label">Disabled</span>
+            <div class="f5-slider f5-slider--sm" style="--v:.3">
+              <input class="f5-slider__input" type="range" min="0" max="10" value="3" disabled aria-labelledby="d-dis-label">
+              <span class="f5-slider__fill" aria-hidden="true"></span>
+              <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">3</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <span class="docs-label" style="margin-top:28px">Melting from an icon circle</span>
+    <div class="docs-demo" style="min-height:120px; align-items:flex-start">
+      <button type="button" class="f5-btn f5-btn--icon-end" aria-haspopup="dialog" aria-controls="d-ship-pop" id="d-ship"><span class="f5-btn__icon"><span class="f5-icon f5-menu-chevron">expand_more</span></span><span class="f5-btn__label">Ship <span class="f5-picker__value">Dec 21, 2026</span></span></button>
+      <div class="f5-menu f5-datepicker" id="d-ship-pop" popover="manual" aria-label="Choose a ship date" data-f5-min="2026-12-11" data-f5-max="2027-06-30">
+        <input name="ship" value="2026-12-21" hidden>
+      </div>
+    </div>
+    <span class="docs-label" style="margin-top:28px">File upload</span>
+    <div class="docs-field-grid" style="align-items:start">
+      <div class="f5-upload" data-f5-max-size="10MB" data-f5-simulate>
+        <label class="f5-upload__zone">
+          <input class="f5-upload__input" type="file" name="files" multiple accept=".pdf,.csv,image/*">
+          <span class="f5-upload__icon" aria-hidden="true"><span class="f5-icon">upload</span></span>
+          <span class="f5-upload__title">Drop files here</span>
+          <span class="f5-upload__hint">PDF, CSV or images, up to 10 MB each</span>
+          <span class="f5-btn" aria-hidden="true"><span class="f5-btn__icon"><span class="f5-icon">add</span></span><span class="f5-btn__label">Choose files</span></span>
+        </label>
+        <ul class="f5-upload__files" aria-label="Files"></ul>
+      </div>
+      <div class="f5-upload f5-upload--compact" data-f5-max-size="5MB" data-f5-simulate>
+        <label class="f5-upload__zone">
+          <input class="f5-upload__input" type="file" name="logo" accept="image/*">
+          <span class="f5-upload__icon" aria-hidden="true"><span class="f5-icon">add_photo_alternate</span></span>
+          <span class="f5-upload__text"><span class="f5-upload__title">Workspace logo</span><span class="f5-upload__hint">Drop an image, up to 5 MB</span></span>
+          <span class="f5-btn" aria-hidden="true">Choose</span>
+        </label>
+        <ul class="f5-upload__files" aria-label="Logo"></ul>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;button type="button" class="f5-picker" aria-haspopup="listbox" aria-controls="tz-pop"&gt;…&lt;/button&gt;
+&lt;div class="f5-menu f5-combo" id="tz-pop" popover="manual"&gt;
+  &lt;input name="tz" value="America/New_York" hidden&gt;
+  &lt;div class="f5-menu__list"&gt;
+    &lt;div class="f5-combo__search"&gt;&lt;input class="f5-combo__input" role="combobox" aria-label="Search"&gt;&lt;/div&gt;
+    &lt;div class="f5-combo__listbox" role="listbox"&gt;
+      &lt;div class="f5-option" role="option" data-value="America/New_York"&gt;…&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="f5-menu f5-datepicker" id="due-pop" popover="manual" data-f5-min="2026-01-01"&gt;
+  &lt;input name="due" value="2026-12-18" hidden&gt;
+&lt;/div&gt;
+&lt;div class="f5-slider" data-f5-suffix="%"&gt;&lt;input class="f5-slider__input" type="range"&gt;…&lt;/div&gt;
+&lt;script src="framework5/menu.js" defer&gt;&lt;/script&gt;
+&lt;script src="framework5/forms.js" defer&gt;&lt;/script&gt;</code></pre>
+  </section>
+
+  <!-- ================================================================ TOAST -->
+  <section class="docs-section" id="loading">
+    <header>
+      <p class="f5-eyebrow">Loading</p>
+      <h2 class="f5-h2">Loading overlay</h2>
+      <p>A spinner on a round backing and "Loading" on a pill, melted into one shape by concave fillets, so the backing hugs its contents instead of sitting in a box. The outline is a vector path with a 1px hairline; the backing and the spinner are solid. <code>.f5-loading</code> covers the page; add <code>--inline</code> to cover just its container. Size with <code>--f5-loader-u</code>.</p>
+    </header>
+    <div class="docs-glass-stage" style="position:relative; min-height:280px; overflow:hidden">
+      <div class="f5-grid f5-grid--3" aria-hidden="true" style="opacity:1">
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+        <div class="f5-skeleton" style="height:120px;border-radius:24px;background:var(--f5-surface-1)"></div>
+      </div>
+      <div class="f5-loading f5-loading--inline" role="status" aria-live="polite">
+        <div class="f5-loader">
+          <span class="f5-loader__spinner" aria-hidden="true"></span>
+          <span class="f5-loader__text">Loading</span>
+        </div>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-loading" role="status" aria-live="polite"&gt;
+  &lt;div class="f5-loader"&gt;
+    &lt;span class="f5-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="f5-loader__text"&gt;Loading&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="docs-section" id="errors">
+    <header>
+      <p class="f5-eyebrow">Errors</p>
+      <h2 class="f5-h2">Error states</h2>
+      <p>The loader's shape, for problems on the page. <code>--warning</code> (not that bad) puts a solid warning triangle on a backing that follows the triangle; <code>--critical</code> (bad) puts a solid circle with an X, both in the page accent, on a round backing. Either melts into a pill holding a title and a message, which grows with its text. Place one in a page's empty area, or inside <code>.f5-loading</code> to cover a page or container.</p>
+    </header>
+    <div class="docs-glass-stage" style="display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; padding:40px">
+      <div class="f5-errorstate f5-errorstate--warning" role="status">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+        <strong class="f5-errorstate__title">Some charts are out of date</strong>
+        <span class="f5-errorstate__text">We'll refresh them when the sync finishes.</span>
+      </div>
+      <div class="f5-errorstate f5-errorstate--critical" role="alert">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+        <strong class="f5-errorstate__title">Couldn't load this page</strong>
+        <span class="f5-errorstate__text">Check your connection, then try again.</span>
+      </div>
+      <div class="f5-errorstate f5-errorstate--warning" role="status">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+        <strong class="f5-errorstate__title">Read-only</strong>
+      </div>
+      <div class="f5-errorstate f5-errorstate--critical" role="alert">
+        <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">close</span></span>
+        <strong class="f5-errorstate__title">Offline</strong>
+      </div>
+    </div>
+<pre class="docs-code"><code>&lt;div class="f5-errorstate f5-errorstate--critical" role="alert"&gt;
+  &lt;span class="f5-errorstate__icon" aria-hidden="true"&gt;&lt;span class="f5-icon"&gt;close&lt;/span&gt;&lt;/span&gt;
+  &lt;strong class="f5-errorstate__title"&gt;Couldn't load this page&lt;/strong&gt;
+  &lt;span class="f5-errorstate__text"&gt;Check your connection, then try again.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="docs-section" id="toast">
+    <header>
+      <p class="f5-eyebrow">13</p>
+      <h2 class="f5-h2">Toast</h2>
+      <p>Glass, with the same icon-circle-in-pill geometry as the button (radius = icon/2 + gap). A toast is never taller than its icon circle: a title, plus at most one short line of small text. Place inside <code>.f5-toast-region</code> with <code>role="status"</code>. Errors stay calm and offer a way out.</p>
+    </header>
+    <div class="docs-glass-stage f5-stack" style="align-items:center; gap:12px">
+      <div class="f5-toast f5-toast--static f5-toast--success" role="status">
+        <span class="f5-toast__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
+        <span class="f5-toast__body"><span class="f5-toast__title">Changes saved</span><span class="f5-toast__text">Your profile is up to date.</span></span>
+        <button class="f5-toast__close" aria-label="Dismiss"><span class="f5-icon" aria-hidden="true">close</span></button>
+      </div>
+      <div class="f5-toast f5-toast--static" role="status">
+        <span class="f5-toast__icon"><span class="f5-icon" aria-hidden="true">delete</span></span>
+        <span class="f5-toast__body"><span class="f5-toast__title">Moved to trash</span></span>
+        <button class="f5-btn f5-btn--sm">Undo</button>
+      </div>
+      <div class="f5-toast f5-toast--static f5-toast--danger" role="alert">
+        <span class="f5-toast__icon"><span class="f5-icon" aria-hidden="true">wifi_off</span></span>
+        <span class="f5-toast__body"><span class="f5-toast__title">You're offline</span><span class="f5-toast__text">We'll send it when you reconnect.</span></span>
+        <button class="f5-btn f5-btn--sm">Retry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ MODAL -->
+  <section class="docs-section" id="modal">
+    <header>
+      <p class="f5-eyebrow">14</p>
+      <h2 class="f5-h2">Modal and sheet</h2>
+      <p>Glass dialog, 32px radius with an 8px gap, so the close button and footer pills are concentric with its corners. Open with <code>popovertarget</code> (no JS) or <code>dialog.showModal()</code>. <code>--sheet</code> anchors it to the bottom, as on small screens.</p>
+    </header>
+    <div class="docs-demo">
+      <button class="f5-btn" popovertarget="demo-modal"><span class="f5-btn__icon"><span class="f5-icon">open_in_new</span></span><span class="f5-btn__label">Open modal</span></button>
+      <button class="f5-btn" popovertarget="demo-sheet"><span class="f5-btn__icon"><span class="f5-icon">vertical_align_bottom</span></span><span class="f5-btn__label">Open sheet</span></button>
+    </div>
+    <span class="docs-label">Inline preview</span>
+    <div class="docs-glass-stage">
+      <div class="f5-modal docs-inline-modal" open style="position:relative; inset:auto; margin:0 auto; display:flex; animation:none" role="dialog" aria-labelledby="pm-title">
+        <div class="f5-modal__head">
+          <div>
+            <h3 class="f5-modal__title" id="pm-title">Delete project?</h3>
+            <p class="f5-modal__desc">"Website redesign" and its 48 files go to trash for 30 days.</p>
+          </div>
+          <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+        </div>
+        <div class="f5-modal__body">
+          <label class="f5-choice"><input class="f5-check" type="checkbox"><span>Also remove shared links</span></label>
+        </div>
+        <div class="f5-modal__foot">
+          <button class="f5-btn">Keep project</button>
+          <button class="f5-btn f5-btn--danger"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete project</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="f5-modal" id="demo-modal" popover aria-labelledby="dm-title" role="dialog">
+      <div class="f5-modal__head">
+        <div><h3 class="f5-modal__title" id="dm-title">Invite people</h3><p class="f5-modal__desc">They'll get an email with a link.</p></div>
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" popovertarget="demo-modal" popovertargetaction="hide" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+      </div>
+      <div class="f5-modal__body">
+        <div class="f5-field"><label class="f5-label" for="inv">Email addresses</label><input class="f5-input" id="inv" placeholder="name@company.com"><p class="f5-hint">Separate with commas or spaces.</p></div>
+      </div>
+      <div class="f5-modal__foot">
+        <button class="f5-btn" popovertarget="demo-modal" popovertargetaction="hide">Cancel</button>
+        <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">send</span></span><span class="f5-btn__label">Send invites</span></button>
+      </div>
+    </div>
+    <div class="f5-modal f5-modal--sheet" id="demo-sheet" popover aria-labelledby="ds-title" role="dialog">
+      <div class="f5-modal__head">
+        <div><h3 class="f5-modal__title" id="ds-title">Share</h3></div>
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" popovertarget="demo-sheet" popovertargetaction="hide" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+      </div>
+      <div class="f5-modal__body f5-modal__body--plain">
+        <ul class="f5-list">
+          <li><button class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">link</span></span><span class="f5-list__body"><span class="f5-list__title">Copy link</span></span></button></li>
+          <li><button class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">mail</span></span><span class="f5-list__body"><span class="f5-list__title">Email</span></span></button></li>
+          <li><button class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">qr_code_2</span></span><span class="f5-list__body"><span class="f5-list__title">Show QR code</span></span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ANNOUNCEMENT -->
+  <section class="docs-section" id="announce">
+    <header>
+      <p class="f5-eyebrow">14b</p>
+      <h2 class="f5-h2">Announcement</h2>
+      <p>A short "what's new" line for the top left of a page, in the normal flow. The accent icon circle sits in a round notch carved into the info pill, the same shape as buttons.</p>
+    </header>
+    <a class="f5-announce" href="#announce">
+      <span class="f5-announce__icon" aria-hidden="true"><span class="f5-icon">bolt</span></span>
+      <span class="f5-announce__body"><strong>New</strong> Weekly digests that write themselves<span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+    </a>
+  </section>
+
+  <!-- ================================================================ ACTION BAR -->
+  <section class="docs-section" id="action-bar">
+    <header>
+      <p class="f5-eyebrow">15</p>
+      <h2 class="f5-h2">Action bar</h2>
+      <p>Framework5 is headless: there is no top bar. Page actions that must stay in reach (save, discard, bulk actions) float in a glass pill that docks just above the bottom navbar, near the thumb. Its radius is 48/2 + 6, so the 48px buttons inside sit concentric with its ends.</p>
+    </header>
+    <div class="docs-glass-stage">
+      <div class="f5-actionbar" style="position:relative; bottom:auto">
+        <p class="f5-actionbar__title">3 unsaved changes</p>
+        <div class="f5-actionbar__actions">
+          <button class="f5-btn f5-btn--ghost">Discard</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TABLE -->
+  <section class="docs-section" id="table">
+    <header>
+      <p class="f5-eyebrow">16</p>
+      <h2 class="f5-h2">Table</h2>
+      <p>Hairline rows, tabular numbers aligned to the end, horizontal scroll inside <code>.f5-table-wrap</code> on small screens. With <code>table.js</code>, headers marked <code>data-f5-sort</code> become sort pills (the sorted column's arrow sits in a solid accent circle) and <code>.f5-table--select</code> rows can be picked: click a row or its checkbox, Shift+click for a range, Escape to clear. While rows are selected, the navbar below morphs into the bulk actions.</p>
+    </header>
+    <section class="f5-widget">
+      <header class="f5-widget__head"><h3 class="f5-widget__title">Invoices</h3>
+        <div class="f5-widget__actions"><button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">Export CSV</span></button></div>
+      </header>
+      <div class="f5-widget__body f5-widget__body--tight">
+        <div class="f5-table-wrap">
+          <table class="f5-table f5-table--select" id="invoice-table">
+            <thead><tr><th scope="col" class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select all invoices"></th><th scope="col" data-f5-sort>Client</th><th scope="col" data-f5-sort>Invoice</th><th scope="col" data-f5-sort>Status</th><th scope="col" data-f5-sort="date" aria-sort="descending">Issued</th><th scope="col" class="f5-table__num" data-f5-sort="number" data-f5-sort-first="descending">Amount</th></tr></thead>
+            <tbody>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2041, Northwind"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind</span></td><td class="f5-table__muted">INV-2041</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-02">Nov 2</td><td class="f5-table__num" data-sort="1280.00">$1,280.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2042, Contoso"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">INV-2042</td><td><span class="f5-badge f5-badge--outline">Draft</span></td><td class="f5-table__muted" data-sort="2026-11-09">Nov 9</td><td class="f5-table__num" data-sort="640.50">$640.50</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2043, Fabrikam"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">INV-2043</td><td><span class="f5-badge f5-badge--danger">Overdue</span></td><td class="f5-table__muted" data-sort="2026-10-18">Oct 18</td><td class="f5-table__num" data-sort="12900.00">$12,900.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2044, Litware"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">INV-2044</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-21">Nov 21</td><td class="f5-table__num" data-sort="3075.25">$3,075.25</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2045, Adventure Works"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">AD</span>Adventure Works</span></td><td class="f5-table__muted">INV-2045</td><td><span class="f5-badge f5-badge--outline">Draft</span></td><td class="f5-table__muted" data-sort="2026-12-01">Dec 1</td><td class="f5-table__num" data-sort="415.00">$415.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2046, Tailspin Toys"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">TS</span>Tailspin Toys</span></td><td class="f5-table__muted">INV-2046</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-14">Nov 14</td><td class="f5-table__num" data-sort="8210.75">$8,210.75</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2047, Wide World Importers"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">WW</span>Wide World Importers</span></td><td class="f5-table__muted">INV-2047</td><td><span class="f5-badge f5-badge--danger">Overdue</span></td><td class="f5-table__muted" data-sort="2026-10-30">Oct 30</td><td class="f5-table__num" data-sort="2560.00">$2,560.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2048, Proseware"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">PR</span>Proseware</span></td><td class="f5-table__muted">INV-2048</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-12-05">Dec 5</td><td class="f5-table__num" data-sort="990.00">$990.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <p class="docs-label" style="margin-top:28px">Markup</p>
+<pre class="docs-code">&lt;table class="f5-table f5-table--select" id="invoices"&gt;
+  &lt;thead&gt;&lt;tr&gt;
+    &lt;th scope="col" class="f5-table__select"&gt;&lt;input type="checkbox" class="f5-check" aria-label="Select all invoices"&gt;&lt;/th&gt;
+    &lt;th scope="col" data-f5-sort&gt;Client&lt;/th&gt;                          &lt;!-- text, natural order --&gt;
+    &lt;th scope="col" data-f5-sort="date" aria-sort="descending"&gt;Issued&lt;/th&gt;   &lt;!-- sorted on load --&gt;
+    &lt;th scope="col" class="f5-table__num" data-f5-sort="number"&gt;Amount&lt;/th&gt;
+  &lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td class="f5-table__select"&gt;&lt;input type="checkbox" class="f5-check" aria-label="Select INV-2041, Northwind"&gt;&lt;/td&gt;
+      &lt;td&gt;Northwind&lt;/td&gt;
+      &lt;td data-sort="2026-11-02"&gt;Nov 2&lt;/td&gt;          &lt;!-- data-sort overrides the text --&gt;
+      &lt;td class="f5-table__num"&gt;$1,280.00&lt;/td&gt;
+    &lt;/tr&gt; …
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;!-- inside the page's navbar: shown while rows are selected --&gt;
+&lt;div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected invoices" data-f5-bulk-for="invoices"&gt;
+  &lt;span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count&gt;0&lt;/span&gt;
+  &lt;p class="f5-navbar__prompt-text" aria-live="polite"&gt;&lt;span class="f5-navbar__prompt-num"&gt;&lt;strong data-f5-selected-count&gt;0&lt;/strong&gt; &lt;/span&gt;selected&lt;/p&gt;
+  &lt;button class="f5-btn" data-f5-bulk-action="archive"&gt;…archive… Archive&lt;/button&gt;
+  &lt;button class="f5-btn f5-btn--danger" data-f5-bulk-action="delete"&gt;…delete… Delete&lt;/button&gt;
+  &lt;button class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"&gt;…close…&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script src="framework5/table.js" defer&gt;&lt;/script&gt;
+table.addEventListener('f5:bulkaction', e =&gt; { e.detail.action; e.detail.rows; });</pre>
+  </section>
+
+  <!-- ================================================================ TOOLTIP -->
+  <section class="docs-section" id="tooltip">
+    <header>
+      <p class="f5-eyebrow">17</p>
+      <h2 class="f5-h2">Tooltip</h2>
+      <p>Shows on hover after 300ms and instantly on keyboard focus. Link it with <code>aria-describedby</code>; icon-only buttons still need their own <code>aria-label</code>.</p>
+    </header>
+    <div class="docs-demo" style="padding-top:48px" id="tip-demo">
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--icon" aria-label="Copy link" aria-describedby="tip-1"><span class="f5-btn__icon"><span class="f5-icon">link</span></span></button>
+        <span class="f5-tooltip" role="tooltip" id="tip-1">Copy link <kbd>⌘C</kbd></span>
+      </span>
+      <span class="f5-tooltip-host">
+        <button class="f5-btn f5-btn--icon" aria-label="Archive" aria-describedby="tip-2"><span class="f5-btn__icon"><span class="f5-icon">archive</span></span></button>
+        <span class="f5-tooltip f5-tooltip--below" role="tooltip" id="tip-2">Archive</span>
+      </span>
+      <span class="f5-muted f5-small">Shortcut hint: <kbd class="f5-kbd">⌘</kbd> <kbd class="f5-kbd">K</kbd></span>
+    </div>
+  </section>
+
+  <!-- ================================================================ DIVIDER -->
+  <section class="docs-section" id="divider">
+    <header>
+      <p class="f5-eyebrow">18</p>
+      <h2 class="f5-h2">Divider</h2>
+      <p>Quiet hairlines: plain, labelled, vertical.</p>
+    </header>
+    <section class="f5-widget"><div class="f5-widget__body">
+      <p class="f5-muted" style="margin:0">Above the line</p>
+      <hr class="f5-divider">
+      <div class="f5-divider" role="separator">or continue with</div>
+      <div class="docs-demo" style="gap:0">
+        <span class="f5-muted">Left</span><span class="f5-divider f5-divider--vertical" role="separator" aria-orientation="vertical"></span><span class="f5-muted">Right</span>
+      </div>
+    </div></section>
+  </section>
+</div>
+
+<!-- The live floating navbar -->
+<nav class="f5-navbar" aria-label="Primary" id="nav-live">
+  <div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected invoices" data-f5-bulk-for="invoice-table">
+    <span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count>0</span>
+    <p class="f5-navbar__prompt-text" aria-live="polite"><span class="f5-navbar__prompt-num"><strong data-f5-selected-count>0</strong> </span>selected</p>
+    <button type="button" class="f5-btn" data-f5-bulk-action="archive"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">archive</span></span><span class="f5-btn__label">Archive</span></button>
+    <button type="button" class="f5-btn f5-btn--danger" data-f5-bulk-action="delete"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">delete</span></span><span class="f5-btn__label">Delete</span></button>
+    <button type="button" class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">close</span></span></button>
+  </div>
+  <a class="f5-navbar__item" href="#widget" aria-current="page"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="#button"><span class="f5-navbar__label">Buttons</span><span class="f5-icon" aria-hidden="true">smart_button</span></a>
+  <a class="f5-navbar__item" href="#forms"><span class="f5-navbar__label">Forms</span><span class="f5-icon" aria-hidden="true">edit_note</span></a>
+  <a class="f5-navbar__item" href="#table"><span class="f5-navbar__label">Data</span><span class="f5-icon" aria-hidden="true">table_chart</span></a>
+  <a class="f5-navbar__item" href="#modal"><span class="f5-navbar__label">Overlays</span><span class="f5-icon" aria-hidden="true">layers</span></a>
+</nav>
+
+<script>
+  // Docs-only: accent picker (hidden without JS) and indeterminate demo.
+  document.getElementById('indet').indeterminate = true;
+  const picker = document.getElementById('accent-picker');
+  picker.style.display = '';
+  picker.addEventListener('change', e => document.documentElement.dataset.f5Accent = e.target.value);
+  // Menu demo: the sort button names the chosen order.
+  document.getElementById('m-sort').addEventListener('f5:select', e => {
+    document.querySelector('#t-sort .f5-btn__label').textContent = 'Sort by ' + e.detail.item.querySelector('.f5-menu__label').textContent.toLowerCase();
+  });
+  // Docs-only: what the bulk actions do in this demo.
+  document.getElementById('invoice-table').addEventListener('f5:bulkaction', e => {
+    const { action, rows } = e.detail;
+    if (action === 'archive') {
+      rows.forEach(r => { const b = r.querySelector('.f5-badge'); b.className = 'f5-badge f5-badge--outline'; b.textContent = 'Archived'; });
+      F5Table.clear(e.currentTarget);
+    } else if (action === 'delete') {
+      rows.forEach(r => r.classList.add('is-leaving'));
+      setTimeout(() => rows.forEach(r => r.remove()), 200);
+    }
+  });
+</script>
+<script src="../framework5/events.js" defer></script>
+<script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/menu.js" defer></script>
+<script src="../framework5/forms.js" defer></script>
+<script src="../framework5/table.js" defer></script>
+</body>
+</html>

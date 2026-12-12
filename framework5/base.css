@@ -1,0 +1,490 @@
+/* ==========================================================================
+   Framework5 — base.css
+   Reset, typography, layout utilities, icons, glass, concentric corners.
+
+   CONCENTRIC CORNERS — how to use (tested 4 levels deep, through wrapper
+   elements, widget-in-widget, and a root component inside a nest):
+
+   1. Root container: sets its own radius and gap, and exposes the inner radius.
+        .thing {
+          --f5-r: var(--f5-radius-xl);   <- its own radius
+          --f5-p: 10px;                  <- gap from its edge to its children
+          border-radius: var(--f5-r);
+          padding: var(--f5-p);
+          --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+        }
+   2. Leaf child:   border-radius: var(--f5-inner-r);
+      (plain wrapper elements in between are fine: the value inherits.)
+   3. A child that is itself a container: add class "f5-nest" in the markup
+      and set only --f5-p. Its --f5-r becomes the parent's inner radius:
+        <section class="f5-widget">
+          <div class="f5-widget f5-nest" style="--f5-p: 8px"> ... </div>
+        </section>
+      .f5-nest beats a component's own --f5-r (it uses an ID-level
+      :not(#f5-n) bump on purpose), so a nested widget follows its parent.
+
+   Why it is built this way: an element cannot read its parent's
+   --f5-inner-r and also define its own --f5-inner-r (custom properties
+   resolve on the element itself, so that is a cycle). So the hand-off uses
+   other names:
+     - a non-nest parent of a nest copies its inner radius to --f5-x0 (:has);
+     - a nest reads --f5-x0, and publishes its own inner radius as --f5-x1
+       for a directly nested nest, which reads --f5-x1 and resets it with
+       `inherit`, publishes --f5-x2, and so on to --f5-x4 (5 direct levels;
+       any wrapper element in between restarts the chain at --f5-x0).
+   Never write --f5-x* yourself. Never read var(--f5-inner-r) for an
+   element's own radius when that element also writes --f5-inner-r.
+
+   Pills: radius = height / 2 (use --f5-radius-pill). A circle inset by p
+   inside a pill of height h has diameter h - 2p and is concentric for free.
+   ========================================================================== */
+
+/* ---- Concentric nest helper -------------------------------------------- */
+:where(.f5-nest) {
+  --f5-p: 0px;
+  --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+  border-radius: var(--f5-r);
+}
+:where(:has(> .f5-nest):not(.f5-nest)) {
+  --f5-x0: var(--f5-inner-r);
+}
+/* Component parts that expose their inner radius as --f5-child-r
+   (components.css widget/modal chain) hand that to a nest instead. */
+:where(.f5-widget__body, .f5-modal, .f5-modal__body):has(> .f5-nest):not(.f5-nest) {
+  --f5-x0: var(--f5-child-r);
+}
+.f5-nest:not(#f5-n) {
+  --f5-r: var(--f5-x0, var(--f5-radius-lg));
+  --f5-x1: var(--f5-inner-r);
+}
+.f5-nest > .f5-nest:not(#f5-n) {
+  --f5-r: var(--f5-x1);
+  --f5-x1: inherit;
+  --f5-x2: var(--f5-inner-r);
+}
+.f5-nest > .f5-nest > .f5-nest:not(#f5-n) {
+  --f5-r: var(--f5-x2);
+  --f5-x2: inherit;
+  --f5-x3: var(--f5-inner-r);
+}
+.f5-nest > .f5-nest > .f5-nest > .f5-nest:not(#f5-n) {
+  --f5-r: var(--f5-x3);
+  --f5-x3: inherit;
+  --f5-x4: var(--f5-inner-r);
+}
+.f5-nest > .f5-nest > .f5-nest > .f5-nest > .f5-nest:not(#f5-n) {
+  --f5-r: var(--f5-x4);
+  --f5-x4: inherit;
+}
+
+/* Inner-radius utility for leaf children */
+.f5-inner { border-radius: var(--f5-inner-r, var(--f5-radius-md)); }
+
+/* ---- Reset -------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+  scrollbar-color: var(--f5-surface-3) transparent;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--f5-bg);
+  color: var(--f5-text);
+  font-family: var(--f5-font);
+  font-size: var(--f5-fs-md);
+  font-weight: var(--f5-fw-regular);
+  line-height: var(--f5-lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:where(button, [role="button"], a, label, select, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--f5-fw-bold);
+  line-height: var(--f5-lh-tight);
+  letter-spacing: var(--f5-tracking-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--f5-line-strong);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--f5-dur-fast) var(--f5-ease);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--f5-line);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+::selection {
+  background: var(--f5-accent-soft);
+  color: var(--f5-text);
+}
+
+/* Focus: visible ring for keyboard users only */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--f5-focus-width) solid var(--f5-accent);
+  outline-offset: var(--f5-focus-offset);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Typography ---------------------------------------------------------- */
+.f5-display {
+  font-family: var(--f5-font-display);
+  font-size: var(--f5-fs-5xl);
+  font-weight: var(--f5-fw-black);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.f5-h1 {
+  font-size: var(--f5-fs-4xl);
+  font-weight: var(--f5-fw-bold);
+  line-height: var(--f5-lh-tight);
+  letter-spacing: -0.03em;
+}
+
+.f5-h2 {
+  font-size: var(--f5-fs-3xl);
+  font-weight: var(--f5-fw-bold);
+  line-height: var(--f5-lh-tight);
+  letter-spacing: var(--f5-tracking-tight);
+}
+
+.f5-h3 {
+  font-size: var(--f5-fs-2xl);
+  font-weight: var(--f5-fw-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.f5-h4 {
+  font-size: var(--f5-fs-lg);
+  font-weight: var(--f5-fw-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--f5-tracking-snug);
+}
+
+.f5-body {
+  font-size: var(--f5-fs-md);
+  line-height: var(--f5-lh-body);
+}
+
+.f5-lead {
+  font-size: var(--f5-fs-lg);
+  line-height: 1.45;
+  color: var(--f5-text-2);
+}
+
+.f5-small {
+  font-family: var(--f5-font-ui);
+  font-size: var(--f5-fs-sm);
+  line-height: 1.45;
+}
+
+.f5-caption {
+  font-family: var(--f5-font-ui);
+  font-size: var(--f5-fs-xs);
+  line-height: 1.4;
+  color: var(--f5-text-2);
+}
+
+.f5-eyebrow {
+  font-family: var(--f5-font-eyebrow);
+  font-size: var(--f5-fs-xs);
+  font-weight: var(--f5-fw-regular);
+  line-height: 1.3;
+  letter-spacing: var(--f5-tracking-wide);
+  text-transform: uppercase;
+  color: var(--f5-text-2);
+}
+
+.f5-muted {
+  color: var(--f5-text-2);
+}
+
+.f5-subtle {
+  color: var(--f5-text-3);
+}
+
+.f5-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.f5-prose {
+  max-width: var(--f5-measure);
+}
+
+.f5-prose > * + * {
+  margin-top: 1em;
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+.f5-container {
+  width: 100%;
+  max-width: calc(var(--f5-container) + 2 * var(--f5-gutter));
+  margin-inline: auto;
+  padding-inline: var(--f5-gutter);
+}
+
+.f5-page {
+  padding-top: var(--f5-space-6);
+  padding-bottom: calc(var(--f5-navbar-clearance) + env(safe-area-inset-bottom, 0px));
+}
+
+.f5-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--f5-gap, var(--f5-space-4));
+}
+
+.f5-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--f5-gap, var(--f5-space-3));
+}
+
+/* Gap modifiers for stack / row / grid */
+.f5-gap-1 { --f5-gap: var(--f5-space-1); }
+.f5-gap-2 { --f5-gap: var(--f5-space-2); }
+.f5-gap-3 { --f5-gap: var(--f5-space-3); }
+.f5-gap-4 { --f5-gap: var(--f5-space-4); }
+.f5-gap-5 { --f5-gap: var(--f5-space-5); }
+.f5-gap-6 { --f5-gap: var(--f5-space-6); }
+.f5-gap-7 { --f5-gap: var(--f5-space-7); }
+.f5-gap-8 { --f5-gap: var(--f5-space-8); }
+
+.f5-spread {
+  justify-content: space-between;
+}
+
+.f5-grid {
+  display: grid;
+  gap: var(--f5-gap, var(--f5-space-4));
+  grid-template-columns: repeat(var(--f5-cols, 1), minmax(0, 1fr));
+}
+
+.f5-grid--2 { --f5-cols: 2; }
+.f5-grid--3 { --f5-cols: 3; }
+.f5-grid--4 { --f5-cols: 4; }
+
+/* Auto-fit grid: as many columns as fit at >= --f5-min */
+.f5-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--f5-min, 260px), 100%), 1fr));
+}
+
+.f5-span-2 { grid-column: span 2; }
+.f5-span-full { grid-column: 1 / -1; }
+
+@media (max-width: 1024px) {
+  .f5-grid--4 { --f5-cols: 2; }
+  .f5-grid--3 { --f5-cols: 2; }
+}
+
+@media (max-width: 640px) {
+  .f5-grid--2,
+  .f5-grid--3,
+  .f5-grid--4 { --f5-cols: 1; }
+  .f5-span-2 { grid-column: auto; }
+}
+
+/* ---- Icons: Material Symbols Rounded, filled by default ------------------ */
+.f5-icon {
+  font-family: var(--f5-font-icon);
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--f5-icon-size, 24px);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" var(--f5-icon-fill, 1), "wght" var(--f5-icon-wght, 500), "GRAD" 0, "opsz" 24;
+}
+
+.f5-icon--outline { --f5-icon-fill: 0; }
+.f5-icon--sm { --f5-icon-size: 18px; }
+.f5-icon--lg { --f5-icon-size: 32px; }
+.f5-icon--xl { --f5-icon-size: 48px; }
+
+/* ---- Glass (floating elements only) -------------------------------------- */
+.f5-glass {
+  background: var(--f5-glass-bg-solid);
+  border: 1px solid var(--f5-glass-line);
+  box-shadow: var(--f5-glass-highlight), var(--f5-shadow-float);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .f5-glass {
+    background: var(--f5-glass-bg);
+    -webkit-backdrop-filter: var(--f5-glass-filter);
+    backdrop-filter: var(--f5-glass-filter);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .f5-glass {
+    background: var(--f5-glass-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---- Accessibility helpers ---------------------------------------------- */
+.f5-visually-hidden:not(:focus):not(:active) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.f5-skip-link {
+  position: absolute;
+  left: var(--f5-space-4);
+  top: var(--f5-space-4);
+  z-index: var(--f5-z-toast);
+  padding: var(--f5-space-2) var(--f5-space-4);
+  border-radius: var(--f5-radius-pill);
+  background: var(--f5-accent);
+  color: var(--f5-on-accent);
+  transform: translateY(-200%);
+}
+
+.f5-skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --f5-dur-fast: 0ms;
+    --f5-dur: 0ms;
+    --f5-dur-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---- Responsive visibility (breakpoints: tokens.css) --------------------- */
+@media (max-width: 480px)  { .f5-hide-below-sm { display: none !important; } }
+@media (max-width: 640px)  { .f5-hide-below-md { display: none !important; } }
+@media (max-width: 1024px) { .f5-hide-below-lg { display: none !important; } }
+@media (min-width: 481px)  { .f5-only-below-sm { display: none !important; } }
+@media (min-width: 641px)  { .f5-only-below-md { display: none !important; } }
+@media (min-width: 1025px) { .f5-only-below-lg { display: none !important; } }

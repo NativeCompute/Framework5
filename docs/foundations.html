@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundations · Framework5</title>
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Page-only styles for the foundations doc. Uses tokens only. */
+    .doc-section { padding-block: var(--f5-space-8) 0; }
+    .doc-section > header { margin-bottom: var(--f5-space-5); }
+    .doc-section > header p { margin-top: var(--f5-space-2); max-width: 60ch; }
+    .doc-card {
+      --f5-r: var(--f5-radius-xl);
+      --f5-p: var(--f5-space-5);
+      --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+      background: var(--f5-surface-1);
+      border-radius: var(--f5-r);
+      padding: var(--f5-p);
+      box-shadow: inset 0 0 0 1px var(--f5-line);
+    }
+    code, .doc-code {
+      font-family: var(--f5-font-mono);
+      font-size: 0.82em;
+      color: var(--f5-text-2);
+    }
+    pre.doc-code {
+      background: var(--f5-surface-inset);
+      border-radius: var(--f5-inner-r);
+      padding: var(--f5-space-4);
+      overflow-x: auto;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    /* Swatches */
+    .swatch { display: flex; flex-direction: column; gap: var(--f5-space-2); min-width: 0; }
+    .swatch__chip {
+      height: 72px;
+      border-radius: var(--f5-inner-r);
+      box-shadow: inset 0 0 0 1px var(--f5-line);
+      display: flex; align-items: flex-end; padding: var(--f5-space-2) var(--f5-space-3);
+      font-family: var(--f5-font-ui); font-size: var(--f5-fs-xs);
+    }
+    .swatch__name { font-family: var(--f5-font-ui); font-size: var(--f5-fs-sm); }
+    .swatch__val { font-family: var(--f5-font-mono); font-size: 12px; color: var(--f5-text-3); }
+
+    .theme {
+      display: grid;
+      grid-template-columns: 9rem repeat(4, minmax(0, 1fr));
+      gap: var(--f5-space-3);
+      align-items: center;
+    }
+    .theme + .theme { margin-top: var(--f5-space-4); padding-top: var(--f5-space-4); border-top: 1px solid var(--f5-line); }
+    .theme__chip {
+      height: 56px; border-radius: var(--f5-radius-md);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: var(--f5-space-3);
+      font-family: var(--f5-font-mono); font-size: 12px;
+    }
+    .theme__demo {
+      display: inline-flex; align-items: center; gap: var(--f5-space-3);
+      height: 48px; padding: 4px 20px 4px 4px;
+      border-radius: var(--f5-radius-pill);
+      font-weight: var(--f5-fw-semibold);
+    }
+    .theme__demo-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+    }
+    @media (max-width: 860px) {
+      .theme { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .theme > .f5-h4 { grid-column: 1 / -1; }
+    }
+
+    /* Type specimens */
+    .type-row {
+      display: grid; grid-template-columns: 11rem 1fr; gap: var(--f5-space-4);
+      align-items: baseline; padding-block: var(--f5-space-4);
+      border-top: 1px solid var(--f5-line);
+    }
+    .type-row:first-child { border-top: 0; padding-top: 0; }
+    .type-row > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 640px) { .type-row { grid-template-columns: 1fr; gap: var(--f5-space-1); } }
+
+    .font-card h3 { margin-bottom: var(--f5-space-1); }
+    .font-card__big { font-size: var(--f5-fs-3xl); line-height: 1.05; margin-block: var(--f5-space-4) var(--f5-space-2); letter-spacing: -0.02em; }
+
+    /* Spacing + radii */
+    .space-row { display: grid; grid-template-columns: 8.5rem 3.5rem 1fr; gap: var(--f5-space-3); align-items: center; padding-block: 6px; }
+    .space-bar { height: 12px; border-radius: var(--f5-radius-pill); background: var(--f5-accent); }
+    .radius-box {
+      aspect-ratio: 1; background: var(--f5-surface-2);
+      box-shadow: inset 0 0 0 1px var(--f5-line-strong);
+      display: flex; align-items: flex-end; padding: var(--f5-space-3);
+    }
+
+    /* Concentric demo */
+    .cc-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--f5-space-5); align-items: start; }
+    .cc-stage > * { min-width: 0; }
+    @media (max-width: 860px) { .cc-stage { grid-template-columns: 1fr; } }
+    .cc-root {
+      --f5-r: var(--cc-r, 48px);
+      --f5-p: var(--cc-p1, 16px);
+      --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+      border-radius: var(--f5-r);
+      padding: var(--f5-p);
+      background: var(--f5-surface-1);
+      box-shadow: inset 0 0 0 1px var(--f5-line-strong);
+    }
+    .cc-l1 { --f5-p: var(--cc-p2, 14px); background: var(--f5-surface-inset); box-shadow: inset 0 0 0 1px var(--f5-line); padding: var(--f5-p); }
+    .cc-l2 { --f5-p: var(--cc-p3, 12px); background: var(--f5-surface-2); padding: var(--f5-p); }
+    .cc-l3 { --f5-p: 0px; background: var(--f5-accent); color: var(--f5-on-accent); padding: var(--f5-space-4); min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .cc-tag { font-family: var(--f5-font-mono); font-size: 12px; color: var(--f5-text-2); margin-bottom: var(--f5-space-2); }
+    .cc-l3 .cc-tag { color: inherit; opacity: .8; margin: 0; }
+    .cc-guides .cc-root, .cc-guides .cc-l1, .cc-guides .cc-l2, .cc-guides .cc-l3 { outline: 1px dashed rgba(var(--f5-accent-rgb) / .5); outline-offset: -1px; }
+    .cc-wrong .cc-l1, .cc-wrong .cc-l2, .cc-wrong .cc-l3 { border-radius: var(--cc-r, 48px) !important; }
+
+    .control { display: grid; grid-template-columns: 7rem 1fr 3.5rem; gap: var(--f5-space-3); align-items: center; }
+    .control input[type="range"] { accent-color: var(--f5-accent); width: 100%; min-height: var(--f5-hit); }
+    .control output { font-family: var(--f5-font-mono); font-size: 13px; text-align: right; color: var(--f5-text-2); }
+    .toggle { display: flex; align-items: center; gap: var(--f5-space-2); min-height: var(--f5-hit); font-family: var(--f5-font-ui); font-size: var(--f5-fs-sm); cursor: pointer; }
+    .toggle input { accent-color: var(--f5-accent); width: 18px; height: 18px; }
+    .readout { font-family: var(--f5-font-mono); font-size: 13px; color: var(--f5-text-2); line-height: 1.8; }
+    .readout b { color: var(--f5-text); font-weight: 500; }
+
+    .accent-picker { display: flex; flex-wrap: wrap; gap: var(--f5-space-2); }
+    .accent-picker button {
+      display: inline-flex; align-items: center; gap: var(--f5-space-2);
+      min-height: var(--f5-hit); padding: 0 var(--f5-space-4) 0 var(--f5-space-2);
+      border-radius: var(--f5-radius-pill); background: var(--f5-surface-2);
+      font-family: var(--f5-font-ui); font-size: var(--f5-fs-sm);
+      transition: background var(--f5-dur-fast) var(--f5-ease);
+    }
+    .accent-picker button:hover { background: var(--f5-surface-3); }
+    .accent-picker button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--f5-text); }
+    .accent-picker i { width: 28px; height: 28px; border-radius: 50%; display: block; }
+
+    .glass-demo {
+      position: relative; overflow: hidden; height: 220px;
+      border-radius: var(--f5-inner-r);
+      background:
+        radial-gradient(circle at 20% 30%, rgba(var(--f5-accent-rgb) / .9), transparent 40%),
+        radial-gradient(circle at 75% 70%, #4d9fff, transparent 38%),
+        radial-gradient(circle at 60% 20%, #ff4fa3, transparent 30%),
+        var(--f5-surface-inset);
+    }
+    .glass-demo .f5-glass {
+      position: absolute; left: 50%; bottom: 20px; translate: -50% 0;
+      display: flex; gap: var(--f5-space-1); padding: 6px; border-radius: var(--f5-radius-pill);
+    }
+    .glass-demo .f5-glass span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+    .glass-demo .f5-glass span:first-child { background: rgba(255,255,255,.1); }
+  </style>
+</head>
+<body>
+  <a class="f5-skip-link" href="#main">Skip to content</a>
+  <main id="main" class="f5-page">
+    <div class="f5-container">
+
+      <header class="f5-stack f5-gap-4">
+        <p class="f5-eyebrow">Framework5 · Foundations</p>
+        <h1 class="f5-display">Tokens, type<br>and corners.</h1>
+        <p class="f5-lead">Everything a Framework5 page is built from: color and accent themes, the type scale, spacing, radii, glass, and the concentric-corner rule. Pick an accent below to retheme the whole page.</p>
+        <div class="accent-picker" role="group" aria-label="Accent theme">
+          <button type="button" data-accent="orange" aria-pressed="true"><i style="background:#ff6b1a"></i>Orange</button>
+          <button type="button" data-accent="lime" aria-pressed="false"><i style="background:#9dff3a"></i>Lime</button>
+          <button type="button" data-accent="blue" aria-pressed="false"><i style="background:#4d9fff"></i>Blue</button>
+          <button type="button" data-accent="pink" aria-pressed="false"><i style="background:#ff4fa3"></i>Pink</button>
+          <button type="button" data-accent="yellow" aria-pressed="false"><i style="background:#ffd60a"></i>Yellow</button>
+        </div>
+      </header>
+
+      <!-- ================= COLOR ================= -->
+      <section class="doc-section" aria-labelledby="color">
+        <header>
+          <p class="f5-eyebrow">01</p>
+          <h2 class="f5-h2" id="color">Color</h2>
+          <p class="f5-muted">Dark only. One plain, very dark background, surfaces that step lighter as they rise, and near-white text. Every text token is at least 4.5:1 on the background and on surface-1.</p>
+        </header>
+
+        <div class="doc-card f5-stack f5-gap-5">
+          <h3 class="f5-h4">Surfaces</h3>
+          <div class="f5-grid f5-grid--auto" style="--f5-min: 150px">
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-bg)"></div><span class="swatch__name">--f5-bg</span><span class="swatch__val">#0f0f11 · page</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-surface-inset)"></div><span class="swatch__name">--f5-surface-inset</span><span class="swatch__val">#121214 · inner rect</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-surface-1)"></div><span class="swatch__name">--f5-surface-1</span><span class="swatch__val">#1a1a1d · widget shell</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-surface-2)"></div><span class="swatch__name">--f5-surface-2</span><span class="swatch__val">#26262a · button, input</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-surface-3)"></div><span class="swatch__name">--f5-surface-3</span><span class="swatch__val">#333338 · hover, icon circle</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-surface-4)"></div><span class="swatch__name">--f5-surface-4</span><span class="swatch__val">#404046 · pressed</span></div>
+          </div>
+
+          <h3 class="f5-h4">Text and status</h3>
+          <div class="f5-grid f5-grid--auto" style="--f5-min: 150px">
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-bg);color:var(--f5-text)">Aa 17.4:1</div><span class="swatch__name">--f5-text</span><span class="swatch__val">#f4f4f5</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-bg);color:var(--f5-text-2)">Aa 7.6:1</div><span class="swatch__name">--f5-text-2</span><span class="swatch__val">#a3a3ab</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-bg);color:var(--f5-text-3)">Aa 5.6:1</div><span class="swatch__name">--f5-text-3</span><span class="swatch__val">#8a8a94</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-bg);color:var(--f5-text-disabled)">Aa disabled</div><span class="swatch__name">--f5-text-disabled</span><span class="swatch__val">#5c5c64</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-success-soft);color:var(--f5-success)">Saved</div><span class="swatch__name">--f5-success</span><span class="swatch__val">#4cc38a</span></div>
+            <div class="swatch"><div class="swatch__chip" style="background:var(--f5-danger-soft);color:var(--f5-danger)">Failed</div><span class="swatch__name">--f5-danger</span><span class="swatch__val">#ff6369</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ACCENTS ================= -->
+      <section class="doc-section" aria-labelledby="accents">
+        <header>
+          <p class="f5-eyebrow">02</p>
+          <h2 class="f5-h2" id="accents">Accent themes</h2>
+          <p class="f5-muted">Set <code>data-f5-accent</code> on <code>&lt;html&gt;</code>. One accent per page, for the one thing the page wants you to do. Ratios are <code>--f5-on-accent</code> on <code>--f5-accent</code>.</p>
+        </header>
+        <div class="doc-card" id="theme-list"></div>
+      </section>
+
+      <!-- ================= TYPE ================= -->
+      <section class="doc-section" aria-labelledby="type">
+        <header>
+          <p class="f5-eyebrow">03</p>
+          <h2 class="f5-h2" id="type">Typography</h2>
+          <p class="f5-muted">Urbanist does almost everything. Questrial takes small UI text, where Urbanist's thin strokes break up. Numans is for eyebrows. Orbit was tried and dropped: its retro, near-monospace shapes clash with Urbanist.</p>
+        </header>
+
+        <div class="f5-grid f5-grid--3">
+          <div class="doc-card font-card">
+            <p class="f5-eyebrow">Primary</p>
+            <h3 class="f5-h3">Urbanist</h3>
+            <p class="f5-muted f5-small">Display, headings, body · 300–900</p>
+            <p class="font-card__big" style="font-weight:800">Ag 1,284</p>
+            <p>The quick brown fox jumps over the lazy dog.</p>
+          </div>
+          <div class="doc-card font-card" style="font-family:var(--f5-font-ui)">
+            <p class="f5-eyebrow">Small UI</p>
+            <h3 class="f5-h3" style="font-family:var(--f5-font)">Questrial</h3>
+            <p class="f5-muted f5-small">Captions, labels, nav labels · 400</p>
+            <p class="font-card__big">Ag 1,284</p>
+            <p class="f5-small">Updated 3 min ago · Settings · Profile</p>
+          </div>
+          <div class="doc-card font-card">
+            <p class="f5-eyebrow">Eyebrow</p>
+            <h3 class="f5-h3">Numans</h3>
+            <p class="f5-muted f5-small">Overlines, uppercase, tracked · 400</p>
+            <p class="font-card__big" style="font-family:var(--f5-font-eyebrow)">Ag 1,284</p>
+            <p class="f5-eyebrow">Monthly revenue</p>
+          </div>
+        </div>
+
+        <div class="doc-card" style="margin-top: var(--f5-space-4)">
+          <div class="type-row"><div class="f5-caption">.f5-display<br>--f5-fs-5xl · 48–88</div><div class="f5-display">Ship it today</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-h1<br>--f5-fs-4xl · 40–64</div><div class="f5-h1">Revenue overview</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-h2<br>--f5-fs-3xl · 34–48</div><div class="f5-h2">Recent activity</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-h3<br>--f5-fs-2xl · 28–36</div><div class="f5-h3">Team members</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-h4<br>--f5-fs-lg · 22</div><div class="f5-h4">Notification settings</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-body<br>--f5-fs-md · 18 / 1.55</div><div class="f5-body f5-prose">Body copy is set big, at 18px with a 1.55 line height, so pages read comfortably on any screen without zooming.</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-small<br>--f5-fs-sm · 15</div><div class="f5-small">Small text uses Questrial so it stays sturdy at small sizes.</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-caption<br>--f5-fs-xs · 13</div><div class="f5-caption">Last synced 2 minutes ago</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-eyebrow<br>Numans · 13 · caps</div><div class="f5-eyebrow">Quarterly report</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-muted</div><div class="f5-muted">Secondary text in --f5-text-2.</div></div>
+          <div class="type-row"><div class="f5-caption">.f5-num<br>tabular figures</div><div class="f5-h3 f5-num">$1,111.10<br>$8,888.80</div></div>
+        </div>
+      </section>
+
+      <!-- ================= SPACING + RADII ================= -->
+      <section class="doc-section" aria-labelledby="space">
+        <header>
+          <p class="f5-eyebrow">04</p>
+          <h2 class="f5-h2" id="space">Spacing and radii</h2>
+          <p class="f5-muted">A 4/8 rhythm for space. Radii go from 6px for small parts to 32px for widgets and 999px for pills.</p>
+        </header>
+        <div class="f5-grid f5-grid--2">
+          <div class="doc-card" id="space-list"></div>
+          <div class="doc-card">
+            <div class="f5-grid f5-grid--auto f5-gap-3" style="--f5-min: 96px" id="radius-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONCENTRIC ================= -->
+      <section class="doc-section" aria-labelledby="concentric">
+        <header>
+          <p class="f5-eyebrow">05</p>
+          <h2 class="f5-h2" id="concentric">Concentric corners</h2>
+          <p class="f5-muted">A rounded shape inside another rounded shape shares its corner center: inner radius = outer radius − gap, never below 0. Each box below sets only its gap and carries <code>.f5-nest</code>. The radii are computed, not typed. Move the sliders.</p>
+        </header>
+
+        <div class="doc-card">
+          <div class="cc-stage">
+            <div id="cc-demo" class="cc-guides">
+              <div class="cc-root" id="cc0">
+                <div class="cc-tag" id="cc0-t"></div>
+                <div class="cc-l1 f5-nest" id="cc1">
+                  <div class="cc-tag" id="cc1-t"></div>
+                  <div class="cc-l2 f5-nest" id="cc2">
+                    <div class="cc-tag" id="cc2-t"></div>
+                    <div class="cc-l3 f5-nest" id="cc3">
+                      <span class="f5-h4">Level 3</span>
+                      <span class="cc-tag" id="cc3-t"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="f5-stack f5-gap-4">
+              <div class="control"><label for="r0">Outer radius</label><input id="r0" type="range" min="0" max="72" value="48"><output for="r0" id="r0o">48px</output></div>
+              <div class="control"><label for="p1">Gap 1</label><input id="p1" type="range" min="0" max="32" value="16"><output for="p1" id="p1o">16px</output></div>
+              <div class="control"><label for="p2">Gap 2</label><input id="p2" type="range" min="0" max="32" value="14"><output for="p2" id="p2o">14px</output></div>
+              <div class="control"><label for="p3">Gap 3</label><input id="p3" type="range" min="0" max="32" value="12"><output for="p3" id="p3o">12px</output></div>
+              <div class="f5-row f5-gap-5">
+                <label class="toggle"><input type="checkbox" id="guides" checked> Show outlines</label>
+                <label class="toggle"><input type="checkbox" id="wrong"> Compare: same radius everywhere</label>
+              </div>
+              <div class="readout" id="readout" aria-live="polite"></div>
+<pre class="doc-code">.box {            /* root */
+  --f5-r: 48px;  --f5-p: 16px;
+  border-radius: var(--f5-r);
+  padding: var(--f5-p);
+  --f5-inner-r: max(calc(var(--f5-r) - var(--f5-p)), 0px);
+}
+.leaf { border-radius: var(--f5-inner-r); }
+
+&lt;div class="box"&gt;
+  &lt;div class="f5-nest" style="--f5-p:14px"&gt;   &lt;!-- r = 32 --&gt;
+    &lt;div class="f5-nest" style="--f5-p:12px"&gt; &lt;!-- r = 18 --&gt;
+      &lt;div class="f5-nest"&gt;…&lt;/div&gt;          &lt;!-- r = 6  --&gt;</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GLASS + ICONS ================= -->
+      <section class="doc-section" aria-labelledby="glass">
+        <header>
+          <p class="f5-eyebrow">06</p>
+          <h2 class="f5-h2" id="glass">Glass and icons</h2>
+          <p class="f5-muted">Glass is for floating layers only: navbar, sheets, toasts. <code>.f5-glass</code> blurs and saturates what is behind it, and falls back to a solid surface where <code>backdrop-filter</code> is missing or reduced transparency is on. Icons are Material Symbols Rounded, filled by default.</p>
+        </header>
+        <div class="f5-grid f5-grid--2">
+          <div class="doc-card">
+            <div class="glass-demo">
+              <div class="f5-glass" aria-hidden="true">
+                <span><span class="f5-icon">home</span></span>
+                <span><span class="f5-icon">search</span></span>
+                <span><span class="f5-icon">bar_chart</span></span>
+                <span><span class="f5-icon">person</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="doc-card f5-stack f5-gap-4">
+            <div class="f5-row f5-gap-4" aria-label="Filled icons">
+              <span class="f5-icon f5-icon--sm" aria-hidden="true">favorite</span>
+              <span class="f5-icon" aria-hidden="true">favorite</span>
+              <span class="f5-icon f5-icon--lg" aria-hidden="true">favorite</span>
+              <span class="f5-icon f5-icon--lg" aria-hidden="true">bolt</span>
+              <span class="f5-icon f5-icon--lg" aria-hidden="true">settings</span>
+              <span class="f5-icon f5-icon--lg" aria-hidden="true">notifications</span>
+            </div>
+            <div class="f5-row f5-gap-4" aria-label="Outline icons">
+              <span class="f5-icon f5-icon--outline f5-icon--sm" aria-hidden="true">favorite</span>
+              <span class="f5-icon f5-icon--outline" aria-hidden="true">favorite</span>
+              <span class="f5-icon f5-icon--outline f5-icon--lg" aria-hidden="true">favorite</span>
+              <span class="f5-icon f5-icon--outline f5-icon--lg" aria-hidden="true">bolt</span>
+              <span class="f5-icon f5-icon--outline f5-icon--lg" aria-hidden="true">settings</span>
+              <span class="f5-icon f5-icon--outline f5-icon--lg" aria-hidden="true">notifications</span>
+            </div>
+            <p class="f5-caption"><code>.f5-icon</code> (FILL 1) · <code>--outline</code> (FILL 0) · <code>--sm</code> 18 · default 24 · <code>--lg</code> 32</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Optional enhancement: accent picker, generated swatch lists, live readouts.
+    const root = document.documentElement;
+    const themes = ['orange', 'lime', 'blue', 'pink', 'yellow'];
+
+    function lum(rgb) {
+      const c = rgb.match(/\d+(\.\d+)?/g).slice(0, 3).map(v => {
+        v = v / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const toHex = rgb => '#' + rgb.match(/\d+/g).slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('');
+
+    // Theme rows: each row scopes its own accent by reading the theme's values from a probe.
+    const list = document.getElementById('theme-list');
+    const probe = document.createElement('div');
+    probe.style.display = 'none';
+    document.body.append(probe);
+    themes.forEach(t => {
+      root.dataset.f5Accent = t;
+      const cs = getComputedStyle(root);
+      const v = n => cs.getPropertyValue(n).trim();
+      const acc = v('--f5-accent'), acc2 = v('--f5-accent-2'), on = v('--f5-on-accent'), soft = v('--f5-accent-soft');
+      probe.style.color = acc; const accRgb = getComputedStyle(probe).color;
+      probe.style.color = acc2; const acc2Rgb = getComputedStyle(probe).color;
+      probe.style.color = on; const onRgb = getComputedStyle(probe).color;
+      const row = document.createElement('div');
+      row.className = 'theme';
+      row.innerHTML = `
+        <div class="f5-h4" style="text-transform:capitalize">${t}${t === 'orange' ? ' <span class="f5-caption">default</span>' : ''}</div>
+        <div class="theme__chip" style="background:${acc};color:${on}"><span>accent</span><span>${acc}</span></div>
+        <div class="theme__chip" style="background:${acc2};color:${on}"><span>accent-2</span><span>${acc2}</span></div>
+        <div class="theme__chip" style="background:var(--f5-surface-2);background-image:linear-gradient(${soft},${soft});color:${acc}"><span>soft</span><span>14%</span></div>
+        <div><span class="theme__demo" style="background:${acc};color:${on}"><span class="theme__demo-icon" style="background:${acc2}"><span class="f5-icon" aria-hidden="true">arrow_forward</span></span><span>${ratio(onRgb, accRgb).toFixed(1)}:1 · ${ratio(onRgb, acc2Rgb).toFixed(1)}:1</span></span></div>`;
+      list.append(row);
+    });
+    root.dataset.f5Accent = 'orange';
+
+    document.querySelectorAll('.accent-picker button').forEach(b => b.addEventListener('click', () => {
+      root.dataset.f5Accent = b.dataset.accent;
+      document.querySelectorAll('.accent-picker button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+
+    // Spacing + radius lists
+    const space = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+    document.getElementById('space-list').innerHTML = space.map((px, i) =>
+      `<div class="space-row"><code>--f5-space-${i + 1}</code><span class="f5-caption f5-num">${px}px</span><div class="space-bar" style="width:min(${px}px,100%)"></div></div>`).join('');
+    const radii = [['xs', 6], ['sm', 10], ['md', 16], ['lg', 24], ['xl', 32], ['2xl', 40], ['pill', 999]];
+    document.getElementById('radius-list').innerHTML = radii.map(([n, px]) =>
+      `<div class="swatch"><div class="radius-box" style="border-radius:var(--f5-radius-${n})"></div><span class="swatch__name">--f5-radius-${n}</span><span class="swatch__val">${px}px${n === 'xl' ? ' · widgets' : ''}</span></div>`).join('');
+
+    // Concentric demo
+    const demo = document.getElementById('cc-demo');
+    const ids = ['r0', 'p1', 'p2', 'p3'];
+    const vars = { r0: '--cc-r', p1: '--cc-p1', p2: '--cc-p2', p3: '--cc-p3' };
+    function update() {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        demo.style.setProperty(vars[id], el.value + 'px');
+        document.getElementById(id + 'o').textContent = el.value + 'px';
+      });
+      const r = n => getComputedStyle(document.getElementById('cc' + n)).borderTopLeftRadius;
+      const p = n => getComputedStyle(document.getElementById('cc' + n)).getPropertyValue('--f5-p').trim();
+      [0, 1, 2, 3].forEach(n => document.getElementById(`cc${n}-t`).textContent = `r ${r(n)}`);
+      document.getElementById('readout').innerHTML =
+        `<b>root</b> r ${r(0)} · p ${p(0)}<br><b>nest 1</b> r ${r(1)} · p ${p(1)}<br><b>nest 2</b> r ${r(2)} · p ${p(2)}<br><b>nest 3</b> r ${r(3)}`;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', update));
+    document.getElementById('guides').addEventListener('change', e => demo.classList.toggle('cc-guides', e.target.checked));
+    document.getElementById('wrong').addEventListener('change', e => { demo.classList.toggle('cc-wrong', e.target.checked); update(); });
+    update();
+  </script>
+<script src="../framework5/events.js" defer></script>
+</body>
+</html>
