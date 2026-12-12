@@ -117,7 +117,7 @@
   document.addEventListener('input', e => { if (e.target.matches?.('input[data-f5-confirm]')) checkConfirm(e.target); });
 
   /* ---- drag a bottom sheet down to dismiss --------------------------------- */
-  const sheetMode = () => matchMedia('(max-width: 640px)').matches;
+  const sheetMode = () => (window.F5?.below ? window.F5.below('md') : matchMedia('(max-width: 640px)').matches);
   let drag = null;
   document.addEventListener('pointerdown', e => {
     const d = e.target.closest?.('dialog.f5-drawer[open]');

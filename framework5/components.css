@@ -1416,7 +1416,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
   content: ""; align-self: center; width: 40px; height: 5px; margin-top: 2px;
   border-radius: 999px; background: rgba(255,255,255,.22); flex: none;
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {   /* md: same width as drawers turn into sheets */
   .f5-modal { margin: auto auto 12px; width: calc(100vw - 24px); }
 }
 .f5-modal[open], .f5-modal:popover-open { animation: f5-modal-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards; }

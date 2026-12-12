@@ -43,6 +43,9 @@
                                               through a shared live region
      F5.reducedMotion()                       true under prefers-reduced-motion
      F5.ready(fn)                             runs fn once the DOM is parsed
+     F5.breakpoints                           { xs, sm, md, lg, xl } in px (tokens.css)
+     F5.below('md') / F5.above('md')          true at/below 640px / from 641px
+     F5.media('md', 'below' | 'above')        the MediaQueryList, to listen for changes
      F5.menu, F5.forms, F5.table, F5.overlay, F5.pager, F5.charts, F5.navbar
                                               the component APIs (window.F5Menu …),
                                               undefined until their script loads
@@ -164,9 +167,27 @@
     document.body ? run() : ready(run);
   }
 
+  // Breakpoints come from tokens.css (--f5-bp-*); the numbers here are the
+  // fallback when the stylesheet isn't loaded yet.
+  const BP = { xs: 420, sm: 480, md: 640, lg: 1024, xl: 1280 };
+  function breakpoints() {
+    const cs = getComputedStyle(document.documentElement);
+    const out = {};
+    for (const k of Object.keys(BP)) out[k] = parseFloat(cs.getPropertyValue('--f5-bp-' + k)) || BP[k];
+    return out;
+  }
+  const px = name => (typeof name === 'number' ? name : breakpoints()[name]);
+  // below('md') matches widths up to and including 640px; above('md') from 641px.
+  const below = name => matchMedia(`(max-width: ${px(name)}px)`).matches;
+  const above = name => matchMedia(`(min-width: ${px(name) + 1}px)`).matches;
+  const media = (name, dir = 'below') => matchMedia(dir === 'above'
+    ? `(min-width: ${px(name) + 1}px)` : `(max-width: ${px(name)}px)`);
+
   const F5 = window.F5 = Object.assign(window.F5 || {}, {
-    version: '0.1.0', emit, on, off, once, announce, reducedMotion, ready,
+    version: '1.0.0', emit, on, off, once, announce, reducedMotion, ready,
+    below, above, media,
   });
+  Object.defineProperty(F5, 'breakpoints', { get: breakpoints, enumerable: true, configurable: true });
   const apis = { menu: 'F5Menu', forms: 'F5Forms', table: 'F5Table', overlay: 'F5Overlay',
                  pager: 'F5Pager', charts: 'F5Charts', navbar: 'F5Navbar' };
   for (const [k, g] of Object.entries(apis)) {

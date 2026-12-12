@@ -1,8 +1,9 @@
 /* ==========================================================================
    Framework5 — one stylesheet to link. Order matters.
-   Also load fonts (one link, see docs/coordination.md):
-   https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap
+   Fonts and icons are self-hosted in fonts/ (tools/fetch-fonts.py); nothing
+   loads from a third party. For one file instead of 15, use dist/framework5.css.
    ========================================================================== */
+@import url("fonts/fonts.css");
 @import url("tokens.css");
 @import url("base.css");
 @import url("components.css");
