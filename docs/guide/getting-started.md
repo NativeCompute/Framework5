@@ -76,6 +76,9 @@ Keep `fonts/` next to the stylesheet: the CSS refers to `fonts/<name>.woff2`.
 
 What each part does:
 
+- The page shows a "Built on Framework5" notice at the top middle by default
+  ([turn it off](#the-built-on-framework5-notice) with `data-f5-credit="off"`).
+
 - `data-f5-accent` on `<html>` picks the accent theme: `orange` (default),
   `lime`, `blue`, `pink` or `yellow`. One accent per page.
 - `.f5-page` adds top padding and enough bottom padding to clear the floating
@@ -84,6 +87,22 @@ What each part does:
   gutters.
 - The navbar is the only navigation. Never put a header, top bar or anything
   else pinned to the top of the page (see [Principles](principles.md)).
+
+## The "Built on Framework5" notice
+
+By default every page shows a small, neutral "Built on Framework5" pill with
+the Framework5 logo at the top middle. It sits in the page's top padding
+(`.f5-page` makes room for it) and scrolls away with the page, so nothing is
+pinned to the top. To turn it off:
+
+```html
+<html data-f5-accent="orange" data-f5-credit="off">
+```
+
+or from JavaScript: `F5.credit(false)` (and `F5.credit(true)` to bring it
+back; `F5.credit()` tells you whether it shows). It is hidden when printing.
+Pages that don't use `.f5-page` should leave room at the top themselves
+(`padding-top: var(--f5-credit-space)`), or turn the notice off.
 
 ## Using the sources instead
 

@@ -31,6 +31,14 @@ Text is outlined, so the SVGs need no font. Colours are `--f5-text`
 - On dark backgrounds only (the framework is dark-mode only). Don't recolour
   the F, rotate, stretch or add effects.
 
+## The "Built on Framework5" notice
+
+Framework5 pages show a neutral pill at the top middle by default: "Built on"
+followed by the white cut lockup. `tools/build-credit.py` inlines the lockup
+into `framework5/credit.css`. It is on by default; sites turn it off with
+`<html data-f5-credit="off">` or `F5.credit(false)` (see
+[Getting started](getting-started.md#the-built-on-framework5-notice)).
+
 ## Exploration and rebuilding
 
 `brand/README.md` documents the explored directions (carve, monogram,

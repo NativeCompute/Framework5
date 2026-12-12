@@ -8,7 +8,7 @@ reset and the concentric helper (`.f5-nest`, see
 
 | Class | What it does |
 | --- | --- |
-| `.f5-page` | on `<body>`: top padding and bottom padding that clears the floating navbar and the device's safe area |
+| `.f5-page` | on `<body>`: top padding (with room for the "Built on Framework5" notice) and bottom padding that clears the floating navbar and the device's safe area |
 | `.f5-container` | centred, max `--f5-container` (1200px) plus gutters |
 | `.f5-skip-link` | "Skip to content" link, visible only on keyboard focus |
 

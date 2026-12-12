@@ -5,7 +5,9 @@ JavaScript. It is built around a handful of strict ideas: concentric corners,
 pills carved around their icon circles, one accent colour per view, a floating
 glass navbar at the bottom and nothing pinned to the top.
 
-This guide documents every part of it. Read it top to bottom once; after that,
+This guide documents every part of it. Pages show a "Built on Framework5" notice at the top middle by default; [turn it off](getting-started.md#the-built-on-framework5-notice) with `data-f5-credit="off"`.
+
+Read it top to bottom once; after that,
 jump straight to the component you need.
 
 ## Start here
