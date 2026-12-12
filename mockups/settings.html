@@ -307,7 +307,7 @@
     document.getElementById('fy-pop').dataset.f5WeekStart = r.value === 'sun' ? '0' : '1';
   }));
   // Demo only: the avatar previews the new photo.
-  document.getElementById('photo-upload').addEventListener('f5-upload-files', e => {
+  document.getElementById('photo-upload').addEventListener('f5:upload-add', e => {
     const f = e.detail.items[0]?.file, av = document.querySelector('.photo .f5-avatar');
     if (f && av) av.innerHTML = `<img alt="" src="${URL.createObjectURL(f)}">`;
   });

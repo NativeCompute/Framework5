@@ -1185,7 +1185,7 @@ table.addEventListener('f5:bulkaction', e =&gt; { e.detail.action; e.detail.rows
   picker.style.display = '';
   picker.addEventListener('change', e => document.documentElement.dataset.f5Accent = e.target.value);
   // Menu demo: the sort button names the chosen order.
-  document.getElementById('m-sort').addEventListener('f5-menu-select', e => {
+  document.getElementById('m-sort').addEventListener('f5:select', e => {
     document.querySelector('#t-sort .f5-btn__label').textContent = 'Sort by ' + e.detail.item.querySelector('.f5-menu__label').textContent.toLowerCase();
   });
   // Docs-only: what the bulk actions do in this demo.

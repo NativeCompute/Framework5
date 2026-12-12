@@ -28,6 +28,9 @@
         .refresh(table) (after you add/remove rows yourself; removals are noticed anyway).
 */
 (() => {
+  // Framework5 events go through window.F5.emit (events.js) when it is loaded.
+  const emit = (el, t, d, o) => (window.F5 && window.F5.emit ? window.F5.emit(el, t, d, o)
+    : el.dispatchEvent(new CustomEvent('f5:' + t, { bubbles: true, composed: true, cancelable: !!(o && o.cancelable), detail: d })));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
   const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [contenteditable], [tabindex]:not([tabindex="-1"])';
@@ -97,7 +100,7 @@
           { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
       }
     }
-    table.dispatchEvent(new CustomEvent('f5:sort', { bubbles: true, detail: { column: th, direction } }));
+    emit(table, 'sort', { column: th, direction });
   }
 
   /* -------------------------------------------------------------- select */
@@ -132,7 +135,7 @@
     }
     const prev = state.get(table)?.count;
     state.set(table, { ...state.get(table), count: n });
-    if (prev !== n || n) table.dispatchEvent(new CustomEvent('f5:selectionchange', { bubbles: true, detail: { rows: selected(table), count: n } }));
+    if (prev !== n || n) emit(table, 'selectionchange', { rows: selected(table), count: n });
   }
 
   function setRows(table, rows, on) {
@@ -211,7 +214,7 @@
       p.addEventListener('click', e => {
         if (e.target.closest('[data-f5-bulk-clear]')) { clear(table); return; }
         const act = e.target.closest('[data-f5-bulk-action]');
-        if (act) table.dispatchEvent(new CustomEvent('f5:bulkaction', { bubbles: true, detail: { action: act.dataset.f5BulkAction, rows: selected(table) } }));
+        if (act) emit(table, 'bulkaction', { action: act.dataset.f5BulkAction, rows: selected(table) });
       });
     }
 

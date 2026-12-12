@@ -33,7 +33,10 @@
     if (tab) select(tab, false);
 
     const opener = e.target.closest('[data-f5-open]');
-    if (opener) document.getElementById(opener.dataset.f5Open)?.showModal?.();
+    if (opener) {
+      const d = document.getElementById(opener.dataset.f5Open);
+      if (d && window.F5Overlay) window.F5Overlay.open(d); else d?.showModal?.();
+    }
 
     const closer = e.target.closest('[data-f5-close]');
     if (closer) closer.closest('dialog')?.close();
@@ -87,6 +90,10 @@
     const before = promptFor(nav);
     const apply = () => {
       nav.classList.toggle(cls, on);
+      nav.dataset.f5Emits = 'navbar-state';   // events.js bridge: we report it ourselves
+      const detail = { state: cls, on };
+      if (window.F5 && window.F5.emit) window.F5.emit(nav, 'navbar-state', detail);
+      else nav.dispatchEvent(new CustomEvent('f5:navbar-state', { bubbles: true, composed: true, detail }));
       const shown = promptFor(nav);
       nav.classList.toggle('is-returning', !shown && !!before);
       nav.querySelectorAll(':scope > .f5-navbar__prompt').forEach(p => { p.inert = p !== shown; });

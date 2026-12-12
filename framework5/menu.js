@@ -37,11 +37,15 @@
    Keys: on the trigger, Enter/Space/ArrowDown open and focus the first item,
    ArrowUp the last. In the menu: arrows (wrapping), Home/End, type-ahead,
    Enter/Space activate, Escape closes and returns focus, Tab closes.
-   Activating fires "f5-menu-select" on the menu (detail: { item, checked }).
+   Activating fires "f5:select" on the menu
+   (detail: { component: 'menu', value, item, checked }).
    menuitemradio items in the same .f5-menu__group (or menu) are exclusive;
    menuitemcheckbox items toggle and keep the menu open.
 */
 (() => {
+  // Framework5 events go through window.F5.emit (events.js) when it is loaded.
+  const emit = (el, t, d, o) => (window.F5 && window.F5.emit ? window.F5.emit(el, t, d, o)
+    : el.dispatchEvent(new CustomEvent('f5:' + t, { bubbles: true, composed: true, cancelable: !!(o && o.cancelable), detail: d })));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MARGIN = 8;                // keep this far from the viewport edges
   const DUR = 240;                 // ms, open; close is a bit quicker
@@ -338,7 +342,8 @@
       checked = item.getAttribute('aria-checked') !== 'true';
       item.setAttribute('aria-checked', String(checked));
     }
-    st.menu.dispatchEvent(new CustomEvent('f5-menu-select', { bubbles: true, detail: { item, checked } }));
+    const value = item.dataset.value || (item.querySelector('.f5-menu__label') || item).textContent.trim();
+    emit(st.menu, 'select', { component: 'menu', value, item, checked });
     if (role !== 'menuitemcheckbox') hide(true);
   }
 

@@ -28,6 +28,9 @@
       a height animation; name="" groups stay exclusive.
 */
 (() => {
+  // Framework5 events go through window.F5.emit (events.js) when it is loaded.
+  const emit = (el, t, d, o) => (window.F5 && window.F5.emit ? window.F5.emit(el, t, d, o)
+    : el.dispatchEvent(new CustomEvent('f5:' + t, { bubbles: true, composed: true, cancelable: !!(o && o.cancelable), detail: d })));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const OVERLAY = 'dialog.f5-modal, dialog.f5-drawer';
   const FOCUSABLE = 'input:not([type="hidden"]):not([hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
@@ -39,11 +42,16 @@
     if (!d || d.open) return;
     d.classList.remove('is-closing');
     d.style.translate = '';
+    d.dataset.f5Emits = 'lifecycle';
     d.showModal();
+    emit(d, 'open', { component: kindOf(d), trigger: document.activeElement !== document.body ? document.activeElement : null });
   }
+  const kindOf = d => (d.classList.contains('f5-drawer') ? 'drawer' : 'dialog');
 
   function closeDialog(d, value) {
     if (!d || !d.open || d.classList.contains('is-closing')) return;
+    // cancelable: a page can keep the dialog open (unsaved input, …)
+    if (!emit(d, 'beforeclose', { component: kindOf(d), returnValue: value }, { cancelable: true })) return;
     const finish = () => {
       d.classList.remove('is-closing', 'is-settling');
       d.style.translate = '';
@@ -56,6 +64,12 @@
     d.addEventListener('animationend', end);
     setTimeout(end, 400);   // in case no animation runs
   }
+
+  // Every close path ends in the native close event: report it once as f5:close.
+  document.addEventListener('close', e => {
+    const d = e.target;
+    if (d.matches?.(OVERLAY) && d.dataset.f5Emits) emit(d, 'close', { component: kindOf(d), returnValue: d.returnValue });
+  }, true);
 
   // Escape: animate instead of the native instant close
   document.addEventListener('cancel', e => {
