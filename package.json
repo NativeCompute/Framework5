@@ -18,7 +18,7 @@
     "./brand/*": "./brand/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist/", "framework5/", "brand/final/", "docs/guide/", "README.md"],
+  "files": ["dist/", "framework5/", "brand/final/", "docs/guide/", "README.md", "AGENTS.md", "llms.txt"],
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",

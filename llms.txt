@@ -1,0 +1,38 @@
+# Framework5
+
+> Dark-mode-first CSS design framework with optional dependency-free JavaScript: concentric corners, pills carved around icon circles, one accent per view, a floating glass bottom navbar and nothing pinned to the top. Use dist/framework5.min.css and dist/framework5.min.js (keep dist/fonts/ next to the CSS).
+
+## Start
+- [Quick reference](docs/guide/quick-reference.md): rules, page skeleton, every component's markup, tokens, JS API on one page
+- [Getting started](docs/guide/getting-started.md)
+- [Principles](docs/guide/principles.md)
+- [Design language](docs/guide/design-language.md)
+
+## Foundations
+- [Tokens](docs/guide/tokens.md)
+- [Breakpoints and responsive](docs/guide/responsive.md)
+- [Layout, typography and icons](docs/guide/layout-and-type.md)
+- [Backgrounds](docs/guide/backgrounds.md)
+- [Brand and logo](docs/guide/brand.md)
+
+## Components
+- [Widget](docs/guide/components/widget.md)
+- [Buttons](docs/guide/components/buttons.md)
+- [Navbar and action bar](docs/guide/components/navbar.md)
+- [Forms](docs/guide/components/forms.md)
+- [Menus](docs/guide/components/menus.md)
+- [Overlays](docs/guide/components/overlays.md)
+- [Data display](docs/guide/components/data-display.md)
+- [Tables](docs/guide/components/tables.md)
+- [Charts](docs/guide/components/charts.md)
+- [Navigation](docs/guide/components/navigation.md)
+- [Feedback and states](docs/guide/components/states.md)
+- [Content](docs/guide/components/content.md)
+
+## Behaviour
+- [JavaScript and events](docs/guide/javascript.md)
+- [Accessibility and motion](docs/guide/accessibility.md)
+
+## Optional
+- [Laws of UX notes](docs/guide/laws-of-ux.md)
+- [Build, test and tools](docs/guide/build-and-test.md)

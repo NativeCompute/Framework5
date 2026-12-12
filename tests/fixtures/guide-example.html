@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Built only from the markup in docs/guide/ (copied from its examples),
+     loading the dist/ bundle as docs/guide/getting-started.md says.
+     tests/browser.test.mjs checks it works like the real components. -->
+<html lang="en" data-f5-accent="lime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings</title>
+  <link rel="stylesheet" href="../../dist/framework5.min.css">
+  <script src="../../dist/framework5.min.js" defer></script>
+</head>
+<body class="f5-page" data-f5-bg="concentric">
+  <a class="f5-skip-link" href="#main">Skip to content</a>
+  <div class="f5-container">
+    <div class="f5-corners">
+      <a class="f5-announce" href="#">
+        <span class="f5-announce__icon" aria-hidden="true"><span class="f5-icon">bolt</span></span>
+        <span class="f5-announce__body"><strong>New</strong> Weekly digests<span class="f5-icon" aria-hidden="true">arrow_forward</span></span>
+      </a>
+      <nav class="f5-crumbs" aria-label="Breadcrumb">
+        <ol class="f5-crumbs__list"><li><a href="#">Home</a></li><li><span aria-current="page">Settings</span></li></ol>
+        <span class="f5-crumbs__icon" aria-hidden="true"><span class="f5-icon">settings</span></span>
+      </nav>
+    </div>
+
+    <main id="main" class="f5-stack f5-gap-6">
+      <h1 class="f5-h1">Settings</h1>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head">
+          <h2 class="f5-widget__title">Workspace</h2>
+          <div class="f5-widget__actions">
+            <button class="f5-btn f5-btn--sm" aria-haspopup="menu" aria-controls="sort-menu" id="sort-btn"><span class="f5-btn__label">Sort</span></button>
+          </div>
+        </header>
+        <div class="f5-widget__body">
+          <form id="settings-form" class="f5-stack f5-gap-4">
+            <div class="f5-field">
+              <label class="f5-label" for="name">Workspace name</label>
+              <input class="f5-input" id="name" name="name" value="Kestrel" autocomplete="organization">
+              <p class="f5-hint">Shown on invoices.</p>
+            </div>
+            <label class="f5-choice f5-choice--between">
+              <span class="f5-choice__text">Notifications<span class="f5-choice__hint">Push and email</span></span>
+              <input class="f5-switch" type="checkbox" role="switch" name="notify" checked>
+            </label>
+            <fieldset class="f5-segmented" aria-label="Range">
+              <label class="f5-segmented__item"><input type="radio" name="range" checked>Week</label>
+              <label class="f5-segmented__item"><input type="radio" name="range">Month</label>
+            </fieldset>
+            <button type="button" class="f5-picker" aria-haspopup="dialog" aria-controls="due-pop" id="due-btn">
+              <span class="f5-icon" aria-hidden="true">calendar_month</span>
+              <span class="f5-picker__value" data-placeholder="Pick a date"></span>
+              <span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="f5-menu f5-datepicker" id="due-pop" popover="manual" aria-label="Choose a due date" data-f5-week-start="1">
+              <input name="due" value="2026-12-18" hidden>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="f5-menu" id="sort-menu" popover="manual" data-f5-align="start">
+        <div class="f5-menu__list" role="menu" aria-label="Sort by">
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="true" data-value="newest">
+            <span class="f5-menu__icon"><span class="f5-icon" aria-hidden="true">schedule</span></span>
+            <span class="f5-menu__label">Newest</span>
+            <span class="f5-icon f5-menu__check" aria-hidden="true">check</span>
+          </button>
+          <button class="f5-menu__item" role="menuitemradio" aria-checked="false" data-value="name">
+            <span class="f5-menu__icon"><span class="f5-icon" aria-hidden="true">sort_by_alpha</span></span>
+            <span class="f5-menu__label">Name</span>
+            <span class="f5-icon f5-menu__check" aria-hidden="true">check</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h2 class="f5-widget__title">Invoices</h2></header>
+        <div class="f5-widget__body">
+          <div class="f5-table-wrap">
+            <table class="f5-table f5-table--select" id="invoices">
+              <thead><tr>
+                <th scope="col" class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select all invoices"></th>
+                <th scope="col" data-f5-sort>Client</th>
+                <th scope="col" class="f5-table__num" data-f5-sort="number">Amount</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Northwind"></td><td>Northwind</td><td class="f5-table__num">$1,280.00</td></tr>
+                <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select Acme"></td><td>Acme</td><td class="f5-table__num">$90.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="f5-row">
+        <button class="f5-btn f5-btn--primary" data-f5-open="dlg-invite" id="invite-btn">
+          <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">person_add</span></span>
+          <span class="f5-btn__label">Invite people</span>
+        </button>
+        <button class="f5-btn" data-f5-toast="Link copied" data-f5-toast-tone="success" data-f5-toast-icon="link" id="copy-btn">Copy link</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="f5-modal" id="dlg-invite" aria-labelledby="di-title">
+    <form method="dialog" style="display:contents">
+      <div class="f5-modal__head">
+        <div><h3 class="f5-modal__title" id="di-title">Invite people</h3></div>
+        <button type="button" class="f5-btn f5-btn--ghost f5-btn--icon" data-f5-close aria-label="Close">
+          <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">close</span></span>
+        </button>
+      </div>
+      <div class="f5-modal__body"><p>…</p></div>
+      <div class="f5-modal__foot">
+        <button type="button" class="f5-btn" data-f5-close>Cancel</button>
+        <button class="f5-btn f5-btn--primary" value="send">Send invites</button>
+      </div>
+    </form>
+  </dialog>
+
+  <nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form">
+    <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+      <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+      <p class="f5-navbar__prompt-text"><strong><span data-f5-unsaved-count>1</span> unsaved</strong> changes</p>
+      <button type="reset" form="settings-form" class="f5-btn f5-btn--ghost">Discard</button>
+      <button type="submit" form="settings-form" class="f5-btn f5-btn--primary">
+        <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
+        <span class="f5-btn__label">Save</span>
+      </button>
+    </div>
+    <div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected invoices" data-f5-bulk-for="invoices">
+      <span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count>0</span>
+      <p class="f5-navbar__prompt-text" aria-live="polite"><span class="f5-navbar__prompt-num"><strong data-f5-selected-count>0</strong> </span>selected</p>
+      <button class="f5-btn" data-f5-bulk-action="archive">Archive</button>
+      <button class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">close</span></span></button>
+    </div>
+    <a class="f5-navbar__item" href="#">
+      <span class="f5-navbar__label">Home</span>
+      <span class="f5-icon" aria-hidden="true">home</span>
+    </a>
+    <a class="f5-navbar__item" href="#" aria-current="page">
+      <span class="f5-navbar__label">Settings</span>
+      <span class="f5-icon" aria-hidden="true">settings</span>
+    </a>
+  </nav>
+</body>
+</html>
