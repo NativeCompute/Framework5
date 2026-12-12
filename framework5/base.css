@@ -480,3 +480,11 @@ table {
     scroll-behavior: smooth;
   }
 }
+
+/* ---- Responsive visibility (breakpoints: tokens.css) --------------------- */
+@media (max-width: 480px)  { .f5-hide-below-sm { display: none !important; } }
+@media (max-width: 640px)  { .f5-hide-below-md { display: none !important; } }
+@media (max-width: 1024px) { .f5-hide-below-lg { display: none !important; } }
+@media (min-width: 481px)  { .f5-only-below-sm { display: none !important; } }
+@media (min-width: 641px)  { .f5-only-below-md { display: none !important; } }
+@media (min-width: 1025px) { .f5-only-below-lg { display: none !important; } }

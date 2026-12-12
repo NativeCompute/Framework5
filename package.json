@@ -1,0 +1,34 @@
+{
+  "name": "framework5",
+  "version": "1.0.0",
+  "description": "Dark-mode-first CSS design framework: concentric corners, carved pills, one accent, a floating glass navbar. Plain CSS and optional vanilla JS.",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/NativeCompute/Framework5.git" },
+  "style": "dist/framework5.css",
+  "main": "dist/framework5.js",
+  "exports": {
+    ".": { "style": "./dist/framework5.css", "default": "./dist/framework5.js" },
+    "./css": "./dist/framework5.css",
+    "./css/min": "./dist/framework5.min.css",
+    "./js": "./dist/framework5.js",
+    "./js/min": "./dist/framework5.min.js",
+    "./src/*": "./framework5/*",
+    "./fonts/*": "./dist/fonts/*",
+    "./brand/*": "./brand/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist/", "framework5/", "brand/final/", "docs/guide/", "README.md"],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "npm run build && node --test tests/",
+    "test:static": "node --test tests/static.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "serve": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  },
+  "engines": { "node": ">=20" }
+}
