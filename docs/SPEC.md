@@ -196,6 +196,16 @@ are evenly round at every zoom. Carved hosts get their stacking context from
 `z-index: 0`, never `isolation`: isolation makes a backdrop root and empties
 the glass blur.
 
+Hover (Andrew, Dec 12): the circle brightens and the glyph scales up in place
+(1.14x, no sideways nudge). On a carved button the hover colour `--fill`
+sweeps across the pill from the icon's side (left to right, or right to left
+with `--icon-end`), ease-out over `--f5-dur-slow`, as a pill with a round
+leading edge that grows out from behind the circle. It is drawn as two
+background layers on `::before` (a run plus a round cap tile) driven by the
+registered number `--f5-sweep`; the run overlaps the cap by 1px so no seam
+shows, which is why `--fill` must be opaque (ghost draws `#fff` and fades the
+layer to 5%). Reduced motion: no scale, the fill appears at once.
+
 ```html
 <button class="f5-btn f5-btn--primary">
   <span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span>

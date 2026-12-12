@@ -342,15 +342,49 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
   border-radius: inherit;
   background: var(--body);
   box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
-  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
+/* Hover sweep: the fill (--fill) grows out of the icon circle across the
+   pill, ease-out, as a pill of its own: a straight run plus a round leading
+   cap of radius h/2. --f5-sweep runs 0 -> 1; at 0 the fill is exactly the
+   carved-out notch (invisible), at 1 its cap meets the pill's far end.
+   Positions use background-position %, which is a share of (box - tile):
+     run width  = s*(W - h) + h/2  =  s*100% + (.5 - s)*h      (background-size %)
+     cap offset = s*(W - h) + h/2  =  s*100% + (1 - s)*h/2     (tile is h/2 wide)
+   The run reaches 1px into the cap tile so no hairline seam shows between
+   them at fractional pixel positions (so --fill must be opaque; see the
+   ghost variant for a see-through fill). Hover sets 1.03 so the cap's 1px soft edge clears the
+   far end; the pill's own radius clips the overshoot. */
+@property --f5-sweep { syntax: "<number>"; inherits: false; initial-value: 0; }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) { --fill: color-mix(in oklab, var(--body) 90%, #fff); }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  --r: calc(var(--h) / 2);
+  --f5-sweep: 0;
+  background:
+    radial-gradient(circle var(--r) at 0 50%, var(--fill) calc(100% - 1px), transparent 100%)
+      calc(var(--f5-sweep) * 100% + (1 - var(--f5-sweep)) * var(--r)) 0 / var(--r) 100% no-repeat,
+    linear-gradient(var(--fill), var(--fill))
+      0 0 / calc(var(--f5-sweep) * 100% + (.5 - var(--f5-sweep)) * var(--h) + 1px) 100% no-repeat,
+    var(--body);
+  transition: --f5-sweep var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
+}
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  background:
+    radial-gradient(circle var(--r) at 100% 50%, var(--fill) calc(100% - 1px), transparent 100%)
+      right calc(var(--f5-sweep) * 100% + (1 - var(--f5-sweep)) * var(--r)) top 0 / var(--r) 100% no-repeat,
+    linear-gradient(var(--fill), var(--fill))
+      100% 0 / calc(var(--f5-sweep) * 100% + (.5 - var(--f5-sweep)) * var(--h) + 1px) 100% no-repeat,
+    var(--body);
+}
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { --f5-sweep: 1.03; }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover { background: transparent; }
-.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: color-mix(in oklab, var(--body) 90%, #fff); }
 .f5-btn--primary:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: none; }
 .f5-btn--primary:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: none; }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: transparent; }
-.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before { background: rgba(255,255,255,.05); }
+/* ghost: the body is empty, so the fill is drawn opaque and the whole layer
+   faded; the run/cap overlap then can't show as a brighter hairline */
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) { --fill: #fff; }
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon)::before { opacity: .05; }
 .f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, var(--f5-surface-2, #26262a)); }
 .f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon) { --carve-line: color-mix(in oklab, var(--f5-danger, #e5484d) 32%, var(--f5-surface-2, #26262a)); }
 .f5-btn--icon-end:has(> .f5-btn__icon) { padding-inline: var(--pad-label) var(--p); flex-direction: row-reverse; column-gap: calc(var(--p) + 10px); }
@@ -372,14 +406,15 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
     background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     transform var(--f5-dur, 200ms) var(--f5-ease, ease);
 }
-.f5-btn__icon .f5-icon { font-size: calc((var(--h) - 2 * var(--p)) * 0.55); transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease); }
+.f5-btn__icon .f5-icon { font-size: calc((var(--h) - 2 * var(--p)) * 0.55); transition: transform var(--f5-dur-slow, 320ms) var(--f5-ease, ease); }
 .f5-btn__label { padding-block: 2px; }
 
-/* hover: body lifts a touch, circle brightens, icon nudges toward the label's direction */
+/* hover: circle brightens and the glyph grows in place (it stays centred in
+   its circle); a carved pill's fill sweeps out of the circle (see above),
+   a label-only pill lifts a touch */
 .f5-btn:hover { background: color-mix(in oklab, var(--body) 92%, #fff); }
 .f5-btn:hover .f5-btn__icon { background: color-mix(in oklab, var(--circle) 86%, #fff); }
-.f5-btn:hover .f5-btn__icon .f5-icon { transform: translateX(2px); }
-.f5-btn--icon-end:hover .f5-btn__icon .f5-icon { transform: translateX(2px); }
+.f5-btn:hover .f5-btn__icon .f5-icon { transform: scale(1.14); }
 .f5-btn:active { transform: scale(.97); }
 .f5-btn:active .f5-btn__icon { transform: scale(.94); }
 
@@ -424,7 +459,6 @@ a.f5-widget:hover { background: color-mix(in oklab, var(--f5-surface-1, #1a1a1d)
 /* Icon-only: just the circle (needs aria-label) */
 .f5-btn--icon { padding: var(--p); width: var(--h); }
 .f5-btn--icon:has(> .f5-btn__icon) { padding: var(--p); }
-.f5-btn--icon:hover .f5-btn__icon .f5-icon { transform: none; }
 /* Icon-only, quiet: no ring, the circle is the button */
 .f5-btn--icon.f5-btn--ghost { --circle: transparent; }
 .f5-btn--icon.f5-btn--ghost:hover .f5-btn__icon { background: var(--f5-surface-2, #26262a); }
@@ -1579,7 +1613,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon { transform: translateX(2px); }
    Reduced motion: keep state changes, drop movement
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .f5-btn, .f5-btn__icon, .f5-btn__icon .f5-icon,
+  .f5-btn, .f5-btn::before, .f5-btn__icon, .f5-btn__icon .f5-icon,
   .f5-navbar, .f5-navbar__item, .f5-navbar__item .f5-icon, .f5-navbar__label,
   .f5-switch, .f5-switch::before, .f5-check::after, .f5-radio::after,
   .f5-segmented__item, .f5-tab, .f5-progress__fill, .f5-tooltip {
