@@ -1,0 +1,116 @@
+# Build, test and tools
+
+## Layout of the repository
+
+| Path | What |
+| --- | --- |
+| `framework5/` | the sources: 15 stylesheets, 10 scripts, `fonts/` |
+| `dist/` | the built bundle (committed, so it can be used straight from Git) |
+| `docs/guide/` | this guide |
+| `docs/*.html` | live showcases of every component |
+| `docs/SPEC.md` | the build contract the components were made against |
+| `docs/coordination.md` | the decision log from building Framework5 |
+| `mockups/` | example pages: landing, blog, dashboard, settings, error |
+| `brand/` | the logo and its exploration |
+| `screenshots/` | renders of the mockups and zoomed close-ups |
+| `tests/` | static and browser tests |
+| `tools/` | the build, font fetcher and geometry generators |
+
+## Setup
+
+```sh
+npm ci            # esbuild and Playwright
+npx playwright install chromium   # once, if Chromium isn't installed yet
+```
+
+## Build
+
+```sh
+npm run build
+```
+
+`tools/build.mjs` writes:
+
+| File | What |
+| --- | --- |
+| `dist/framework5.css` | every stylesheet in `framework5.css` order, fonts first |
+| `dist/framework5.min.css` | the same, minified |
+| `dist/framework5.js` | every script in load order (`events.js` first) |
+| `dist/framework5.min.js` | the same, minified |
+| `dist/fonts/` | the fonts and their licences |
+
+`node tools/build.mjs --check` fails if `dist/` doesn't match the sources.
+Run the build and commit `dist/` with every change to `framework5/`.
+
+## Tests
+
+```sh
+npm test               # build, then every test
+npm run test:static    # no browser: fast
+npm run test:browser   # Playwright + Chromium
+```
+
+**Static checks** (`tests/static.test.mjs`):
+
+- the breakpoint tokens exist and ascend, every media query uses one, and
+  `events.js`'s fallback values match `tokens.css`;
+- nothing loads from a third-party host (no Google Fonts, no CDN);
+- the self-hosted fonts and their licences are present;
+- `framework5.css` imports every stylesheet once, fonts and tokens first;
+- the bundle includes every script, `events.js` first;
+- every script parses;
+- pages load `events.js` first and scripts in bundle order;
+- local links in pages and in this guide point at files that exist;
+- every class and token named in the guide (and `AGENTS.md`) exists;
+- every custom property used without a fallback is defined;
+- `dist/` is up to date.
+
+**Browser checks** (`tests/browser.test.mjs`, served from a local server):
+
+- every docs page and mockup loads with no errors, no console errors, no
+  request to another host, and with Urbanist and the icon font loaded;
+- no mockup overflows horizontally at 375px;
+- icons render as glyphs, not ligature text;
+- the `F5` event API: `on`, `once`, `off`, `emit`, delegated selectors,
+  cancelable events;
+- breakpoints in CSS and JS agree;
+- menus fire `f5:open`, `f5:select` and `f5:close` once each;
+- table sorting reorders rows, and selection morphs the navbar once;
+- dialogs fire `f5:open`, a cancelable `f5:beforeclose` and one `f5:close`;
+- at most three toasts are on screen;
+- editing a guarded form morphs the navbar into the save prompt;
+- the bundle styles a page exactly like the sources;
+- a page built only from the guide's markup (`tests/fixtures/guide-example.html`)
+  works: menu, date picker, save prompt, table selection, bulk action, dialog and toast.
+
+CI (`.github/workflows/test.yml`) runs the build check and every test on each
+pull request and on `main`.
+
+## Fonts
+
+`tools/fetch-fonts.py` downloads Urbanist, Questrial, Numans and Material
+Symbols Rounded from Google Fonts into `framework5/fonts/`, writes
+`fonts.css` with local `@font-face` rules and fetches the licences. Run it to
+update the fonts, then `npm run build`.
+
+## Geometry generators
+
+Some shapes are solved numerically and written into the CSS. Edit the script,
+not the generated CSS.
+
+| Script | Generates |
+| --- | --- |
+| `tools/build-carve.py` | the `--f5-carve-*` tokens: the carved pill end, its fillets and hairline |
+| `tools/build-loader.py` | the loader's melted circle + pill outline |
+| `tools/build-errors.py` | the warning, critical and empty state outlines (between markers in `components.css`) |
+| `tools/build-backgrounds.py` | `framework5/backgrounds.css` |
+| `tools/build-logos.py`, `tools/build-logo-type.py` | the logo concepts and the final logo files |
+
+## Viewing the pages
+
+```sh
+npm run serve      # http://localhost:8080/docs/components.html
+```
+
+Browsers block some features on `file://` pages (font loading and mask images
+from files), so use a local server.

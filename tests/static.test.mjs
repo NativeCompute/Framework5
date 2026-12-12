@@ -122,3 +122,42 @@ test('custom properties used without a fallback are defined somewhere', () => {
 test('dist/ matches the sources (run npm run build)', () => {
   execFileSync(process.execPath, [join(ROOT, 'tools/build.mjs'), '--check'], { stdio: 'pipe' });
 });
+
+test('links in the guide point at files and headings that exist', () => {
+  const slug = h => h.trim().toLowerCase().replace(/<[^>]+>/g, '').replace(/[`*_]/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
+  const anchorsOf = file => new Set(readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '')
+    .split('\n').filter(l => /^#{1,6} /.test(l)).map(l => slug(l.replace(/^#+ /, ''))));
+  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.md') ? [join(d, e.name)] : []);
+  const bad = [];
+  for (const file of walk(join(ROOT, 'docs/guide'))) {
+    const text = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:)/.test(href)) continue;
+      const [path, hash] = href.split('#');
+      const target = path ? resolve(dirname(file), path) : file;
+      if (!existsSync(target)) { bad.push(`${file.slice(ROOT.length + 1)}: ${href}`); continue; }
+      if (hash && target.endsWith('.md') && !anchorsOf(target).has(hash)) bad.push(`${file.slice(ROOT.length + 1)}: ${href} (no heading)`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('every class and token named in the guide exists in the framework', () => {
+  const src = [...cssFiles, ...jsFiles].map(read).join('\n');
+  const classes = new Set([...src.matchAll(/[.'" ](f5-[\w-]+)/g)].map(m => m[1]));
+  const tokens = new Set([...src.matchAll(/(--f5-[\w-]+)/g)].map(m => m[1]));
+  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.md') ? [join(d, e.name)] : []);
+  const bad = [];
+  for (const file of [...walk(join(ROOT, 'docs/guide')), join(ROOT, 'AGENTS.md')].filter(existsSync)) {
+    const t = readFileSync(file, 'utf8');
+    const used = new Set([...t.matchAll(/\.(f5-[a-z0-9_-]*[a-z0-9])/g)].map(m => m[1]));
+    for (const m of t.matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith('f5-')) used.add(c);
+    for (const c of used) if (!classes.has(c)) bad.push(`${file.slice(ROOT.length + 1)}: .${c}`);
+    for (const m of t.matchAll(/(--f5-[a-z0-9-]*[a-z0-9])\b/g)) {
+      if (!tokens.has(m[1]) && !/^--f5-(space|fs|bp|carve|radius|z|glass|fw|widget-band|widget-foot|chart-n)$/.test(m[1])) bad.push(`${file.slice(ROOT.length + 1)}: ${m[1]}`);
+    }
+  }
+  assert.deepEqual([...new Set(bad)], []);
+});
