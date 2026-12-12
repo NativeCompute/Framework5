@@ -72,7 +72,7 @@
   flex: none;
   height: var(--f5-menu-item-h, 44px);
   border-radius: calc(var(--f5-menu-item-h, 44px) / 2);
-  background: var(--f5-surface-inset, #121214);
+  background: var(--f5-surface-2, #26262a);   /* a field on the inset body, like inputs on a widget body */
   box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
 }
 /* the search icon sits where the options' icon circles sit (centre 22px in) */
@@ -100,7 +100,7 @@
 }
 .f5-combo__input::placeholder { color: var(--f5-text-3, #8a8a94); }
 .f5-combo__input::-webkit-search-cancel-button { display: none; }
-.f5-combo__search:has(> .f5-combo__input:focus-visible) { box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 22%, var(--f5-surface-inset, #121214)); }
+.f5-combo__search:has(> .f5-combo__input:focus-visible) { box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 22%, var(--f5-surface-2, #26262a)); }
 
 .f5-combo__listbox {
   display: flex;
@@ -272,9 +272,9 @@
 .f5-cal__cell { height: auto; min-height: 44px; }
 
 /* ==========================================================================
-   4. Slider — a track pill with an accent fill that ends in a full-height
-   thumb circle. Like a carved button, the fill is cut around the thumb with
-   an empty concentric ring (the track shows through it). The thumb shows the
+   4. Slider — an accent fill and the empty remainder, both pills carved
+   around a full-height thumb circle between them, like a carved button: an
+   empty concentric ring on each side of the thumb (the page shows through). The thumb shows the
    value. A native <input type="range"> sits on top, invisible, so keys,
    touch and screen readers work as they do natively.
    <div class="f5-slider" style="--v: .4">
@@ -295,15 +295,62 @@
   --_rn: calc(var(--_h) * var(--f5-carve-rn, .59));
   --_f: calc(var(--_h) * var(--f5-carve-f, .09));
   --_end: calc(var(--v) * (100% - var(--_h)) + var(--_h));   /* right edge of the thumb */
+  --_start: calc(var(--v) * (100% - var(--_h)));               /* left edge of the thumb */
+  --_w: 1px;
+  --_txi: calc(var(--_tx) + var(--_w) * var(--f5-carve-kx, .7978));
+  --_tyi: calc(var(--_ty) - var(--_w) * var(--f5-carve-ky, .6029));
   position: relative;
+  z-index: 0;
   display: block;
   width: 100%;
   min-width: calc(var(--h) * 3);
   height: var(--h);
   border-radius: 999px;
-  background: var(--f5-surface-2, #26262a);
-  box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
   touch-action: pan-y;
+}
+/* the remainder: the track pill from the thumb to the end, carved at its
+   start around the thumb (the button's carve, offset to the thumb), with
+   its hairline following the carve */
+.f5-slider::before, .f5-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--rest-o, 1);   /* gone in the last few px, where there's no room for a carved body */
+  pointer-events: none;
+}
+.f5-slider::before {
+  background: var(--f5-surface-2, #26262a);
+  clip-path: shape(from calc(var(--_start) + var(--_fx)) 0,
+    hline to calc(100% - var(--_r)),
+    arc to 100% var(--_r) of var(--_r) cw,
+    arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to calc(var(--_start) + var(--_fx)),
+    arc to calc(var(--_start) + var(--_tx)) calc(100% - var(--_ty)) of var(--_f) cw,
+    arc to calc(var(--_start) + var(--_tx)) var(--_ty) of var(--_rn) ccw,
+    arc to calc(var(--_start) + var(--_fx)) 0 of var(--_f) cw,
+    close);
+}
+.f5-slider::after {
+  background: var(--f5-line, rgba(255,255,255,.07));
+  clip-path: shape(evenodd from calc(var(--_start) + var(--_fx)) 0,
+    hline to calc(100% - var(--_r)),
+    arc to 100% var(--_r) of var(--_r) cw,
+    arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to calc(var(--_start) + var(--_fx)),
+    arc to calc(var(--_start) + var(--_tx)) calc(100% - var(--_ty)) of var(--_f) cw,
+    arc to calc(var(--_start) + var(--_tx)) var(--_ty) of var(--_rn) ccw,
+    arc to calc(var(--_start) + var(--_fx)) 0 of var(--_f) cw,
+    close,
+    move to calc(var(--_start) + var(--_fx)) var(--_w),
+    hline to calc(100% - var(--_r)),
+    arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw,
+    arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw,
+    hline to calc(var(--_start) + var(--_fx)),
+    arc to calc(var(--_start) + var(--_txi)) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw,
+    arc to calc(var(--_start) + var(--_txi)) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
+    arc to calc(var(--_start) + var(--_fx)) var(--_w) of calc(var(--_f) - var(--_w)) cw,
+    close);
 }
 .f5-slider--sm { --h: 40px; }
 .f5-slider--lg { --h: 56px; }
@@ -359,9 +406,9 @@
   margin: -2px 0 0 -2px;
   border-radius: 50%;
   background: var(--f5-text-3, #8a8a94);
-  opacity: clamp(0, (var(--k) - var(--v)) * 1000, 1);   /* only on the empty part of the track */
   pointer-events: none;
 }
+.f5-slider__tick.is-covered { opacity: 0; }   /* under the fill, the thumb or its ring */
 .f5-slider__input {
   position: absolute;
   inset: 0;
@@ -381,7 +428,7 @@
 .f5-slider:hover .f5-slider__thumb { background: color-mix(in oklab, var(--f5-accent-2, #ff8a47) 80%, #fff); }
 .f5-slider:has(.f5-slider__input:active) .f5-slider__thumb { transform: scale(.94); }
 /* keyboard focus: a ring drawn in the carve's empty gap around the thumb */
-.f5-slider:has(.f5-slider__input:focus-visible) .f5-slider__thumb { -webkit-mask: none; mask: none; box-shadow: 0 0 0 calc(var(--h) * .09 * .25) var(--f5-surface-2, #26262a), 0 0 0 calc(var(--h) * .09 * .75) var(--f5-text, #f4f4f5); }
+.f5-slider:has(.f5-slider__input:focus-visible) .f5-slider__thumb { -webkit-mask: none; mask: none; box-shadow: 0 0 0 calc(var(--h) * .09 * .25) transparent, 0 0 0 calc(var(--h) * .09 * .75) var(--f5-text, #f4f4f5); }
 /* disabled: muted but still opaque (coloured things are never see-through) */
 .f5-slider:has(.f5-slider__input:disabled) .f5-slider__fill { background: color-mix(in oklab, var(--f5-accent, #ff6b1a) 30%, var(--f5-surface-2, #26262a)); }
 .f5-slider:has(.f5-slider__input:disabled) .f5-slider__thumb { background: color-mix(in oklab, var(--f5-accent-2, #ff8a47) 30%, var(--f5-surface-3, #333338)); color: var(--f5-text-2, #a3a3ab); }

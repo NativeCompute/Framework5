@@ -4,14 +4,17 @@
    the panel's edge, joined by concave fillets like the loading overlay. The
    outline is a vector path that menu.js writes into --f5-menu-shape (and its
    1px hairline into --f5-menu-line), so it is exact at every zoom.
-   Concentric: panel r 30 = item r 22 + p 8; icon circle 32 = item 44 − 2 × 6.
+   Concentric, like a widget: panel r 36, rim 8, darker inset body r 28,
+   inset padding 6, item pill r 22; icon circle 32 = item 44 − 2 × 6.
    Surface is solid (surface-2, the default button body), so the trigger's
    body and the menu's are the same colour and the join has no seam.
    ========================================================================== */
 .f5-menu {
-  --f5-menu-p: 8px;              /* panel padding (= gap to the items) */
+  --f5-menu-p: 8px;              /* rim: panel edge -> inset body (like a widget's shell gap) */
+  --f5-menu-inset-p: 6px;        /* inset body -> items */
+  --f5-menu-inset: var(--f5-surface-1, #1a1a1d);   /* darker than the panel, like a widget body */
   --f5-menu-item-h: 44px;
-  --f5-menu-r: calc(var(--f5-menu-item-h) / 2 + var(--f5-menu-p));   /* 30: concentric with the item pills */
+  --f5-menu-r: calc(var(--f5-menu-item-h) / 2 + var(--f5-menu-inset-p) + var(--f5-menu-p));   /* 36: item 22 + 6 = inset 28, + 8 = panel */
   --f5-menu-fillet: 12px;
   --f5-menu-min-w: 200px;
   --f5-menu-dur: 240;            /* ms to open (close is 3/4 of it); within the 320ms motion budget */
@@ -78,16 +81,20 @@
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
-  padding: var(--f5-menu-p);
+  /* the inset body: the rim is a transparent border (the panel shows through),
+     the darker body is the padding box, r 28 = panel 36 - rim 8, concentric;
+     content scrolls inside it */
+  padding: var(--f5-menu-inset-p);
+  border: var(--f5-menu-p) solid transparent;
+  border-radius: var(--f5-menu-r);
+  background: var(--f5-menu-inset) padding-box;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   clip-path: var(--f5-menu-list-shape);   /* the same outline, in the list's own frame */
 }
 .f5-menu--up .f5-menu__list { top: 0; }
-/* a little more room between the trigger and the nearest item */
-.f5-menu__list { padding-block-start: calc(var(--f5-menu-p) + 4px); }
-.f5-menu--up .f5-menu__list { padding-block: var(--f5-menu-p) calc(var(--f5-menu-p) + 4px); }
 /* content is revealed by the growing shape; it fades in over the last part */
 .f5-menu__list { opacity: clamp(0, calc((var(--f5-menu-t, 1) - .35) / .5), 1); }
 
@@ -100,7 +107,7 @@
   min-height: var(--f5-menu-item-h);
   padding: 0 18px;
   border: 0;
-  border-radius: calc(var(--f5-menu-r) - var(--f5-menu-p));   /* 22 = half the item: a pill, concentric with the panel */
+  border-radius: calc(var(--f5-menu-item-h) / 2);   /* 22: a pill, concentric with the inset body (28 = 22 + 6) */
   background: transparent;
   color: inherit;
   font: inherit;
