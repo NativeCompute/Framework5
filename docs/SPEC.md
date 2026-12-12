@@ -247,6 +247,8 @@ place (FLIP, 280ms; none under reduced motion); blanks sort last.
 select all, indeterminate for some). Click a row or its box, Shift+click for
 a range, Escape clears. Selected rows are an opaque accent tint; touching
 selected rows melt into one block with round ends (r 22 = checkbox r 8 + 14).
+Inside a widget (≥ 641px) the checkboxes sit in a 40px band of the outer
+shell, left of the inset; row tints stay in the inset (r = body r − body p).
 Bulk actions: the navbar morphs into `.f5-navbar__prompt--bulk`
 (`data-f5-bulk-for="table-id"`), the same shell and carve as the save prompt,
 with the count in a solid accent circle. Unsaved changes win if both apply.
