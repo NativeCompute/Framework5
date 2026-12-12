@@ -284,6 +284,22 @@ melted nub, top layer, flips/clamps); `.f5-accordion` (`<details>` rows, shell
 36 → item 28; full-row icon circle in the item's corner with the item carved
 around it like a button; open item's icon circle solid accent, `--flush`).
 Docs: docs/overlays.html.
+**Sortable, selectable tables** — `framework5/table.css` + `table.js` on top of
+`.f5-table`. Headers with `data-f5-sort` (`text` natural order, `number`,
+`date`; a cell's `data-sort` overrides its text) become 32px sort pills
+(r 16, 24px icon circle at p 4); the sorted column's arrow sits in a solid
+accent circle, others show a quiet unfold icon. Rows glide to their new
+place (FLIP, 280ms; none under reduced motion); blanks sort last.
+`.f5-table--select` adds a `.f5-table__select` checkbox column (header =
+select all, indeterminate for some). Click a row or its box, Shift+click for
+a range, Escape clears. Selected rows are an opaque accent tint; touching
+selected rows melt into one block with round ends (r 22 = checkbox r 8 + 14).
+Inside a widget (≥ 641px) the checkboxes sit in a 40px band of the outer
+shell, left of the inset; row tints stay in the inset (r = body r − body p).
+Bulk actions: the navbar morphs into `.f5-navbar__prompt--bulk`
+(`data-f5-bulk-for="table-id"`), the same shell and carve as the save prompt,
+with the count in a solid accent circle. Unsaved changes win if both apply.
+Events `f5:selectionchange`, `f5:bulkaction`, `f5:sort`; API `window.F5Table`.
 
 **Also needed** (components agent names them `f5-*` and documents in
 components.html): text input + label + hint + error (`.f5-field`, `.f5-label`,

@@ -1068,7 +1068,7 @@
     <header>
       <p class="f5-eyebrow">16</p>
       <h2 class="f5-h2">Table</h2>
-      <p>Hairline rows, tabular numbers aligned to the end, horizontal scroll inside <code>.f5-table-wrap</code> on small screens.</p>
+      <p>Hairline rows, tabular numbers aligned to the end, horizontal scroll inside <code>.f5-table-wrap</code> on small screens. With <code>table.js</code>, headers marked <code>data-f5-sort</code> become sort pills (the sorted column's arrow sits in a solid accent circle) and <code>.f5-table--select</code> rows can be picked: click a row or its checkbox, Shift+click for a range, Escape to clear. While rows are selected, the navbar below morphs into the bulk actions.</p>
     </header>
     <section class="f5-widget">
       <header class="f5-widget__head"><h3 class="f5-widget__title">Invoices</h3>
@@ -1076,18 +1076,51 @@
       </header>
       <div class="f5-widget__body f5-widget__body--tight">
         <div class="f5-table-wrap">
-          <table class="f5-table f5-table--hover">
-            <thead><tr><th scope="col">Client</th><th scope="col">Invoice</th><th scope="col">Status</th><th scope="col" class="f5-table__num">Amount</th></tr></thead>
+          <table class="f5-table f5-table--select" id="invoice-table">
+            <thead><tr><th scope="col" class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select all invoices"></th><th scope="col" data-f5-sort>Client</th><th scope="col" data-f5-sort>Invoice</th><th scope="col" data-f5-sort>Status</th><th scope="col" data-f5-sort="date" aria-sort="descending">Issued</th><th scope="col" class="f5-table__num" data-f5-sort="number" data-f5-sort-first="descending">Amount</th></tr></thead>
             <tbody>
-              <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind</span></td><td class="f5-table__muted">INV-2041</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__num">$1,280.00</td></tr>
-              <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">INV-2042</td><td><span class="f5-badge f5-badge--outline">Draft</span></td><td class="f5-table__num">$640.50</td></tr>
-              <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">INV-2043</td><td><span class="f5-badge f5-badge--danger">Overdue</span></td><td class="f5-table__num">$12,900.00</td></tr>
-              <tr><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">INV-2044</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__num">$3,075.25</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2041, Northwind"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">NW</span>Northwind</span></td><td class="f5-table__muted">INV-2041</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-02">Nov 2</td><td class="f5-table__num" data-sort="1280.00">$1,280.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2042, Contoso"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">CO</span>Contoso</span></td><td class="f5-table__muted">INV-2042</td><td><span class="f5-badge f5-badge--outline">Draft</span></td><td class="f5-table__muted" data-sort="2026-11-09">Nov 9</td><td class="f5-table__num" data-sort="640.50">$640.50</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2043, Fabrikam"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">FA</span>Fabrikam</span></td><td class="f5-table__muted">INV-2043</td><td><span class="f5-badge f5-badge--danger">Overdue</span></td><td class="f5-table__muted" data-sort="2026-10-18">Oct 18</td><td class="f5-table__num" data-sort="12900.00">$12,900.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2044, Litware"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">LI</span>Litware</span></td><td class="f5-table__muted">INV-2044</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-21">Nov 21</td><td class="f5-table__num" data-sort="3075.25">$3,075.25</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2045, Adventure Works"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">AD</span>Adventure Works</span></td><td class="f5-table__muted">INV-2045</td><td><span class="f5-badge f5-badge--outline">Draft</span></td><td class="f5-table__muted" data-sort="2026-12-01">Dec 1</td><td class="f5-table__num" data-sort="415.00">$415.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2046, Tailspin Toys"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">TS</span>Tailspin Toys</span></td><td class="f5-table__muted">INV-2046</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-11-14">Nov 14</td><td class="f5-table__num" data-sort="8210.75">$8,210.75</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2047, Wide World Importers"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">WW</span>Wide World Importers</span></td><td class="f5-table__muted">INV-2047</td><td><span class="f5-badge f5-badge--danger">Overdue</span></td><td class="f5-table__muted" data-sort="2026-10-30">Oct 30</td><td class="f5-table__num" data-sort="2560.00">$2,560.00</td></tr>
+              <tr><td class="f5-table__select"><input type="checkbox" class="f5-check" aria-label="Select INV-2048, Proseware"></td><td><span class="f5-table__cell"><span class="f5-avatar f5-avatar--sm" aria-hidden="true">PR</span>Proseware</span></td><td class="f5-table__muted">INV-2048</td><td><span class="f5-badge f5-badge--success">Paid</span></td><td class="f5-table__muted" data-sort="2026-12-05">Dec 5</td><td class="f5-table__num" data-sort="990.00">$990.00</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
+    <p class="docs-label" style="margin-top:28px">Markup</p>
+<pre class="docs-code">&lt;table class="f5-table f5-table--select" id="invoices"&gt;
+  &lt;thead&gt;&lt;tr&gt;
+    &lt;th scope="col" class="f5-table__select"&gt;&lt;input type="checkbox" class="f5-check" aria-label="Select all invoices"&gt;&lt;/th&gt;
+    &lt;th scope="col" data-f5-sort&gt;Client&lt;/th&gt;                          &lt;!-- text, natural order --&gt;
+    &lt;th scope="col" data-f5-sort="date" aria-sort="descending"&gt;Issued&lt;/th&gt;   &lt;!-- sorted on load --&gt;
+    &lt;th scope="col" class="f5-table__num" data-f5-sort="number"&gt;Amount&lt;/th&gt;
+  &lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td class="f5-table__select"&gt;&lt;input type="checkbox" class="f5-check" aria-label="Select INV-2041, Northwind"&gt;&lt;/td&gt;
+      &lt;td&gt;Northwind&lt;/td&gt;
+      &lt;td data-sort="2026-11-02"&gt;Nov 2&lt;/td&gt;          &lt;!-- data-sort overrides the text --&gt;
+      &lt;td class="f5-table__num"&gt;$1,280.00&lt;/td&gt;
+    &lt;/tr&gt; …
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;!-- inside the page's navbar: shown while rows are selected --&gt;
+&lt;div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected invoices" data-f5-bulk-for="invoices"&gt;
+  &lt;span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count&gt;0&lt;/span&gt;
+  &lt;p class="f5-navbar__prompt-text" aria-live="polite"&gt;&lt;span class="f5-navbar__prompt-num"&gt;&lt;strong data-f5-selected-count&gt;0&lt;/strong&gt; &lt;/span&gt;selected&lt;/p&gt;
+  &lt;button class="f5-btn" data-f5-bulk-action="archive"&gt;…archive… Archive&lt;/button&gt;
+  &lt;button class="f5-btn f5-btn--danger" data-f5-bulk-action="delete"&gt;…delete… Delete&lt;/button&gt;
+  &lt;button class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"&gt;…close…&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script src="framework5/table.js" defer&gt;&lt;/script&gt;
+table.addEventListener('f5:bulkaction', e =&gt; { e.detail.action; e.detail.rows; });</pre>
   </section>
 
   <!-- ================================================================ TOOLTIP -->
@@ -1130,6 +1163,13 @@
 
 <!-- The live floating navbar -->
 <nav class="f5-navbar" aria-label="Primary" id="nav-live">
+  <div class="f5-navbar__prompt f5-navbar__prompt--bulk" role="group" aria-label="Selected invoices" data-f5-bulk-for="invoice-table">
+    <span class="f5-navbar__prompt-icon f5-navbar__prompt-icon--count" aria-hidden="true" data-f5-selected-count>0</span>
+    <p class="f5-navbar__prompt-text" aria-live="polite"><span class="f5-navbar__prompt-num"><strong data-f5-selected-count>0</strong> </span>selected</p>
+    <button type="button" class="f5-btn" data-f5-bulk-action="archive"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">archive</span></span><span class="f5-btn__label">Archive</span></button>
+    <button type="button" class="f5-btn f5-btn--danger" data-f5-bulk-action="delete"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">delete</span></span><span class="f5-btn__label">Delete</span></button>
+    <button type="button" class="f5-btn f5-btn--icon f5-btn--ghost" data-f5-bulk-clear aria-label="Clear selection"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">close</span></span></button>
+  </div>
   <a class="f5-navbar__item" href="#widget" aria-current="page"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
   <a class="f5-navbar__item" href="#button"><span class="f5-navbar__label">Buttons</span><span class="f5-icon" aria-hidden="true">smart_button</span></a>
   <a class="f5-navbar__item" href="#forms"><span class="f5-navbar__label">Forms</span><span class="f5-icon" aria-hidden="true">edit_note</span></a>
@@ -1147,9 +1187,21 @@
   document.getElementById('m-sort').addEventListener('f5-menu-select', e => {
     document.querySelector('#t-sort .f5-btn__label').textContent = 'Sort by ' + e.detail.item.querySelector('.f5-menu__label').textContent.toLowerCase();
   });
+  // Docs-only: what the bulk actions do in this demo.
+  document.getElementById('invoice-table').addEventListener('f5:bulkaction', e => {
+    const { action, rows } = e.detail;
+    if (action === 'archive') {
+      rows.forEach(r => { const b = r.querySelector('.f5-badge'); b.className = 'f5-badge f5-badge--outline'; b.textContent = 'Archived'; });
+      F5Table.clear(e.currentTarget);
+    } else if (action === 'delete') {
+      rows.forEach(r => r.classList.add('is-leaving'));
+      setTimeout(() => rows.forEach(r => r.remove()), 200);
+    }
+  });
 </script>
 <script src="../framework5/framework5.js" defer></script>
 <script src="../framework5/menu.js" defer></script>
 <script src="../framework5/forms.js" defer></script>
+<script src="../framework5/table.js" defer></script>
 </body>
 </html>

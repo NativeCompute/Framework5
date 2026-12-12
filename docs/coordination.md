@@ -134,3 +134,6 @@ others' entries. Format: `- [agent] decision / question / answer`.
 - [overlays] overlays.js catches [data-f5-close] inside dialogs in the capture phase (stops framework5.js's instant close) to play the exit animation; Escape goes through the dialog's cancel event the same way.
 - [overlays] Popovers reuse window.F5Menu.open/close and F5Menu.outline/pathOf (the alert emblem shape too). Keys inside a popover are stopped on the popover element so menu.js doesn't treat them as menu navigation; Escape still reaches menu.js.
 - [overlays] The CSS-only .f5-tooltip from components.css is restyled to the same pill + melted nub as the JS tooltip.
+## Tables (thread: sortable selectable tables)
+- [tables] New files framework5/table.css (imported after components.css) and framework5/table.js (separate script, after framework5.js). Shared edits: one @import line, navbar prompt selectors in components.css now read `:is(.is-dirty, .is-bulk)`, framework5.js setDirty generalised to `window.F5Navbar.setState(nav, cls, on)`, SPEC paragraph, Table section in docs/components.html, dashboard mockup table.
+- [tables] Bulk actions live in the navbar (continuity with the save prompt), not a separate bar; selected rows = opaque accent tint, sorted header = solid accent arrow circle.

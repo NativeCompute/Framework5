@@ -10,6 +10,8 @@
       morphs it back. [data-f5-unsaved-count] shows how many fields changed.
       Submitting treats the current values as saved; call
       event.preventDefault() in your own submit handler if you save via fetch.
+   4. window.F5Navbar.setState(nav, 'is-dirty' | 'is-bulk', on): morph the
+      navbar into / out of a prompt (table.js uses it for bulk selection).
 */
 (() => {
   const tabsOf = list => [...list.querySelectorAll('[role="tab"]')];
@@ -72,20 +74,29 @@
     }
   }
 
-  function setDirty(nav, dirty) {
-    if (nav.classList.contains('is-dirty') === dirty) return;
-    const prompt = nav.querySelector('.f5-navbar__prompt');
-    const items = nav.querySelectorAll('.f5-navbar__item, .f5-navbar__sep');
+  /* The navbar can turn into one of its prompts: the unsaved-changes prompt
+     (.is-dirty) or the bulk-selection prompt (.is-bulk, from table.js).
+     Unsaved changes win when both apply. setNavState toggles one state and
+     morphs the shell's width between the old and the new content. */
+  const promptFor = nav => nav.classList.contains('is-dirty')
+    ? nav.querySelector(':scope > .f5-navbar__prompt:not(.f5-navbar__prompt--bulk)')
+    : nav.classList.contains('is-bulk') ? nav.querySelector(':scope > .f5-navbar__prompt--bulk') : null;
+
+  function setNavState(nav, cls, on) {
+    if (nav.classList.contains(cls) === on) return;
+    const before = promptFor(nav);
     const apply = () => {
-      nav.classList.toggle('is-dirty', dirty);
-      nav.classList.toggle('is-returning', !dirty);
-      if (prompt) prompt.inert = !dirty;
-      items.forEach(i => { i.inert = dirty; });
+      nav.classList.toggle(cls, on);
+      const shown = promptFor(nav);
+      nav.classList.toggle('is-returning', !shown && !!before);
+      nav.querySelectorAll(':scope > .f5-navbar__prompt').forEach(p => { p.inert = p !== shown; });
+      nav.querySelectorAll(':scope > .f5-navbar__item, :scope > .f5-navbar__sep').forEach(i => { i.inert = !!shown; });
     };
-    if (reduced()) { apply(); return; }
+    if (reduced() || before === null && !on) { apply(); return; }
     // Morph the shell's width from the old content to the new content.
     const from = nav.getBoundingClientRect().width;
     apply();
+    if (promptFor(nav) === before) return;   // e.g. selection changed under the save prompt
     nav.style.width = '';
     const to = nav.getBoundingClientRect().width;
     nav.classList.add('is-morphing');
@@ -101,12 +112,13 @@
     nav.addEventListener('transitionend', done);
     setTimeout(done, 600);                 // in case transitionend never fires
   }
+  const setDirty = (nav, dirty) => setNavState(nav, 'is-dirty', dirty);
+  window.F5Navbar = { setState: setNavState };
 
   document.querySelectorAll('.f5-navbar[data-f5-guard]').forEach(nav => {
     const form = document.getElementById(nav.dataset.f5Guard);
     if (!form) return;
-    const prompt = nav.querySelector('.f5-navbar__prompt');
-    if (prompt) prompt.inert = true;
+    nav.querySelectorAll(':scope > .f5-navbar__prompt').forEach(p => { p.inert = true; });
     const counters = document.querySelectorAll('[data-f5-unsaved-count]');
     const update = () => {
       const n = changedCount(form);
