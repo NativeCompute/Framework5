@@ -191,7 +191,7 @@
   const triggerOf = el => (el.id
     ? document.querySelector(`[aria-controls="${CSS.escape(el.id)}"], [popovertarget="${CSS.escape(el.id)}"], [data-f5-open="${CSS.escape(el.id)}"]`)
     : null);
-  const itemValue = item => item && (item.dataset.value ?? item.value ??
+  const itemValue = item => item && (item.dataset.value || item.value ||
     (item.querySelector('.f5-menu__label') || item).textContent.trim());
 
   const legacy = {
