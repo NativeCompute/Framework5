@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Overlays · Framework5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..900&family=Questrial&family=Numans&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap">
+  <link rel="stylesheet" href="../framework5/framework5.css">
+  <style>
+    /* Docs-page layout only. Nothing here is part of the framework. */
+    .docs-hero { padding-block: 120px 48px; }
+    .docs-hero .f5-display { max-width: 14ch; }
+    .docs-hero p { max-width: 62ch; }
+    .docs-hero .f5-display + p { margin-top: 28px; }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 32px; }
+    .docs-section > header { margin-bottom: 28px; max-width: 72ch; }
+    .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
+    .docs-label { display: block; margin: 0 0 12px; font-family: var(--f5-font-ui, inherit); font-size: 13px; letter-spacing: .06em; color: var(--f5-text-3); }
+    .docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .docs-demo + .docs-label, .docs-demo + .docs-stage, .docs-stage + .docs-label { margin-top: 28px; }
+    .docs-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .docs-stage {
+      position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px;
+      padding: 48px 32px; border-radius: 36px; overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, #222228 0, transparent 50%),
+        radial-gradient(circle at 85% 80%, color-mix(in oklab, var(--f5-accent) 18%, #141417) 0, transparent 45%),
+        #141417;
+    }
+    /* static previews of open overlays (not in the top layer) */
+    .docs-static { position: relative !important; inset: auto !important; margin: 0 !important; display: flex !important; animation: none !important; translate: none !important; }
+    .docs-static.f5-drawer { height: 560px; }
+    .docs-pop-static { position: relative; }
+    .docs-tip-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding-block: 56px 12px; }
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+    @media (max-width: 640px) {
+      .docs-hero { padding-block: 64px 32px; }
+      .docs-stage { padding: 24px 12px; border-radius: 28px; }
+      .docs-static.f5-drawer { width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="f5-page">
+
+<div class="f5-container" style="padding-top: 16px;">
+
+  <section class="docs-hero">
+    <p class="f5-eyebrow">Framework5 / overlays</p>
+    <h1 class="f5-display">Things that float above the page.</h1>
+    <p class="f5-body f5-muted">Dialogs, drawers, popovers, tooltips and accordions, in <code>framework5/overlays.css</code> and <code>overlays.js</code>. Every panel is the same piece as a menu: a solid rim around a darker inset, concentric corners, and wherever one shape grows out of another, the two are melted into one outline.</p>
+    <nav class="docs-toc" aria-label="Overlays">
+      <a class="f5-chip" href="#dialog">Dialog</a>
+      <a class="f5-chip" href="#alert">Alert dialog</a>
+      <a class="f5-chip" href="#drawer">Drawer</a>
+      <a class="f5-chip" href="#popover">Popover</a>
+      <a class="f5-chip" href="#tooltip">Tooltip</a>
+      <a class="f5-chip" href="#accordion">Accordion</a>
+      <a class="f5-chip" href="components.html">All components ↗</a>
+    </nav>
+  </section>
+
+  <!-- ================================================================ DIALOG -->
+  <section class="docs-section" id="dialog">
+    <header>
+      <p class="f5-eyebrow">01</p>
+      <h2 class="f5-h2">Dialog</h2>
+      <p><code>&lt;dialog class="f5-modal"&gt;</code>, opened with <code>data-f5-open</code>. Solid panel, 32px corners and an 8px rim, so the close circle and the 48px footer pills are concentric with the corners and the inset body is 24. Closes with an exit animation on the close button, <code>Escape</code> or a click on the backdrop. Focus is trapped inside and goes back to the button that opened it.</p>
+    </header>
+    <div class="docs-demo">
+      <button class="f5-btn" data-f5-open="dlg-invite"><span class="f5-btn__icon"><span class="f5-icon">person_add</span></span><span class="f5-btn__label">Invite people</span></button>
+    </div>
+    <span class="docs-label">Open state</span>
+    <div class="docs-stage">
+      <div class="f5-modal docs-static" open role="dialog" aria-labelledby="sd-title" style="width:min(520px,100%)">
+        <div class="f5-modal__head">
+          <div><h3 class="f5-modal__title" id="sd-title">Invite people</h3><p class="f5-modal__desc">They get an email with a link that works for 7 days.</p></div>
+          <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+        </div>
+        <div class="f5-modal__body">
+          <div class="f5-field"><label class="f5-label" for="sd-mail">Email addresses</label><input class="f5-input" id="sd-mail" value="ada@kestrel.app, grace@kestrel.app"><p class="f5-hint">Separate with commas or spaces.</p></div>
+        </div>
+        <div class="f5-modal__foot">
+          <button class="f5-btn">Cancel</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">send</span></span><span class="f5-btn__label">Send 2 invites</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="f5-modal" id="dlg-invite" aria-labelledby="di-title" aria-describedby="di-desc">
+      <form method="dialog" style="display:contents">
+        <div class="f5-modal__head">
+          <div><h3 class="f5-modal__title" id="di-title">Invite people</h3><p class="f5-modal__desc" id="di-desc">They get an email with a link that works for 7 days.</p></div>
+          <button type="button" class="f5-btn f5-btn--ghost f5-btn--icon" data-f5-close aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+        </div>
+        <div class="f5-modal__body">
+          <div class="f5-field"><label class="f5-label" for="di-mail">Email addresses</label><input class="f5-input" id="di-mail" type="email" multiple autocomplete="off" placeholder="name@company.com"><p class="f5-hint">Separate with commas or spaces.</p></div>
+        </div>
+        <div class="f5-modal__foot">
+          <button type="button" class="f5-btn" data-f5-close>Cancel</button>
+          <button class="f5-btn f5-btn--primary" value="send"><span class="f5-btn__icon"><span class="f5-icon">send</span></span><span class="f5-btn__label">Send invites</span></button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <!-- ================================================================ ALERT -->
+  <section class="docs-section" id="alert">
+    <header>
+      <p class="f5-eyebrow">02</p>
+      <h2 class="f5-h2">Alert dialog</h2>
+      <p><code>.f5-modal--alert</code> with <code>role="alertdialog"</code>. The emblem is melted into the top of the panel, like the loader and error states: an 88px bump with 12px concave fillets, its coloured circle concentric at the 8px rim. Tones: accent (default), <code>--danger</code>, <code>--warning</code>, <code>--success</code>. It never closes on a backdrop click. A destructive one names what it destroys, and can ask for the name to be typed (<code>data-f5-confirm</code>) before its button wakes up.</p>
+    </header>
+    <div class="docs-demo">
+      <button class="f5-btn f5-btn--danger" data-f5-open="dlg-delete"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete project</span></button>
+      <button class="f5-btn" data-f5-open="dlg-publish"><span class="f5-btn__icon"><span class="f5-icon">rocket_launch</span></span><span class="f5-btn__label">Publish</span></button>
+    </div>
+    <span class="docs-label">Open states</span>
+    <div class="docs-stage">
+      <div class="f5-modal f5-modal--alert f5-modal--danger docs-static" open role="alertdialog" aria-labelledby="sa-t" aria-describedby="sa-d">
+        <div class="f5-modal__emblem" aria-hidden="true"><span class="f5-icon">delete</span></div>
+        <div class="f5-modal__head"><h3 class="f5-modal__title" id="sa-t">Delete Kestrel?</h3><p class="f5-modal__desc" id="sa-d">Its 3 dashboards, 48 reports and every share link go for good. This can't be undone.</p></div>
+        <div class="f5-modal__body">
+          <div class="f5-confirm"><label class="f5-label" for="sa-in">Type <span class="f5-confirm__phrase">Kestrel</span> to confirm</label><input class="f5-input" id="sa-in" data-f5-confirm="Kestrel" value="Kestrel" autocomplete="off"></div>
+        </div>
+        <div class="f5-modal__foot">
+          <button class="f5-btn">Keep project</button>
+          <button class="f5-btn f5-btn--danger" data-f5-requires="sa-in"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete Kestrel</span></button>
+        </div>
+      </div>
+      <div class="f5-modal f5-modal--alert docs-static" open role="alertdialog" aria-labelledby="sb-t" aria-describedby="sb-d">
+        <div class="f5-modal__emblem" aria-hidden="true"><span class="f5-icon">rocket_launch</span></div>
+        <div class="f5-modal__head"><h3 class="f5-modal__title" id="sb-t">Publish to everyone?</h3><p class="f5-modal__desc" id="sb-d">The Q4 report goes live for 1,240 people in Kestrel Labs. You can unpublish it later.</p></div>
+        <div class="f5-modal__foot">
+          <button class="f5-btn">Not yet</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">rocket_launch</span></span><span class="f5-btn__label">Publish</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="f5-modal f5-modal--alert f5-modal--danger" id="dlg-delete" role="alertdialog" aria-labelledby="dd-t" aria-describedby="dd-d">
+      <div class="f5-modal__emblem" aria-hidden="true"><span class="f5-icon">delete</span></div>
+      <div class="f5-modal__head"><h3 class="f5-modal__title" id="dd-t">Delete Kestrel?</h3><p class="f5-modal__desc" id="dd-d">Its 3 dashboards, 48 reports and every share link go for good. This can't be undone.</p></div>
+      <div class="f5-modal__body">
+        <div class="f5-confirm"><label class="f5-label" for="dd-in">Type <span class="f5-confirm__phrase">Kestrel</span> to confirm</label><input class="f5-input" id="dd-in" data-f5-confirm="Kestrel" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="f5-modal__foot">
+        <button class="f5-btn" data-f5-close autofocus>Keep project</button>
+        <button class="f5-btn f5-btn--danger" data-f5-requires="dd-in" data-f5-close value="delete" disabled><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete Kestrel</span></button>
+      </div>
+    </dialog>
+    <dialog class="f5-modal f5-modal--alert" id="dlg-publish" role="alertdialog" aria-labelledby="dp-t" aria-describedby="dp-d">
+      <div class="f5-modal__emblem" aria-hidden="true"><span class="f5-icon">rocket_launch</span></div>
+      <div class="f5-modal__head"><h3 class="f5-modal__title" id="dp-t">Publish to everyone?</h3><p class="f5-modal__desc" id="dp-d">The Q4 report goes live for 1,240 people in Kestrel Labs. You can unpublish it later.</p></div>
+      <div class="f5-modal__foot">
+        <button class="f5-btn" data-f5-close>Not yet</button>
+        <button class="f5-btn f5-btn--primary" data-f5-close value="publish"><span class="f5-btn__icon"><span class="f5-icon">rocket_launch</span></span><span class="f5-btn__label">Publish</span></button>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- ================================================================ DRAWER -->
+  <section class="docs-section" id="drawer">
+    <header>
+      <p class="f5-eyebrow">03</p>
+      <h2 class="f5-h2">Drawer</h2>
+      <p><code>&lt;dialog class="f5-drawer"&gt;</code>: a side sheet for detail and edit tasks that keep the page in view. It floats 12px off the edges like the navbar, slides in from the end side (<code>--start</code> for the other side, <code>--wide</code> for 640px), and only its inset body scrolls. Actions sit at the bottom, near the thumb. Under 640px it becomes a bottom sheet with a grabber: drag it down to dismiss.</p>
+    </header>
+    <div class="docs-demo">
+      <button class="f5-btn" data-f5-open="drw-filter"><span class="f5-btn__icon"><span class="f5-icon">tune</span></span><span class="f5-btn__label">Filters</span></button>
+      <button class="f5-btn" data-f5-open="drw-detail"><span class="f5-btn__icon"><span class="f5-icon">receipt_long</span></span><span class="f5-btn__label">Invoice detail</span></button>
+    </div>
+    <span class="docs-label">Open state</span>
+    <div class="docs-stage" style="justify-content:flex-end">
+      <div class="f5-drawer docs-static" open role="dialog" aria-labelledby="sdr-t">
+        <span class="f5-drawer__grab" aria-hidden="true"></span>
+        <header class="f5-drawer__head">
+          <div><h2 class="f5-drawer__title" id="sdr-t">Filters</h2><p class="f5-drawer__desc">218 of 1,240 reports match.</p></div>
+          <button class="f5-btn f5-btn--ghost f5-btn--icon" aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+        </header>
+        <div class="f5-drawer__body">
+          <p class="f5-drawer__section">Status</p>
+          <fieldset class="f5-segmented f5-segmented--block" aria-label="Status">
+            <label class="f5-segmented__item"><input type="radio" name="sdr-st">All</label>
+            <label class="f5-segmented__item"><input type="radio" name="sdr-st" checked>Live</label>
+            <label class="f5-segmented__item"><input type="radio" name="sdr-st">Draft</label>
+          </fieldset>
+          <p class="f5-drawer__section">Owner</p>
+          <div class="f5-stack f5-gap-3">
+            <label class="f5-choice f5-choice--between"><span>Only mine</span><input class="f5-switch" type="checkbox" role="switch" checked></label>
+            <label class="f5-choice f5-choice--between"><span>Shared with me</span><input class="f5-switch" type="checkbox" role="switch"></label>
+          </div>
+          <p class="f5-drawer__section">Tags</p>
+          <div class="docs-demo" style="gap:8px">
+            <span class="f5-chip f5-chip--accent">Revenue</span><span class="f5-chip">Churn</span><span class="f5-chip">Growth</span><span class="f5-chip">Q4</span>
+          </div>
+        </div>
+        <footer class="f5-drawer__foot">
+          <button class="f5-btn f5-btn--ghost f5-drawer__spacer">Clear all</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Show 218</span></button>
+        </footer>
+      </div>
+    </div>
+
+    <dialog class="f5-drawer" id="drw-filter" aria-labelledby="df-t">
+      <span class="f5-drawer__grab" aria-hidden="true"></span>
+      <header class="f5-drawer__head">
+        <div><h2 class="f5-drawer__title" id="df-t">Filters</h2><p class="f5-drawer__desc">218 of 1,240 reports match.</p></div>
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" data-f5-close aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+      </header>
+      <div class="f5-drawer__body">
+        <p class="f5-drawer__section">Status</p>
+        <fieldset class="f5-segmented f5-segmented--block" aria-label="Status">
+          <label class="f5-segmented__item"><input type="radio" name="df-st">All</label>
+          <label class="f5-segmented__item"><input type="radio" name="df-st" checked>Live</label>
+          <label class="f5-segmented__item"><input type="radio" name="df-st">Draft</label>
+        </fieldset>
+        <p class="f5-drawer__section">Owner</p>
+        <div class="f5-stack f5-gap-3">
+          <label class="f5-choice f5-choice--between"><span>Only mine</span><input class="f5-switch" type="checkbox" role="switch" checked></label>
+          <label class="f5-choice f5-choice--between"><span>Shared with me</span><input class="f5-switch" type="checkbox" role="switch"></label>
+        </div>
+        <p class="f5-drawer__section">Tags</p>
+        <div class="docs-demo" style="gap:8px">
+          <span class="f5-chip f5-chip--accent">Revenue</span><span class="f5-chip">Churn</span><span class="f5-chip">Growth</span><span class="f5-chip">Q4</span>
+        </div>
+      </div>
+      <footer class="f5-drawer__foot">
+        <button class="f5-btn f5-btn--ghost f5-drawer__spacer">Clear all</button>
+        <button class="f5-btn f5-btn--primary" data-f5-close><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Show 218</span></button>
+      </footer>
+    </dialog>
+
+    <dialog class="f5-drawer f5-drawer--wide" id="drw-detail" aria-labelledby="dt-t">
+      <span class="f5-drawer__grab" aria-hidden="true"></span>
+      <header class="f5-drawer__head">
+        <div><h2 class="f5-drawer__title" id="dt-t">Invoice #2041</h2><p class="f5-drawer__desc">Northwind Traders · due Dec 18</p></div>
+        <button class="f5-btn f5-btn--ghost f5-btn--icon" data-f5-close aria-label="Close"><span class="f5-btn__icon"><span class="f5-icon">close</span></span></button>
+      </header>
+      <div class="f5-drawer__body">
+        <div class="f5-grid f5-grid--2 f5-gap-4">
+          <div class="f5-stat"><span class="f5-stat__label">Amount</span><span class="f5-stat__value">$12,480</span></div>
+          <div class="f5-stat"><span class="f5-stat__label">Status</span><span class="f5-stat__value" style="font-size:var(--f5-fs-xl)">Awaiting payment</span></div>
+        </div>
+        <p class="f5-drawer__section" style="margin-top:28px">Line items</p>
+        <ul class="f5-list">
+          <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">dns</span></span><span class="f5-list__body"><span class="f5-list__title">Compute, 4 nodes</span><span class="f5-list__meta">Nov 1 – Nov 30</span></span><span class="f5-list__trail">$8,640</span></div></li>
+          <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">storage</span></span><span class="f5-list__body"><span class="f5-list__title">Storage, 12 TB</span><span class="f5-list__meta">Nov 1 – Nov 30</span></span><span class="f5-list__trail">$2,880</span></div></li>
+          <li><div class="f5-list__item"><span class="f5-list__lead"><span class="f5-icon" aria-hidden="true">support_agent</span></span><span class="f5-list__body"><span class="f5-list__title">Priority support</span><span class="f5-list__meta">Monthly</span></span><span class="f5-list__trail">$960</span></div></li>
+        </ul>
+      </div>
+      <footer class="f5-drawer__foot">
+        <button class="f5-btn f5-drawer__spacer" data-f5-close>Close</button>
+        <button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">PDF</span></button>
+        <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">send</span></span><span class="f5-btn__label">Send reminder</span></button>
+      </footer>
+    </dialog>
+  </section>
+
+  <!-- ================================================================ POPOVER -->
+  <section class="docs-section" id="popover">
+    <header>
+      <p class="f5-eyebrow">04</p>
+      <h2 class="f5-h2">Popover</h2>
+      <p>A <code>.f5-menu</code> that holds content instead of items (<code>.f5-popover</code>), opened by a trigger with <code>aria-haspopup="dialog"</code>. It melts out of its trigger exactly like a menu: the trigger's pill (or just its icon circle) is a bump on the panel, joined by concave fillets. Radii are the menu's, 36 → inset 28 → 44px action pills at 6px. Focus moves to the first field; arrow keys stay with the content; Tab past either end or <code>Escape</code> closes and returns to the trigger.</p>
+    </header>
+    <div class="docs-demo" style="min-height:64px">
+      <button class="f5-btn" aria-haspopup="dialog" aria-controls="pop-share"><span class="f5-btn__icon"><span class="f5-icon">share</span></span><span class="f5-btn__label">Share</span></button>
+      <button class="f5-btn" aria-haspopup="dialog" aria-controls="pop-filter">Columns <span class="f5-icon f5-menu-chevron" aria-hidden="true">expand_more</span></button>
+      <button class="f5-btn f5-btn--icon" aria-haspopup="dialog" aria-controls="pop-info" aria-label="About this number"><span class="f5-btn__icon"><span class="f5-icon">info</span></span></button>
+    </div>
+
+    <div class="f5-menu f5-popover" id="pop-share" popover="manual" role="dialog" aria-labelledby="ps-t">
+      <div class="f5-menu__list">
+        <div class="f5-popover__body">
+          <h3 class="f5-popover__title" id="ps-t">Share Q4 report</h3>
+          <p class="f5-popover__text">Anyone in Kestrel Labs with the link can view.</p>
+          <div class="f5-popover__row"><input class="f5-input" aria-label="Link" value="kestrel.app/r/q4-2026" readonly></div>
+        </div>
+        <div class="f5-popover__actions">
+          <button class="f5-btn" data-f5-close>Done</button>
+          <button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">link</span></span><span class="f5-btn__label">Copy link</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="f5-menu f5-popover" id="pop-filter" popover="manual" role="dialog" aria-labelledby="pf-t">
+      <div class="f5-menu__list">
+        <div class="f5-popover__body" style="--f5-popover-w: 260px">
+          <h3 class="f5-popover__title" id="pf-t">Columns</h3>
+          <div class="f5-popover__choices">
+            <label class="f5-popover__choice">Owner<input class="f5-switch" type="checkbox" role="switch" checked></label>
+            <label class="f5-popover__choice">Updated<input class="f5-switch" type="checkbox" role="switch" checked></label>
+            <label class="f5-popover__choice">Views<input class="f5-switch" type="checkbox" role="switch"></label>
+            <label class="f5-popover__choice">Tags<input class="f5-switch" type="checkbox" role="switch"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="f5-menu f5-popover" id="pop-info" popover="manual" role="dialog" aria-labelledby="pi-t">
+      <div class="f5-menu__list">
+        <div class="f5-popover__body" style="--f5-popover-w: 280px">
+          <h3 class="f5-popover__title" id="pi-t">Net revenue</h3>
+          <p class="f5-popover__text">Gross revenue minus refunds and chargebacks, in your workspace currency. Updates every hour.</p>
+        </div>
+        <div class="f5-popover__actions">
+          <a class="f5-btn" href="#popover">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TOOLTIP -->
+  <section class="docs-section" id="tooltip">
+    <header>
+      <p class="f5-eyebrow">05</p>
+      <h2 class="f5-h2">Tooltip</h2>
+      <p>A light 32px pill whose nub melts into it with concave fillets. Add <code>data-f5-tooltip="Copy link"</code> (and <code>data-f5-shortcut="⌘C"</code>) to any element: one shared tooltip in the top layer, never clipped, flips below near the top edge and slides along the screen edge while the nub keeps pointing at its trigger. 400ms on hover (instant while moving between tooltips), instant on keyboard focus, <code>Escape</code> hides it. An icon-only control without a name gets the text as its <code>aria-label</code>. The CSS-only <code>.f5-tooltip-host</code> from components.css takes the same shape.</p>
+    </header>
+    <div class="docs-tip-row" id="tip-demo">
+      <button class="f5-btn f5-btn--icon" data-f5-tooltip="Copy link" data-f5-shortcut="⌘C"><span class="f5-btn__icon"><span class="f5-icon">link</span></span></button>
+      <button class="f5-btn f5-btn--icon" data-f5-tooltip="Archive" data-f5-shortcut="E"><span class="f5-btn__icon"><span class="f5-icon">archive</span></span></button>
+      <button class="f5-btn f5-btn--icon" data-f5-tooltip="Move to trash" data-f5-shortcut="⌫"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span></button>
+      <button class="f5-btn f5-btn--icon" data-f5-tooltip="Open in a new window" data-f5-tooltip-side="below"><span class="f5-btn__icon"><span class="f5-icon">open_in_new</span></span></button>
+      <span class="f5-muted f5-small">CSS only:</span>
+      <span class="f5-tooltip-host" id="css-tip">
+        <button class="f5-btn f5-btn--icon" aria-label="Pin" aria-describedby="tip-css"><span class="f5-btn__icon"><span class="f5-icon">keep</span></span></button>
+        <span class="f5-tooltip" role="tooltip" id="tip-css">Pin to top <kbd>P</kbd></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ================================================================ ACCORDION -->
+  <section class="docs-section" id="accordion">
+    <header>
+      <p class="f5-eyebrow">06</p>
+      <h2 class="f5-h2">Accordion</h2>
+      <p>Native <code>&lt;details&gt;</code> rows in a widget-like shell (36 → item 28, concentric). The icon circle is as tall as the row and sits in the item's corner, and the item is carved around it like a button: an empty ring with rounded tips. The open item lifts to surface-2 and its icon circle takes the solid accent, like every selected state. A shared <code>name</code> makes the group exclusive; overlays.js animates the height either way, and the content is still there to find in the page without it. <code>--flush</code> drops the shell for use inside a widget body.</p>
+    </header>
+    <div class="docs-grid">
+      <div class="f5-accordion" id="acc-demo">
+        <details class="f5-accordion__item" name="faq" open>
+          <summary class="f5-accordion__head">
+            <span class="f5-accordion__icon"><span class="f5-icon" aria-hidden="true">bolt</span></span>
+            <span class="f5-accordion__title">How fast are the dashboards?<span class="f5-accordion__meta">Performance</span></span>
+            <span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span>
+          </summary>
+          <div class="f5-accordion__body"><p>Every chart reads from a cache that refreshes once an hour, so a dashboard with 20 widgets opens in under a second. Live widgets stream changes as they happen.</p></div>
+        </details>
+        <details class="f5-accordion__item" name="faq">
+          <summary class="f5-accordion__head">
+            <span class="f5-accordion__icon"><span class="f5-icon" aria-hidden="true">lock</span></span>
+            <span class="f5-accordion__title">Who can see my reports?<span class="f5-accordion__meta">Sharing</span></span>
+            <span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span>
+          </summary>
+          <div class="f5-accordion__body"><p>Only you, until you share one. Share with people, a team or anyone with the link, and take it back any time.</p></div>
+        </details>
+        <details class="f5-accordion__item" name="faq">
+          <summary class="f5-accordion__head">
+            <span class="f5-accordion__icon"><span class="f5-icon" aria-hidden="true">credit_card</span></span>
+            <span class="f5-accordion__title">Can I change plans later?<span class="f5-accordion__meta">Billing</span></span>
+            <span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span>
+          </summary>
+          <div class="f5-accordion__body"><p>Yes. Upgrades apply at once and are prorated; downgrades apply at the end of the billing period.</p></div>
+        </details>
+      </div>
+
+      <section class="f5-widget">
+        <header class="f5-widget__head"><h3 class="f5-widget__title">Release notes</h3></header>
+        <div class="f5-widget__body f5-widget__body--tight">
+          <div class="f5-accordion f5-accordion--flush">
+            <details class="f5-accordion__item" open>
+              <summary class="f5-accordion__head"><span class="f5-accordion__title">v5.2 · December 2026</span><span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span></summary>
+              <div class="f5-accordion__body"><p>Overlays: dialogs, drawers, popovers, tooltips and accordions.</p></div>
+            </details>
+            <details class="f5-accordion__item">
+              <summary class="f5-accordion__head"><span class="f5-accordion__title">v5.1 · November 2026</span><span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span></summary>
+              <div class="f5-accordion__body"><p>Menus melted into their trigger, searchable select and date picker.</p></div>
+            </details>
+            <details class="f5-accordion__item">
+              <summary class="f5-accordion__head"><span class="f5-accordion__title">v5.0 · October 2026</span><span class="f5-accordion__chevron" aria-hidden="true"><span class="f5-icon">expand_more</span></span></summary>
+              <div class="f5-accordion__body"><p>First release.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<nav class="f5-navbar" aria-label="Primary">
+  <a class="f5-navbar__item" href="components.html"><span class="f5-navbar__label">Components</span><span class="f5-icon" aria-hidden="true">widgets</span></a>
+  <a class="f5-navbar__item" href="#dialog" aria-current="page"><span class="f5-navbar__label">Overlays</span><span class="f5-icon" aria-hidden="true">layers</span></a>
+  <a class="f5-navbar__item" href="foundations.html"><span class="f5-navbar__label">Foundations</span><span class="f5-icon" aria-hidden="true">palette</span></a>
+</nav>
+
+<script src="../framework5/framework5.js" defer></script>
+<script src="../framework5/menu.js" defer></script>
+<script src="../framework5/overlays.js" defer></script>
+</body>
+</html>
