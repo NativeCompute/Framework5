@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
-import { SCRIPTS } from '../tools/build.mjs';
+import { SCRIPTS, COMPONENT_SHEETS } from '../tools/build.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'framework5');
@@ -121,6 +121,31 @@ test('custom properties used without a fallback are defined somewhere', () => {
 
 test('dist/ matches the sources (run npm run build)', () => {
   execFileSync(process.execPath, [join(ROOT, 'tools/build.mjs'), '--check'], { stdio: 'pipe' });
+});
+
+test('package.json: every export points at a file that npm publishes', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const packed = new Set(JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: ROOT, encoding: 'utf8' }))[0].files.map(f => f.path));
+  const bad = [];
+  const targets = Object.values(pkg.exports).flatMap(t => typeof t === 'string' ? [t] : Object.values(t));
+  for (const t of [...targets, './' + pkg.main, './' + pkg.style]) {
+    const rel = t.replace(/^\.\//, '');
+    if (rel.includes('*')) {
+      const re = new RegExp('^' + rel.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.+') + '$');
+      if (![...packed].some(f => re.test(f))) bad.push(`${t}: matches nothing published`);
+    } else if (!packed.has(rel)) bad.push(`${t}: not published`);
+  }
+  for (const n of COMPONENT_SHEETS) if (!packed.has(`dist/components/${n}.css`)) bad.push(`dist/components/${n}.css missing`);
+  for (const n of SCRIPTS) if (!packed.has(`dist/components/${n}.js`)) bad.push(`dist/components/${n}.js missing`);
+  for (const f of ['dist/framework5.core.css', 'dist/fonts/urbanist-latin.woff2', 'dist/fonts/OFL-Urbanist.txt', 'README.md']) if (!packed.has(f)) bad.push(`${f} missing`);
+  assert.deepEqual(bad, []);
+  assert.ok(!pkg.private, 'publishable');
+});
+
+test('dist/framework5.core.css keeps the "Built on Framework5" notice on by default', () => {
+  const core = read('dist/framework5.core.css');
+  assert.match(core, /html:not\(\[data-f5-credit=off\]\)::before/);
+  assert.match(core, /Built on/);
 });
 
 test('links in the guide point at files and headings that exist', () => {

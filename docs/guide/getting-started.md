@@ -14,25 +14,77 @@ loads from Google or any other third party.
 
 ## Install
 
-Copy the `dist/` folder into your site, or install from the repository:
+From npm:
 
 ```sh
-npm install github:NativeCompute/Framework5
+npm install framework5
 ```
+
+Or copy the `dist/` folder into your site, or install straight from the
+repository with `npm install github:NativeCompute/Framework5`.
 
 The package exports:
 
 | Import path | File |
 | --- | --- |
-| `framework5/css` | `dist/framework5.css` |
+| `framework5/css` | `dist/framework5.css`: everything, one stylesheet |
 | `framework5/css/min` | `dist/framework5.min.css` |
-| `framework5/js` | `dist/framework5.js` |
+| `framework5/js` | `dist/framework5.js`: every script, one file |
 | `framework5/js/min` | `dist/framework5.min.js` |
+| `framework5/core` | `dist/framework5.core.css`: fonts, tokens, base styles and the credit notice |
+| `framework5/core/min` | `dist/framework5.core.min.css` |
+| `framework5/components/<name>.css` | one component stylesheet (`.min.css` too) |
+| `framework5/components/<name>.js` | one script (`.min.js` too) |
 | `framework5/fonts/*` | `dist/fonts/*` |
-| `framework5/src/*` | `framework5/*` (the sources) |
-| `framework5/brand/*` | the logo files |
+| `framework5/dist/*` | anything in `dist/` |
+| `framework5/brand/*` | the logo files (`brand/final/`) |
 
 Keep `fonts/` next to the stylesheet: the CSS refers to `fonts/<name>.woff2`.
+Bundlers such as Vite and webpack follow those links and copy the fonts for you.
+
+### With a bundler
+
+```js
+import 'framework5/css';   // or 'framework5/css/min'
+import 'framework5/js';    // side effects only: sets up window.F5 and every component
+```
+
+### From a CDN
+
+The package is plain files, so any npm CDN serves it:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework5@1/dist/framework5.min.css">
+<script src="https://cdn.jsdelivr.net/npm/framework5@1/dist/framework5.min.js" defer></script>
+```
+
+Self-host when you can: the point of the bundled fonts is that nothing loads
+from a third party.
+
+### Only the components a page uses
+
+`framework5/core` is what every page needs: the fonts, tokens, base styles and
+the "Built on Framework5" notice. Add component stylesheets after it, in this
+order (skip the ones you don't use):
+
+`components`, `menu`, `forms`, `overlays`, `table`, `states`, `backgrounds`,
+`charts`, `navigation`, `toast`, `content`
+
+`components.css` holds the everyday pieces (buttons, widgets, navbar, fields,
+tabs and more), so nearly every page wants it.
+
+```js
+import 'framework5/core';
+import 'framework5/components/components.css';
+import 'framework5/components/table.css';
+
+import 'framework5/components/events.js';      // always first
+import 'framework5/components/framework5.js';
+import 'framework5/components/table.js';
+```
+
+Scripts go in the order listed under [Using the sources instead](#using-the-sources-instead)
+(`events.js` first, `menu.js` before `forms.js` and `overlays.js`).
 
 ## The smallest page
 
