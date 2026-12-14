@@ -57,3 +57,7 @@ the logo, and how to build and test. Agents: start with
 | `screenshots/` | renders of the mockups |
 
 `npm run build` writes the bundle to `dist/`; `npm test` runs the static and browser tests. `docs/SPEC.md` is the build contract and `docs/coordination.md` is the decision log from building it.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled fonts keep their own licences (SIL OFL 1.1 for Urbanist, Questrial and Numans; Apache 2.0 for Material Symbols), included next to the fonts.
