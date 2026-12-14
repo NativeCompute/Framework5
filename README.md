@@ -12,7 +12,18 @@ and optional, dependency-free JavaScript. Fonts and icons are self-hosted.
 Pages show a small "Built on Framework5" notice at the top middle by default; add
 `data-f5-credit="off"` to `<html>` (or call `F5.credit(false)`) to turn it off.
 
-Copy `dist/` (keep `fonts/` next to the CSS) or `npm install github:NativeCompute/Framework5`.
+```sh
+npm install framework5
+```
+
+```js
+import 'framework5/css';
+import 'framework5/js';
+```
+
+Or copy `dist/` (keep `fonts/` next to the CSS). To load only what a page uses,
+start with `framework5/core` and add `framework5/components/<name>.css` / `.js`;
+see [Getting started](docs/guide/getting-started.md#install).
 
 **Documentation: [docs/guide/](docs/guide/README.md)**: getting started, principles,
 tokens, breakpoints, every component, the JavaScript and event API, backgrounds,
