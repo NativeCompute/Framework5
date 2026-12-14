@@ -38,6 +38,8 @@ npm run build
 | `dist/framework5.js` | every script in load order (`events.js` first) |
 | `dist/framework5.min.js` | the same, minified |
 | `dist/fonts/` | the fonts and their licences |
+| `dist/framework5.core.css` | fonts, tokens, base and the credit notice (`.min.css` too) |
+| `dist/components/` | one file per component stylesheet and per script, plain and minified |
 
 `node tools/build.mjs --check` fails if `dist/` doesn't match the sources.
 Run the build and commit `dist/` with every change to `framework5/`.
@@ -63,7 +65,9 @@ npm run test:browser   # Playwright + Chromium
 - local links in pages and in this guide point at files that exist;
 - every class and token named in the guide (and `AGENTS.md`) exists;
 - every custom property used without a fallback is defined;
-- `dist/` is up to date.
+- `dist/` is up to date, with no stale files in `dist/components/`;
+- every export in `package.json` points at a file `npm pack` would publish,
+  and `dist/framework5.core.css` keeps the credit notice on.
 
 **Browser checks** (`tests/browser.test.mjs`, served from a local server):
 
@@ -79,7 +83,7 @@ npm run test:browser   # Playwright + Chromium
 - dialogs fire `f5:open`, a cancelable `f5:beforeclose` and one `f5:close`;
 - at most three toasts are on screen;
 - editing a guarded form morphs the navbar into the save prompt;
-- the bundle styles a page exactly like the sources;
+- the bundle, and core plus every file in `dist/components/`, style a page exactly like the sources;
 - the "Built on Framework5" notice shows centred by default, leaves room for
   content, and turns off with `data-f5-credit="off"` / `F5.credit(false)`;
 - a page built only from the guide's markup (`tests/fixtures/guide-example.html`)
@@ -117,3 +121,17 @@ npm run serve      # http://localhost:8080/docs/components.html
 
 Browsers block some features on `file://` pages (font loading and mask images
 from files), so use a local server.
+
+## Publishing to npm
+
+The package is `framework5` on npm. What it publishes is set by `files` in
+`package.json`: `dist/`, `brand/final/`, `docs/guide/`, `README.md`,
+`AGENTS.md` and `llms.txt`. The sources in `framework5/` stay in the
+repository; `dist/components/` covers loading parts one by one.
+
+1. Bump `version` in `package.json` ([semver](https://semver.org): a class or
+   token removed or renamed is a major version).
+2. `npm run build` (the banner carries the version), commit, and tag `v<version>`.
+3. `npm pack --dry-run` to see exactly what goes out.
+4. `npm publish`. `prepublishOnly` refuses if `dist/` is out of date or the
+   static tests fail.

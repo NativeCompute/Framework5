@@ -42,6 +42,9 @@ Every class and token named here is checked against the framework by the tests.
 
 ## Page skeleton
 
+With npm (`npm install framework5`), import `framework5/css` and `framework5/js`
+instead of linking `dist/`.
+
 ```html
 <!doctype html>
 <html lang="en" data-f5-accent="orange">            <!-- orange | lime | blue | pink | yellow -->

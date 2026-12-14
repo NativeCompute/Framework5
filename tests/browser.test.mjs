@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { SCRIPTS, COMPONENT_SHEETS } from '../tools/build.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2',
@@ -175,14 +176,21 @@ test('unsaved changes: editing the form morphs the navbar into the save prompt',
   await page.close();
 });
 
-test('the bundle (dist/) styles a page exactly like the sources', async () => {
+const distFile = f => readFileSync(join(ROOT, 'dist', f), 'utf8').replaceAll('url("fonts/', 'url("/dist/fonts/');
+const BUNDLES = {
+  bundle: { css: () => distFile('framework5.css'), js: () => distFile('framework5.min.js') },
+  // dist/framework5.core.css + every dist/components/ file, the way a page loading parts would.
+  parts: { css: () => [distFile('framework5.core.min.css'), ...COMPONENT_SHEETS.map(n => distFile(`components/${n}.min.css`))].join('\n'),
+    js: () => SCRIPTS.map(n => distFile(`components/${n}.min.js`)).join('\n;\n') },
+};
+for (const [name, files] of Object.entries(BUNDLES)) test(`dist/ (${name}) styles a page exactly like the sources`, async () => {
   const styles = async (useDist) => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     if (useDist) {
       await page.route('**/framework5/framework5.css', r => r.fulfill({ contentType: 'text/css',
-        body: readFileSync(join(ROOT, 'dist/framework5.css'), 'utf8').replaceAll('url("fonts/', 'url("/dist/fonts/') }));
+        body: files.css() }));
       await page.route(/\/framework5\/(?!framework5\.css)[\w]+\.(js|css)$/, r => r.request().url().endsWith('/events.js')
-        ? r.fulfill({ contentType: 'text/javascript', body: readFileSync(join(ROOT, 'dist/framework5.min.js'), 'utf8') })
+        ? r.fulfill({ contentType: 'text/javascript', body: files.js() })
         : r.fulfill({ contentType: 'text/javascript', body: '' }));
     }
     await page.goto(base + 'docs/components.html');
