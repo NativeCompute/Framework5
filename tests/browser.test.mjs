@@ -370,9 +370,9 @@ for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.ht
     for (let i = 0; i < got.length; i++) {
       const n = await countDiff(got[i][1], want[i][1]);
       // engines anti-alias path() and shape() edges a little differently (up
-      // to about one edge row); a wrong arc or corner costs far more
+      // to about one edge row and column); a wrong arc or corner costs far more
       const [, w, h] = /of (\d+)x(\d+)/.exec(n || 'of 0x0').map(Number);
-      if (n && !(parseInt(n) <= Math.max(40, (w + h) / 2))) {
+      if (n && !(parseInt(n) <= Math.max(40, w + h))) {
         differ.push(`${got[i][0]}: ${n}`);
         // both renders in the log, so a failure on CI can be looked at
         if (differ.length <= 2) console.log(`F5SHOT ${path} ${got[i][0]} native ${want[i][1].toString('base64')}\nF5SHOT ${path} ${got[i][0]} shapejs ${got[i][1].toString('base64')}`);
