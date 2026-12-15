@@ -610,6 +610,31 @@ sup:has(> .f5-fnref) {
   translate: -50% 0;
   transition-delay: 0ms;
 }
+.f5-tooltip-host:has(> .f5-code__copy) {
+  --_cb: 48px;
+}
+.f5-code--bare .f5-tooltip-host:has(> .f5-code__copy) {
+  --_cb: 40px;
+}
+.f5-tooltip-host:has(> .f5-code__copy) > .f5-tooltip {
+  left: auto;
+  right: auto;
+  inset-inline-end: 0;
+  translate: 0 4px;
+  --f5-nub-x: calc(100% - var(--_cb) / 2);
+}
+.f5-tooltip-host:has(> .f5-code__copy):dir(rtl) > .f5-tooltip {
+  --f5-nub-x: calc(var(--_cb) / 2);
+}
+.f5-tooltip-host:has(> .f5-code__copy):focus-within > .f5-tooltip,
+.f5-tooltip-host:has(> .f5-code__copy.is-copied) > .f5-tooltip {
+  translate: 0 0;
+}
+@media (hover: hover) {
+  .f5-tooltip-host:has(> .f5-code__copy):hover > .f5-tooltip {
+    translate: 0 0;
+  }
+}
 .f5-code--bare {
   --f5-code-r: 24px;
   position: relative;
