@@ -63,6 +63,10 @@ for (const path of pages) {
 const overflowers = () => {
   const W = document.documentElement.clientWidth, out = [];
   for (const el of document.body.querySelectorAll('*')) {
+    // content inside a scroll box (code lines) is meant to run past the screen: name the box instead
+    let p = el.parentElement, inScroller = false;
+    for (; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') { inScroller = true; break; }
+    if (inScroller) continue;
     const r = el.getBoundingClientRect();
     if (r.width && r.right > W + 0.01 && ![...el.children].some(c => c.getBoundingClientRect().right > W + 0.01))
       out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${r.right.toFixed(2)}`);
