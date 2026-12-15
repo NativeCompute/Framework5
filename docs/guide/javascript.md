@@ -12,6 +12,7 @@ Load `events.js` first, then the rest in this order (the bundle
 | Script | Adds | Global |
 | --- | --- | --- |
 | `events.js` | the event API, screen-reader announcements, breakpoints, the bridge for older event names | `window.F5` |
+| `shape.js` | carved outlines in browsers without CSS `shape()` ([browser support](browser-support.md)); does nothing in current browsers | `window.F5Shape` |
 | `framework5.js` | tabs, `data-f5-open` / `data-f5-close` dialogs, the unsaved-changes guard, navbar states, compact error states | `window.F5Navbar` |
 | `menu.js` | popup menus melted into their trigger | `window.F5Menu` |
 | `forms.js` | searchable select, date picker, slider, upload (needs `menu.js`) | `window.F5Forms` |
@@ -41,7 +42,7 @@ F5.breakpoints                            // { xs, sm, md, lg, xl } in px, read 
 F5.below('md') / F5.above('md')           // viewport at/below 640px / from 641px
 F5.media('md', 'below' | 'above')         // the MediaQueryList, to listen for changes
 F5.credit(false | true)                   // hide / show the "Built on Framework5" notice; F5.credit() → shown?
-F5.version                                // '1.0.0'
+F5.version                                // '0.1.0'
 ```
 
 - `type` may skip the prefix: `'select'` is `'f5:select'`. Several types can
@@ -106,6 +107,7 @@ alone; the built-in dialogs, drawers and navbar already do.
 | API | Methods |
 | --- | --- |
 | `F5Navbar` | `setState(nav, 'is-dirty' \| 'is-bulk', on)` |
+| `F5Shape` | `refresh(root)` (after changing a carved element's size by script), `active()`, `toPath(shape, w, h)` |
 | `F5Menu` | `open(trigger)`, `close()`, `outline(…)`, `pathOf(…)` |
 | `F5Forms` | `init(root)`, `openSelect(trigger)`, `openDate(trigger)` |
 | `F5Overlay` | `open(dialog)`, `close(dialog, returnValue)`, `openPopover(trigger)`, `tooltip.show(el)`, `tooltip.hide()`, `refresh(root)` |
@@ -138,6 +140,7 @@ alone; the built-in dialogs, drawers and navbar already do.
 | `data-f5-toast`, `data-f5-toast-text`, `-tone`, `-icon`, `data-f5-duration` | toast.js | toasts from markup |
 | `data-f5-lines`, `data-f5-mark`, `data-f5-diff`, `data-f5-copy`, `data-f5-embed` | content.js | code blocks, video |
 | `data-f5-emits` | events.js | tells the bridge a component emits its own events |
+| `data-f5-shape-polyfill` | shape.js | on `<html>`: set while `shape.js` is drawing outlines; set it yourself to force it on (testing) |
 
 ## Writing a new component
 

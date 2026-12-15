@@ -21,6 +21,10 @@ import 'framework5/css';
 import 'framework5/js';
 ```
 
+Works in Chrome/Edge 135+, Safari 18.4+ and Firefox 148+, and degrades
+gracefully a year or two further back ([browser support](docs/guide/browser-support.md)).
+Changes: [CHANGELOG.md](CHANGELOG.md).
+
 Or copy `dist/` (keep `fonts/` next to the CSS). To load only what a page uses,
 start with `framework5/core` and add `framework5/components/<name>.css` / `.js`;
 see [Getting started](docs/guide/getting-started.md#install).

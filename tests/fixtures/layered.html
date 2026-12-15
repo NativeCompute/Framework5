@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-f5-accent="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layered build</title>
+  <link rel="stylesheet" href="../../dist/framework5.layered.min.css">
+  <style>
+    /* an app's own unlayered CSS: wins over Framework5 without !important */
+    .app-chip { color: rgb(1, 2, 3); }
+  </style>
+</head>
+<body class="f5-page">
+  <main class="f5-container f5-stack f5-gap-5">
+    <span class="f5-chip app-chip" id="chip">Chip</span>
+    <span class="f5-chip" id="plain">Chip</span>
+    <button class="f5-btn f5-btn--primary" id="btn" type="button"><span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span><span class="f5-btn__label">Save</span></button>
+  </main>
+</body>
+</html>

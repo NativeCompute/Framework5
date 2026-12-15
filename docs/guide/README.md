@@ -16,6 +16,7 @@ jump straight to the component you need.
 | --- | --- |
 | [Quick reference](quick-reference.md) | Everything on one page: the rules, page skeleton, every component's markup, tokens, JS API, common mistakes. Start here if you're an agent |
 | [Getting started](getting-started.md) | Install, the files to link, the page skeleton, accent themes, the build |
+| [Browser support](browser-support.md) | Which browsers, what older ones get, which visitor settings are handled |
 | [Principles](principles.md) | The rulebook: ground rules, 39 numbered rules and the pre-ship checklist |
 | [Laws of UX](laws-of-ux.md) | The research behind the rules (every law from lawsofux.com, applied to Framework5) |
 | [Design language](design-language.md) | Concentric corners, carved pills, melted shapes, opaque colour, glass, headless layout |

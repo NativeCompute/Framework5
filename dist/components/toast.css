@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* framework5/toast.css */
 .f5-toast--warning .f5-toast__icon {
   background: color-mix(in oklab, var(--f5-warning, #e8b04a) 30%, var(--f5-surface-2, #26262a));
