@@ -59,7 +59,7 @@
 }
 /* 44px hit area (Fitts) without a taller header */
 .f5-table__sort::before { content: ""; position: absolute; inset: -6px 0; }
-.f5-table__sort:hover { background: var(--f5-surface-2, #26262a); color: var(--f5-text, #f4f4f5); }
+@media (hover: hover) { .f5-table__sort:hover { background: var(--f5-surface-2, #26262a); color: var(--f5-text, #f4f4f5); } }
 .f5-table__sort:focus-visible { outline: 2px solid var(--f5-accent, #ff6b1a); outline-offset: 3px; }
 
 .f5-table__sort-icon {
@@ -79,16 +79,19 @@
   font-variation-settings: "FILL" 1, "wght" 600;
   transition: rotate var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
 }
-.f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
+@media (hover: hover) { .f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); } }
 
 /* the sorted column: label at full strength, arrow in a solid accent circle */
 .f5-table th[aria-sort] .f5-table__sort { color: var(--f5-text, #f4f4f5); }
-.f5-table th[aria-sort] .f5-table__sort-icon,
-.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+.f5-table th[aria-sort] .f5-table__sort-icon{
   background: var(--f5-accent, #ff6b1a);
   color: var(--f5-on-accent, #111113);
 }
-.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-accent-2, #ff8a47); }
+@media (hover: hover) { .f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+  background: var(--f5-accent, #ff6b1a);
+  color: var(--f5-on-accent, #111113);
+} }
+@media (hover: hover) { .f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon { background: var(--f5-accent-2, #ff8a47); } }
 .f5-table th[aria-sort="descending"] .f5-table__sort-icon .f5-icon { rotate: 180deg; }
 
 /* end-aligned (numeric) columns: icon first so the label keeps the end edge */
@@ -121,20 +124,36 @@
     border-color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
 .f5-table--select.is-enhanced tbody tr { cursor: pointer; }
+/* Phones: give the columns that matter least data-f5-hide="md" (≤ 640px),
+   "sm" (≤ 480px) or "xs" (≤ 420px) on the <th>; table.js copies it to the
+   column's cells (without JS, put it on the cells too). Whatever still
+   doesn't fit scrolls sideways in .f5-table-wrap, with a fade on the side
+   that has more (framework5.js). */
+@media (max-width: 640px) { .f5-table [data-f5-hide="md"] { display: none; } }
+@media (max-width: 480px) { .f5-table [data-f5-hide="sm"] { display: none; } }
+@media (max-width: 420px) { .f5-table [data-f5-hide="xs"] { display: none; } }
+
 /* rows stay one line tall; .f5-table-wrap scrolls sideways on narrow screens */
 .f5-table--select td { white-space: nowrap; }
-.f5-table--select tbody tr:hover td { background: var(--f5-surface-2, #26262a); }
+/* phones: a long name wraps to two lines so the numbers beside it stay in view */
+@media (max-width: 480px) {
+  .f5-table--select td:not(.f5-table__num, .f5-table__select) { white-space: normal; }
+  .f5-table td .f5-table__cell { min-width: 0; }
+}
+@media (hover: hover) { .f5-table--select tbody tr:hover td { background: var(--f5-surface-2, #26262a); } }
 
 /* row ends: concentric with the checkbox (8 + 14) */
-.f5-table--select tbody tr:is(:hover, .is-selected) td:first-child { border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r); }
-.f5-table--select tbody tr:is(:hover, .is-selected) td:last-child { border-start-end-radius: var(--f5-table-row-r); border-end-end-radius: var(--f5-table-row-r); }
+.f5-table--select tbody tr.is-selected td:first-child { border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r); }
+@media (hover: hover) { .f5-table--select tbody tr:hover td:first-child { border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r); } }
+.f5-table--select tbody tr.is-selected td:last-child { border-start-end-radius: var(--f5-table-row-r); border-end-end-radius: var(--f5-table-row-r); }
+@media (hover: hover) { .f5-table--select tbody tr:hover td:last-child { border-start-end-radius: var(--f5-table-row-r); border-end-end-radius: var(--f5-table-row-r); } }
 
 /* selected: opaque accent tint (coloured fills are never see-through) */
 .f5-table--select tbody tr.is-selected td {
   background: var(--f5-accent-soft);
   border-bottom-color: transparent;
 }
-.f5-table--select tbody tr.is-selected:hover td { background: color-mix(in oklab, var(--f5-accent) 28%, var(--f5-surface-1, #1a1a1d)); }
+@media (hover: hover) { .f5-table--select tbody tr.is-selected:hover td { background: color-mix(in oklab, var(--f5-accent) 28%, var(--f5-surface-1, #1a1a1d)); } }
 /* the hairline just above a selected row would cut the tint's edge */
 .f5-table--select tbody tr:has(+ tr.is-selected) td { border-bottom-color: transparent; }
 
@@ -142,8 +161,8 @@
 .f5-table--select tbody tr.is-selected:has(+ tr.is-selected) td { border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }
 .f5-table--select tbody tr.is-selected + tr.is-selected td { border-start-start-radius: 0 !important; border-start-end-radius: 0 !important; }
 /* hovering the row next to a selected run doesn't pinch it */
-.f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td { border-start-start-radius: 0; border-start-end-radius: 0; }
-.f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td { border-end-start-radius: 0; border-end-end-radius: 0; }
+@media (hover: hover) { .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td { border-start-start-radius: 0; border-start-end-radius: 0; } }
+@media (hover: hover) { .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td { border-end-start-radius: 0; border-end-end-radius: 0; } }
 
 /* rows leaving after a bulk action */
 .f5-table tbody tr.is-leaving td { opacity: 0; transition: opacity var(--f5-dur, 200ms) var(--f5-ease, ease); }
@@ -183,13 +202,16 @@
     border-radius: 0 !important;
   }
   /* the row's rounded ends move to the first data cell */
-  .f5-widget__body .f5-table--select tbody tr:is(:hover, .is-selected) td.f5-table__select + td {
+  .f5-widget__body .f5-table--select tbody tr.is-selected td.f5-table__select + td {
     border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r);
   }
+  @media (hover: hover) { .f5-widget__body .f5-table--select tbody tr:hover td.f5-table__select + td {
+    border-start-start-radius: var(--f5-table-row-r); border-end-start-radius: var(--f5-table-row-r);
+  } }
   .f5-widget__body .f5-table--select tbody tr.is-selected:has(+ tr.is-selected) td.f5-table__select + td { border-end-start-radius: 0; }
   .f5-widget__body .f5-table--select tbody tr.is-selected + tr.is-selected td.f5-table__select + td { border-start-start-radius: 0; }
-  .f5-widget__body .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td.f5-table__select + td { border-start-start-radius: 0; }
-  .f5-widget__body .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td.f5-table__select + td { border-end-start-radius: 0; }
+  @media (hover: hover) { .f5-widget__body .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td.f5-table__select + td { border-start-start-radius: 0; } }
+  @media (hover: hover) { .f5-widget__body .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td.f5-table__select + td { border-end-start-radius: 0; } }
 }
 
 /* --------------------------------------------------------------------------

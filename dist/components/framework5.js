@@ -159,3 +159,54 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   if (document.fonts) document.fonts.ready.then(run);
 })();
+
+/* Scroll fades: a strip that scrolls sideways (.f5-tabs, .f5-table-wrap,
+   .f5-segmented, .f5-figure__body, [data-f5-scroll-fade]) fades out on the side that has more,
+   so a cut-off tab or column reads as "scroll for more", not as a bug.
+   Sets .is-more-start / .is-more-end; the fade itself is CSS (components.css).
+   The selected tab is scrolled into view. */
+(() => {
+  const SEL = '.f5-tabs, .f5-table-wrap, .f5-segmented, .f5-figure__body, [data-f5-scroll-fade]';
+  const seen = new WeakSet();
+  const paint = el => {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft);
+    el.classList.toggle('is-more-start', max > 1 && x > 1);
+    el.classList.toggle('is-more-end', max > 1 && x < max - 1);
+  };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => paint(e.target))) : null;
+  const watch = el => {
+    if (seen.has(el)) { paint(el); return; }
+    seen.add(el);
+    el.addEventListener('scroll', () => paint(el), { passive: true });
+    ro?.observe(el);
+    const cur = el.querySelector('[aria-selected="true"], [aria-current="page"], [aria-pressed="true"]');
+    if (cur && el.scrollWidth > el.clientWidth) {
+      const r = cur.getBoundingClientRect(), b = el.getBoundingClientRect();
+      if (r.right > b.right || r.left < b.left) el.scrollLeft += r.left - b.left - (b.width - r.width) / 2;
+    }
+    paint(el);
+  };
+  const run = () => document.querySelectorAll(SEL).forEach(watch);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  if (document.fonts) document.fonts.ready.then(run);
+  window.F5ScrollFade = { refresh: (root = document) => root.querySelectorAll(SEL).forEach(watch) };
+})();
+
+/* On-screen keyboard: while a field has focus and the keyboard takes the
+   bottom of the screen, <html> gets .f5-keyboard and the floating navbar
+   steps aside (components.css), so it never sits on top of the field being
+   typed in. It comes back when the keyboard closes. */
+(() => {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const editable = el => el && (el.isContentEditable || (el.matches?.('input, textarea, select') &&
+    !/^(button|submit|reset|checkbox|radio|range|color|file|image)$/.test(el.type)));
+  const update = () => {
+    const open = editable(document.activeElement) && innerHeight - vv.height * vv.scale > 120;
+    document.documentElement.classList.toggle('f5-keyboard', !!open);
+  };
+  vv.addEventListener('resize', update);
+  document.addEventListener('focusin', () => setTimeout(update, 50));
+  document.addEventListener('focusout', () => setTimeout(update, 50));
+})();

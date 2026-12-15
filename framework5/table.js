@@ -160,9 +160,24 @@
     refresh(table);
   }
 
+  function hideColumns(table) {
+    const head = table.tHead?.rows[0];
+    if (!head) return;
+    [...head.cells].forEach((th, i) => {
+      const at = th.dataset.f5Hide;
+      if (!at) return;
+      for (const row of table.rows) { const c = row.cells[i]; if (c && c !== th && c.dataset.f5Hide !== at) c.dataset.f5Hide = at; }
+    });
+  }
+
   function initTable(table) {
     if (table.dataset.f5TableReady) return;
     table.dataset.f5TableReady = '';
+
+    // phones: a header with data-f5-hide="md|sm|xs" hides its whole column at
+    // that breakpoint and below (table.css); copy it onto the column's cells
+    hideColumns(table);
+    if (table.tBodies[0]) new MutationObserver(() => hideColumns(table)).observe(table.tBodies[0], { childList: true });
 
     // sorting
     const headers = [...table.querySelectorAll('thead th[data-f5-sort]')];
