@@ -123,7 +123,12 @@
 
   function sizeOf(cs, el) {
     let w = parseFloat(cs.width), h = parseFloat(cs.height);
-    if (!(w >= 0) || !(h >= 0)) { w = el.offsetWidth; h = el.offsetHeight; }
+    if (!(w >= 0) || !(h >= 0) || !/px$/.test(cs.width) || !/px$/.test(cs.height)) {
+      // some engines give "auto" for a pseudo-element: use the host's box,
+      // unrounded (offsetWidth rounds, which shifts the far edges)
+      const r = el.getBoundingClientRect();
+      return [r.width, r.height];
+    }
     if (cs.boxSizing !== 'border-box') {   // shape() percentages refer to the border box
       const add = (a, b) => (parseFloat(cs[a]) || 0) + (parseFloat(cs[b]) || 0);
       w += add('paddingLeft', 'paddingRight') + add('borderLeftWidth', 'borderRightWidth');
