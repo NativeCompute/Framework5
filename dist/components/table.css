@@ -35,9 +35,11 @@
   position: absolute;
   inset: -6px 0;
 }
-.f5-table__sort:hover {
-  background: var(--f5-surface-2, #26262a);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-table__sort:hover {
+    background: var(--f5-surface-2, #26262a);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-table__sort:focus-visible {
   outline: 2px solid var(--f5-accent, #ff6b1a);
@@ -58,20 +60,29 @@
   font-variation-settings: "FILL" 1, "wght" 600;
   transition: rotate var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
 }
-.f5-table__sort:hover .f5-table__sort-icon {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-table__sort:hover .f5-table__sort-icon {
+    background: var(--f5-surface-3, #333338);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-table th[aria-sort] .f5-table__sort {
   color: var(--f5-text, #f4f4f5);
 }
-.f5-table th[aria-sort] .f5-table__sort-icon,
-.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+.f5-table th[aria-sort] .f5-table__sort-icon {
   background: var(--f5-accent, #ff6b1a);
   color: var(--f5-on-accent, #111113);
 }
-.f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
-  background: var(--f5-accent-2, #ff8a47);
+@media (hover: hover) {
+  .f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+    background: var(--f5-accent, #ff6b1a);
+    color: var(--f5-on-accent, #111113);
+  }
+}
+@media (hover: hover) {
+  .f5-table th[aria-sort] .f5-table__sort:hover .f5-table__sort-icon {
+    background: var(--f5-accent-2, #ff8a47);
+  }
 }
 .f5-table th[aria-sort=descending] .f5-table__sort-icon .f5-icon {
   rotate: 180deg;
@@ -105,26 +116,65 @@
 .f5-table--select.is-enhanced tbody tr {
   cursor: pointer;
 }
+@media (max-width: 640px) {
+  .f5-table [data-f5-hide=md] {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .f5-table [data-f5-hide=sm] {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .f5-table [data-f5-hide=xs] {
+    display: none;
+  }
+}
 .f5-table--select td {
   white-space: nowrap;
 }
-.f5-table--select tbody tr:hover td {
-  background: var(--f5-surface-2, #26262a);
+@media (max-width: 480px) {
+  .f5-table--select td:not(.f5-table__num, .f5-table__select) {
+    white-space: normal;
+  }
+  .f5-table td .f5-table__cell {
+    min-width: 0;
+  }
 }
-.f5-table--select tbody tr:is(:hover, .is-selected) td:first-child {
+@media (hover: hover) {
+  .f5-table--select tbody tr:hover td {
+    background: var(--f5-surface-2, #26262a);
+  }
+}
+.f5-table--select tbody tr.is-selected td:first-child {
   border-start-start-radius: var(--f5-table-row-r);
   border-end-start-radius: var(--f5-table-row-r);
 }
-.f5-table--select tbody tr:is(:hover, .is-selected) td:last-child {
+@media (hover: hover) {
+  .f5-table--select tbody tr:hover td:first-child {
+    border-start-start-radius: var(--f5-table-row-r);
+    border-end-start-radius: var(--f5-table-row-r);
+  }
+}
+.f5-table--select tbody tr.is-selected td:last-child {
   border-start-end-radius: var(--f5-table-row-r);
   border-end-end-radius: var(--f5-table-row-r);
+}
+@media (hover: hover) {
+  .f5-table--select tbody tr:hover td:last-child {
+    border-start-end-radius: var(--f5-table-row-r);
+    border-end-end-radius: var(--f5-table-row-r);
+  }
 }
 .f5-table--select tbody tr.is-selected td {
   background: var(--f5-accent-soft);
   border-bottom-color: transparent;
 }
-.f5-table--select tbody tr.is-selected:hover td {
-  background: color-mix(in oklab, var(--f5-accent) 28%, var(--f5-surface-1, #1a1a1d));
+@media (hover: hover) {
+  .f5-table--select tbody tr.is-selected:hover td {
+    background: color-mix(in oklab, var(--f5-accent) 28%, var(--f5-surface-1, #1a1a1d));
+  }
 }
 .f5-table--select tbody tr:has(+ tr.is-selected) td {
   border-bottom-color: transparent;
@@ -137,13 +187,17 @@
   border-start-start-radius: 0 !important;
   border-start-end-radius: 0 !important;
 }
-.f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td {
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
+@media (hover: hover) {
+  .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
 }
-.f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+@media (hover: hover) {
+  .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
 }
 .f5-table tbody tr.is-leaving td {
   opacity: 0;
@@ -172,9 +226,15 @@
     border-bottom-color: transparent !important;
     border-radius: 0 !important;
   }
-  .f5-widget__body .f5-table--select tbody tr:is(:hover, .is-selected) td.f5-table__select + td {
+  .f5-widget__body .f5-table--select tbody tr.is-selected td.f5-table__select + td {
     border-start-start-radius: var(--f5-table-row-r);
     border-end-start-radius: var(--f5-table-row-r);
+  }
+  @media (hover: hover) {
+    .f5-widget__body .f5-table--select tbody tr:hover td.f5-table__select + td {
+      border-start-start-radius: var(--f5-table-row-r);
+      border-end-start-radius: var(--f5-table-row-r);
+    }
   }
   .f5-widget__body .f5-table--select tbody tr.is-selected:has(+ tr.is-selected) td.f5-table__select + td {
     border-end-start-radius: 0;
@@ -182,11 +242,15 @@
   .f5-widget__body .f5-table--select tbody tr.is-selected + tr.is-selected td.f5-table__select + td {
     border-start-start-radius: 0;
   }
-  .f5-widget__body .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td.f5-table__select + td {
-    border-start-start-radius: 0;
+  @media (hover: hover) {
+    .f5-widget__body .f5-table--select tbody tr.is-selected + tr:hover:not(.is-selected) td.f5-table__select + td {
+      border-start-start-radius: 0;
+    }
   }
-  .f5-widget__body .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td.f5-table__select + td {
-    border-end-start-radius: 0;
+  @media (hover: hover) {
+    .f5-widget__body .f5-table--select tbody tr:hover:not(.is-selected):has(+ tr.is-selected) td.f5-table__select + td {
+      border-end-start-radius: 0;
+    }
   }
 }
 .f5-navbar__prompt-icon--count {

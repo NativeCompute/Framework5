@@ -114,8 +114,10 @@
   grid-area: 1 / 1;
   transition: opacity var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
-.f5-btn[aria-busy=true]:hover .f5-btn__icon .f5-icon {
-  transform: none;
+@media (hover: hover) {
+  .f5-btn[aria-busy=true]:hover .f5-btn__icon .f5-icon {
+    transform: none;
+  }
 }
 .f5-btn[aria-busy=true] > .f5-spinner {
   --d: calc(var(--h) * .4);
@@ -343,9 +345,11 @@
 .f5-alert__close .f5-icon {
   font-size: 20px;
 }
-.f5-alert__close:hover {
-  background: color-mix(in oklab, var(--body) 86%, #fff);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-alert__close:hover {
+    background: color-mix(in oklab, var(--body) 86%, #fff);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-alert__close:focus-visible {
   outline: 2px solid var(--f5-accent, #ff6b1a);

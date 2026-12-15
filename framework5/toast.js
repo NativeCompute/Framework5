@@ -38,7 +38,8 @@
 
    Behaviour
    - Stacking: the newest toast sits nearest the navbar; older ones glide up.
-     At most `max` (3) are on screen; the rest wait and come in as space frees.
+     At most `max` (3) are on screen (2 on a phone held sideways); the rest wait
+     and come in as space frees. On touch, swipe a toast sideways to dismiss it.
    - Auto-dismiss pauses while the pointer is over the toasts, while focus is
      inside them, and while the tab is hidden, then resumes with the time left.
    - Keyboard: Alt+T moves focus to the newest toast, Escape closes the
@@ -67,6 +68,10 @@
   let paused = false;
   let returnFocus = null;
 
+  // a phone on its side has little height: at most two toasts there
+  const short = matchMedia('(max-height: 500px)');
+  const maxShown = () => (short.matches ? Math.min(cfg.max, 2) : cfg.max);
+
   /* ---- region --------------------------------------------------------- */
   function getRegion() {
     if (region?.isConnected) return region;
@@ -81,6 +86,7 @@
     region.removeAttribute('aria-live');
     region.setAttribute('aria-label', region.getAttribute('aria-label') || 'Notifications');
     if (!region.hasAttribute('role')) region.setAttribute('role', 'region');
+    if (!region._f5Swipe) { region._f5Swipe = true; swipeable(region); }
     region.addEventListener('pointerenter', () => setPaused(true));
     region.addEventListener('pointerleave', () => setPaused(region.contains(document.activeElement)));
     region.addEventListener('focusin', e => {
@@ -91,6 +97,47 @@
       if (!region.contains(e.relatedTarget)) { setPaused(region.matches(':hover')); if (e.relatedTarget) returnFocus = null; }
     });
     return region;
+  }
+
+  // Touch: swipe a toast sideways to dismiss it (sheets already drag down).
+  function swipeable(r) {
+    let drag = null;
+    r.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || e.button) return;
+      const t = e.target.closest('.f5-toast');
+      if (!t || t.classList.contains('is-leaving') || e.target.closest('button, a, input')) return;
+      drag = { t, x0: e.clientX, y0: e.clientY, t0: performance.now(), dx: 0, id: e.pointerId, on: false };
+    });
+    r.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // a scroll, not a swipe
+        if (Math.abs(dx) < 8) return;
+        drag.on = true;
+        drag.t.setPointerCapture?.(e.pointerId);
+        drag.t.style.transition = 'none';
+      }
+      drag.dx = dx;
+      drag.t.style.translate = `${dx}px 0`;
+      drag.t.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { t, dx, t0, on } = drag; drag = null;
+      if (!on) return;
+      const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.5;
+      t.style.transition = `translate ${dur()}ms ${EASE}, opacity ${dur()}ms ${EASE}`;
+      if (Math.abs(dx) > 80 || (fast && Math.abs(dx) > 24)) {
+        t.style.translate = `${Math.sign(dx) * (t.offsetWidth + 40)}px 0`;
+        t.style.opacity = '0';
+        t._f5Toast?.dismiss('swipe');
+      } else {
+        t.style.translate = ''; t.style.opacity = '';
+      }
+    };
+    r.addEventListener('pointerup', end);
+    r.addEventListener('pointercancel', end);
   }
 
   function setPaused(p) {
@@ -241,7 +288,7 @@
   function show(h) {
     const r = getRegion();
     if (!h.el.childNodes.length) render(h);
-    if (shown.length >= cfg.max) { waiting.push(h); h.state = 'waiting'; return; }
+    if (shown.length >= maxShown()) { waiting.push(h); h.state = 'waiting'; return; }
     h.state = 'shown';
     shown.push(h);
     // newest nearest the navbar: the region is column-reverse, so first child = bottom
@@ -274,7 +321,7 @@
       }
       if (!region?.matches(':hover') && !region?.contains(document.activeElement)) setPaused(false);
       finish(reason);
-      if (waiting.length && shown.length < cfg.max) show(waiting.shift());
+      if (waiting.length && shown.length < maxShown()) show(waiting.shift());
     };
     a.onfinish = remove;
     setTimeout(remove, dur() + 200);   // in case the animation never finishes (hidden tab)

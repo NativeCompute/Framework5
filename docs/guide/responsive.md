@@ -57,15 +57,36 @@ You can pass a number instead of a name: `F5.below(900)`.
 
 | Component | Behaviour |
 | --- | --- |
-| `.f5-grid--2/3/4` | 4 and 3 columns become 2 at lg; everything becomes 1 at md; `.f5-span-2` resets |
+| `.f5-grid--2/3/4` | 4 and 3 columns become 2 at lg; 2 and 3 become 1 at md; 4 (small tiles) stays 2 until xs; `.f5-span-2` resets |
 | `.f5-grid--auto` | as many columns as fit at `--f5-min` (260px default) |
 | Widget bands | side bands stack above and below the inset at md; media bands get `--f5-widget-media-h` |
-| Navbar | items 48px and tighter padding at xs; the current item's label can show on touch |
-| Modal | bottom sheet at md (full width minus 24px) |
+| Navbar | items 48px and tighter padding at xs; 6 or more items shrink together (down to 36px) at sm; the current item's label shows on touch; compact with no label on a phone held sideways (height ≤ 500px); steps aside while the on-screen keyboard is open |
+| Modal | bottom sheet at md (full width minus 24px, clear of the home indicator); footer buttons share the row and wrap to full width at sm instead of being cut |
 | Drawer | bottom sheet with drag-to-dismiss at md |
-| Table | scrolls horizontally inside `.f5-table-wrap`; checkbox band joins the inset below md; compact at sm |
-| Breadcrumbs | three or more crumbs fold to Home › … › Current at md |
+| Table | `data-f5-hide="md|sm|xs"` on a `<th>` hides that column at that breakpoint and below; names wrap at sm; anything still too wide scrolls inside `.f5-table-wrap` with a fade on the side that has more; checkbox band joins the inset below md; compact at sm |
+| Breadcrumbs | three or more crumbs fold to Home › … › Current at md; a long current page wraps to two lines inside the pill |
 | Pagination | numbers become "Page N of M" at sm |
 | Forms | upload rows and pickers compact at sm |
 | Content | code blocks, figures and pull quotes tighten at md |
 | States | error state pills reflow at md |
+| Tabs, segmented | scroll sideways instead of squashing labels, with a fade on the side that has more; the selected tab scrolls into view |
+| Buttons | never wider than their container: a long label wraps to two lines inside the pill |
+| Widget head | when the title and the actions don't fit on one line at md, the actions move above the title |
+| Action bar | the actions move to a second row at md rather than squeeze the title |
+| Announcement | wraps to two lines inside the pill at sm |
+| Accordion | answers use the full width and questions are smaller at sm |
+| Toasts | up to the full width at sm; at most two on a phone held sideways; swipe sideways to dismiss |
+| Tooltips | on touch, a long press shows the tooltip |
+| Menus and pickers | a panel opening downward stops above the navbar |
+
+## Touch
+
+On touch screens (`pointer: coarse` / `hover: none`):
+
+- Hover styles live in `@media (hover: hover)`, so nothing stays highlighted after a tap.
+- Small controls keep their drawn size but get a larger hit area: links in running text, footnotes,
+  breadcrumbs, page numbers, chip remove buttons, heading anchors. `.f5-btn--sm` becomes 44px.
+- `html` has `scroll-padding-bottom`, so focused fields and anchor jumps land above the navbar.
+- Content, sheets, toasts and the navbar keep clear of safe areas (notch, home indicator) via `env(safe-area-inset-*)`.
+  Add `viewport-fit=cover` to the viewport meta tag, as in [Getting started](getting-started.md).
+

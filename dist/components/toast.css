@@ -17,6 +17,9 @@
     opacity: .45;
   }
 }
+.f5-toast {
+  touch-action: pan-y;
+}
 .f5-toast.is-leaving {
   pointer-events: none;
 }
