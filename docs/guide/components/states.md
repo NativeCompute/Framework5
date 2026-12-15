@@ -23,6 +23,14 @@ say what's wrong or missing, and always offer a way forward.
 Compact, glass notifications stacked at the bottom, above the navbar. A toast
 is no taller than its icon circle: a title and at most one short line.
 
+A toast arrives in three beats: its icon circle scales in (220ms), the pill
+grows sideways out of it from the centre (340ms, the icon riding its leading
+end with the carve around it), then the title, text and buttons fade in.
+A toast without an icon opens from a dot to a circle and grows the same way.
+Reduced motion, or `.f5-toast--static`: it appears at once. One registered
+number, `--f5-toast-t` (0 to 1 over `--f5-dur-toast`, 640ms), drives all
+three beats and rests at 1, so nothing is left applied afterwards.
+
 From code (`toast.js`, after `events.js`):
 
 ```js
