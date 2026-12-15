@@ -59,11 +59,22 @@ for (const path of pages) {
   });
 }
 
+// what sticks out past the right edge (deepest elements first), for failure messages
+const overflowers = () => {
+  const W = document.documentElement.clientWidth, out = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    if (r.width && r.right > W + 0.01 && ![...el.children].some(c => c.getBoundingClientRect().right > W + 0.01))
+      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${r.right.toFixed(2)}`);
+  }
+  return out.slice(0, 4).join(', ');
+};
+
 for (const path of pages.filter(p => p.startsWith('mockups/'))) {
   test(`${path} has no horizontal overflow at 375px`, async () => {
     const { page } = await open(path, { width: 375, height: 812 });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    assert.ok(over <= 0, `page is ${over}px wider than the viewport`);
+    assert.ok(over <= 0, `page is ${over}px wider than the viewport (${over > 0 ? await page.evaluate(overflowers) : ''})`);
     await page.close();
   });
 }
@@ -420,7 +431,7 @@ const clippedText = () => {
     if (cs.display === 'none' || !el.clientWidth || /auto|scroll/.test(cs.overflowX)) continue;
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (text && el.scrollWidth > el.clientWidth + 1 && (cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis'))
-      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}"`);
+      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth} > ${el.clientWidth})`);
   }
   return out;
 };
@@ -434,7 +445,7 @@ for (const width of [360, 390, 412]) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(150);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      if (over > 0) bad.push(`${path}: ${over}px wider than the screen`);
+      if (over > 0) bad.push(`${path}: ${over}px wider than the screen (${await page.evaluate(overflowers)})`);
       for (const c of await page.evaluate(clippedText)) bad.push(`${path}: ${c}`);
       await page.close();
     }
@@ -460,12 +471,18 @@ test('phones: alert dialog buttons fit, long press shows a tooltip, popups stop 
   const host = page.locator('[data-f5-tooltip]').first();
   await host.scrollIntoViewIfNeeded();
   const box = await host.boundingBox();
-  const cdp = await ctx.newCDPSession(page);
   const pt = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] });
+  // a real touch where the engine offers one (Chromium's CDP); elsewhere the
+  // same touch pointer events, which is what overlays.js listens for
+  const cdp = (process.env.F5_BROWSER || 'chromium') === 'chromium' ? await ctx.newCDPSession(page) : null;
+  const touch = type => cdp
+    ? cdp.send('Input.dispatchTouchEvent', { type: type === 'down' ? 'touchStart' : 'touchEnd', touchPoints: type === 'down' ? [pt] : [] })
+    : page.evaluate(([type, pt]) => document.elementFromPoint(pt.x, pt.y).dispatchEvent(new PointerEvent('pointer' + type,
+        { bubbles: true, cancelable: true, pointerType: 'touch', isPrimary: true, clientX: pt.x, clientY: pt.y })), [type, pt]);
+  await touch('down');
   await page.waitForTimeout(700);
   assert.equal(await page.evaluate(() => !!document.querySelector('.f5-tip.is-shown')), true, 'tooltip shows on long press');
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await touch('up');
   await page.goto(base + 'docs/components.html');
   await page.evaluate(() => document.fonts.ready);
   await page.locator('#d-due').scrollIntoViewIfNeeded();
