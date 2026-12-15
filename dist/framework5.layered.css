@@ -1315,7 +1315,6 @@ a.f5-widget {
   min-width: 0;
   white-space: normal;
   line-height: 1.15;
-  text-wrap: balance;
   overflow-wrap: break-word;
   overflow: hidden;
   max-block-size: calc(2.3em + 4px);

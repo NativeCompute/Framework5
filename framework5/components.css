@@ -402,7 +402,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   min-width: 0;
   white-space: normal;
   line-height: 1.15;
-  text-wrap: balance;
+  /* no text-wrap: balance here: WebKit then kept "Error (no duplicates)"
+     on one 138px line inside a 133px label instead of wrapping it */
   overflow-wrap: break-word;
   overflow: hidden;
   max-block-size: calc(2.3em + 4px);
