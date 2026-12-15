@@ -294,7 +294,8 @@ async function openWithoutShape(path, { polyfill = true } = {}) {
   return { page, problems };
 }
 
-/* pixels that differ clearly (any channel by more than 40) between two PNGs */
+/* pixels that differ clearly (any channel by more than 12, and not just a
+   1px shift of an edge) between two PNGs */
 async function countDiff(a, b) {
   const page = await browser.newPage();
   const n = await page.evaluate(async ([a, b]) => {
@@ -302,11 +303,22 @@ async function countDiff(a, b) {
     const [x, y] = await Promise.all([load(a), load(b)]);
     if (x.width !== y.width || x.height !== y.height) return `size ${x.width}x${x.height} vs ${y.width}x${y.height}`;
     const px = (img) => { const c = new OffscreenCanvas(img.width, img.height).getContext('2d'); c.drawImage(img, 0, 0); return c.getImageData(0, 0, img.width, img.height).data; };
-    const p = px(x), q = px(y); let n = 0, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
-    for (let i = 0; i < p.length; i += 4) {
-      if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) <= 40) continue;
-      n++; const X = (i / 4) % x.width, Y = Math.floor(i / 4 / x.width);
-      x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
+    const p = px(x), q = px(y), W = x.width, H = x.height;
+    const near = (a, i, b, j) => Math.max(Math.abs(a[i] - b[j]), Math.abs(a[i + 1] - b[j + 1]), Math.abs(a[i + 2] - b[j + 2])) <= 12;
+    // a pixel differs only if nothing within 1px in the other image matches it
+    // (so anti-aliasing that differs between engines on an edge doesn't count)
+    const unmatched = (a, b, X, Y) => {
+      const i = (Y * W + X) * 4;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const XX = X + dx, YY = Y + dy;
+        if (XX >= 0 && YY >= 0 && XX < W && YY < H && near(a, i, b, (YY * W + XX) * 4)) return false;
+      }
+      return true;
+    };
+    let n = 0, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
+      if (!unmatched(p, q, X, Y) && !unmatched(q, p, X, Y)) continue;
+      n++; x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
     }
     return n ? `${n}px in ${x0},${y0}-${x1},${y1} of ${x.width}x${x.height}` : 0;
   }, [a.toString('base64'), b.toString('base64')]);
