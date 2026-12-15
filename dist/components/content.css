@@ -79,8 +79,10 @@
   text-underline-offset: 0.22em;
   transition: text-decoration-color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
-:where(.f5-prose) a:not([class]):hover {
-  text-decoration-color: var(--f5-accent, #ff6b1a);
+@media (hover: hover) {
+  :where(.f5-prose) a:not([class]):hover {
+    text-decoration-color: var(--f5-accent, #ff6b1a);
+  }
 }
 :where(.f5-prose) a:not([class]):focus-visible {
   outline: 2px solid var(--f5-accent, #ff6b1a);
@@ -107,13 +109,19 @@
   font-size: 18px;
   rotate: -45deg;
 }
-:is(h1, h2, h3, h4):hover > .f5-anchor,
 .f5-anchor:focus-visible {
   opacity: 1;
 }
-.f5-anchor:hover {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  :is(h1, h2, h3, h4):hover > .f5-anchor {
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  .f5-anchor:hover {
+    background: var(--f5-surface-3, #333338);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-anchor:focus-visible {
   outline: 2px solid var(--f5-accent, #ff6b1a);
@@ -274,7 +282,7 @@
   border-radius: 999px;
   background: var(--f5-surface-3, #333338);
   color: var(--f5-text, #f4f4f5);
-  font: 600 11px/1 var(--f5-font-ui, sans-serif);
+  font: 600 12px/1 var(--f5-font-ui, sans-serif);
   text-decoration: none;
   vertical-align: 0.35em;
 }
@@ -283,8 +291,10 @@ sup:has(> .f5-fnref) {
   font-size: inherit;
   line-height: 0;
 }
-.f5-fnref:hover {
-  background: var(--f5-surface-4, #404046);
+@media (hover: hover) {
+  .f5-fnref:hover {
+    background: var(--f5-surface-4, #404046);
+  }
 }
 .f5-fnref:focus-visible {
   outline: 2px solid var(--f5-accent, #ff6b1a);
@@ -316,8 +326,22 @@ sup:has(> .f5-fnref) {
   font-size: 18px;
   vertical-align: -0.25em;
 }
-.f5-fnback:hover {
-  color: var(--f5-text, #f4f4f5);
+@media (pointer: coarse) {
+  .f5-fnref,
+  .f5-fnback {
+    position: relative;
+  }
+  .f5-fnref::after,
+  .f5-fnback::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+}
+@media (hover: hover) {
+  .f5-fnback:hover {
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 :where(.f5-prose) hr,
 .f5-rule {
@@ -352,6 +376,20 @@ sup:has(> .f5-fnref) {
   padding: 12px 16px;
   text-align: start;
   vertical-align: top;
+}
+@media (max-width: 480px) {
+  :where(.f5-prose) :is(th, td),
+  .f5-data :is(th, td) {
+    padding: 10px 10px;
+  }
+  :where(.f5-prose) :is(th, td):first-child,
+  .f5-data :is(th, td):first-child {
+    padding-inline-start: 14px;
+  }
+  :where(.f5-prose) th,
+  .f5-data th {
+    white-space: normal;
+  }
 }
 :where(.f5-prose) th,
 .f5-data th {
@@ -572,6 +610,31 @@ sup:has(> .f5-fnref) {
   translate: -50% 0;
   transition-delay: 0ms;
 }
+.f5-tooltip-host:has(> .f5-code__copy) {
+  --_cb: 48px;
+}
+.f5-code--bare .f5-tooltip-host:has(> .f5-code__copy) {
+  --_cb: 40px;
+}
+.f5-tooltip-host:has(> .f5-code__copy) > .f5-tooltip {
+  left: auto;
+  right: auto;
+  inset-inline-end: 0;
+  translate: 0 4px;
+  --f5-nub-x: calc(100% - var(--_cb) / 2);
+}
+.f5-tooltip-host:has(> .f5-code__copy):dir(rtl) > .f5-tooltip {
+  --f5-nub-x: calc(var(--_cb) / 2);
+}
+.f5-tooltip-host:has(> .f5-code__copy):focus-within > .f5-tooltip,
+.f5-tooltip-host:has(> .f5-code__copy.is-copied) > .f5-tooltip {
+  translate: 0 0;
+}
+@media (hover: hover) {
+  .f5-tooltip-host:has(> .f5-code__copy):hover > .f5-tooltip {
+    translate: 0 0;
+  }
+}
 .f5-code--bare {
   --f5-code-r: 24px;
   position: relative;
@@ -598,8 +661,10 @@ sup:has(> .f5-fnref) {
 .f5-code--bare .f5-code__copy:not(.is-copied) .f5-btn__icon {
   background: var(--f5-surface-2, #26262a);
 }
-.f5-code--bare .f5-code__copy:not(.is-copied):hover .f5-btn__icon {
-  background: var(--f5-surface-3, #333338);
+@media (hover: hover) {
+  .f5-code--bare .f5-code__copy:not(.is-copied):hover .f5-btn__icon {
+    background: var(--f5-surface-3, #333338);
+  }
 }
 .f5-code--bare::after {
   content: "";
@@ -861,6 +926,15 @@ sup:has(> .f5-fnref) {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+@media (max-width: 480px) {
+  .f5-cite__body {
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .f5-cite__body strong {
+    display: block;
+  }
+}
 .f5-cite__body strong {
   margin-inline-end: 6px;
   font-family: var(--f5-font, sans-serif);
@@ -1019,11 +1093,15 @@ sup:has(> .f5-fnref) {
 .f5-btn--primary .f5-video__time {
   color: color-mix(in oklab, var(--f5-on-accent, #111113) 72%, var(--f5-accent, #ff6b1a));
 }
-.f5-video:hover .f5-video__poster {
-  scale: 1.02;
+@media (hover: hover) {
+  .f5-video:hover .f5-video__poster {
+    scale: 1.02;
+  }
 }
-.f5-video:has(.f5-video__play:hover) .f5-video__poster {
-  filter: brightness(.92);
+@media (hover: hover) {
+  .f5-video:has(.f5-video__play:hover) .f5-video__poster {
+    filter: brightness(.92);
+  }
 }
 .f5-video.is-playing::after,
 .f5-video.is-playing > :is(.f5-video__poster, .f5-video__play) {
@@ -1033,8 +1111,10 @@ sup:has(> .f5-fnref) {
   .f5-video__poster {
     transition: none;
   }
-  .f5-video:hover .f5-video__poster {
-    scale: none;
+  @media (hover: hover) {
+    .f5-video:hover .f5-video__poster {
+      scale: none;
+    }
   }
 }
 :where(.f5-prose) > :is(.f5-code, .f5-figure, .f5-quote, .f5-widget) {
@@ -1088,6 +1168,17 @@ sup:has(> .f5-fnref) {
   }
   :where(.f5-prose) li {
     padding-inline-start: 34px;
+  }
+}
+@media (pointer: coarse) {
+  .f5-anchor {
+    position: relative;
+  }
+  .f5-anchor::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
   }
 }
 

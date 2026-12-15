@@ -30,8 +30,10 @@ Down to about **Safari 17, Chrome 114 and Firefox 128** (mid 2023 to mid
   their carve (they use masks, not `shape()`).
 
 What sets that floor: `popover` (menus, pickers, popovers), `color-mix()`
-(every tint), `:has()`, `@property` (the button hover sweep) and
-`mask-composite`.
+(every tint), `:has()`, `@property` (the button hover melt and the toast
+entrance; without it they show their end state at once), `sqrt()` (the
+melting carve; without it the rest shape stays and only colours change)
+and `mask-composite`.
 
 Older than that is not supported: menus and pickers won't open, and colours
 fall back to the plain values in the CSS.

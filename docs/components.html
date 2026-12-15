@@ -11,7 +11,7 @@
     .docs-hero .f5-display { max-width: 14ch; }
     .docs-hero p { max-width: 60ch; }
     .docs-hero .f5-display + p { margin-top: 28px; }
-    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: max(12px, .82em); padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
     .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 96px; }
     .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
     .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
@@ -277,7 +277,7 @@
     <header>
       <p class="f5-eyebrow">02</p>
       <h2 class="f5-h2">Button</h2>
-      <p>A pill with a lighter circle for the icon, inset 4px so it shares the pill's corner pivot. Hover brightens the circle and grows the icon in place, and the pill's fill sweeps out from the circle's side (ease-out, the variant's hover colour); press scales down; keyboard focus shows a ring. One <code>--primary</code> per view.</p>
+      <p>A pill with a lighter circle for the icon, inset 4px so it shares the pill's corner pivot. Hover melts circle and pill into one pill: the ring closes, the label slides over, and the icon fades out and reappears on its other side, the two centred together (mirrored for icon-end); press scales down; keyboard focus shows a ring. One <code>--primary</code> per view.</p>
     </header>
 
     <span class="docs-label">Variants</span>
@@ -369,7 +369,7 @@
 <pre class="docs-code">&lt;nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form"&gt;
   &lt;div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes"&gt;
     &lt;span class="f5-navbar__prompt-icon"&gt;…edit_note…&lt;/span&gt;
-    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt; changes&lt;/p&gt;
+    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt;&lt;span class="f5-long"&gt; change&lt;span data-f5-plural&gt;s&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
     &lt;button type="reset"  form="settings-form" class="f5-btn f5-btn--ghost"&gt;Discard&lt;/button&gt;
     &lt;button type="submit" form="settings-form" class="f5-btn f5-btn--primary"&gt;…Save&lt;/button&gt;
   &lt;/div&gt;
@@ -950,7 +950,7 @@
     <header>
       <p class="f5-eyebrow">13</p>
       <h2 class="f5-h2">Toast</h2>
-      <p>Glass, with the same icon-circle-in-pill geometry as the button (radius = icon/2 + gap). A toast is never taller than its icon circle: a title, plus at most one short line of small text. Place inside <code>.f5-toast-region</code> with <code>role="status"</code>. Errors stay calm and offer a way out.</p>
+      <p>Glass, with the same icon-circle-in-pill geometry as the button (radius = icon/2 + gap). A toast is never taller than its icon circle: a title, plus at most one short line of small text. It arrives in three beats: the icon circle scales in, the pill grows sideways from the centre out, then the text fades in. Place inside <code>.f5-toast-region</code> with <code>role="status"</code>. Errors stay calm and offer a way out.</p>
     </header>
     <div class="docs-glass-stage f5-stack" style="align-items:center; gap:12px">
       <div class="f5-toast f5-toast--static f5-toast--success" role="status">

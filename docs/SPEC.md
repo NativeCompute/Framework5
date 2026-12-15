@@ -196,15 +196,24 @@ are evenly round at every zoom. Carved hosts get their stacking context from
 `z-index: 0`, never `isolation`: isolation makes a backdrop root and empties
 the glass blur.
 
-Hover (Andrew, Dec 12): the circle brightens and the glyph scales up in place
-(1.14x, no sideways nudge). On a carved button the hover colour `--fill`
-sweeps across the pill from the icon's side (left to right, or right to left
-with `--icon-end`), ease-out over `--f5-dur-slow`, as a pill with a round
-leading edge that grows out from behind the circle. It is drawn as two
-background layers on `::before` (a run plus a round cap tile) driven by the
-registered number `--f5-sweep`; the run overlaps the cap by 1px so no seam
-shows, which is why `--fill` must be opaque (ghost draws `#fff` and fades the
-layer to 5%). Reduced motion: no scale, the fill appears at once.
+Hover (Andrew, Dec 15, replaces the Dec 12 sweep): a carved button melts.
+The ring closes (notch radius and tip fillets shrink with the gap, the tips
+run round the circle) while circle and pill take `--fill`; the label slides
+toward the icon's side and the icon crosses over, so the two end as one
+group, 8px apart, centred in the pill (Andrew: not spaced out to the ends).
+The icon fades out fast as it leaves (drifting 6px onward) and back in once
+landed. Mirrored for `--icon-end` and RTL. One registered number
+`--f5-melt` (400ms) drives all of it, on the curve `--f5-ease-melt` =
+cubic-bezier(.45, 0, .05, 1), fitted to Andrew's velocity graph (soft start,
+sharp peak at ~27% of the time, long smooth tail). Moves are linear in
+`--f5-melt`, fades smoothstep. As a transition, leaving mid-way reverses
+from the current point, and so does hovering again. The toast entrance
+uses the same curve. The body mask is drawn
+from live values (sqrt() for the fillet centre) and placed by `--_sd`, so
+no transform; once merged the notch closes under the circle and the disk
+fades out, leaving one plain pill. Ghost fades its circle while the notch
+closes (two see-through layers can't overlap). Menu triggers keep a plain
+hover. Reduced motion: colours merge, nothing travels.
 
 ```html
 <button class="f5-btn f5-btn--primary">
