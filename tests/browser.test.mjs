@@ -593,7 +593,7 @@ test('toast entrance: icon pops in, the pill grows from the centre, then the tex
     assert.equal(s0[id].text, 0, `${id}: text hidden at first`);
   }
   assert.match(s0.t3.clip, /inset/);
-  const s1 = await at(300);   // mid-growth
+  const s1 = await at(240);   // mid-growth (the open phase's fast middle is at ~230ms)
   assert.ok(s1.t1.beforeW > s0.t1.beforeW + 10 && s1.t1.beforeW < s1.t1.w - 10, 'pill is growing');
   assert.equal(s1.t1.text, 0, 'text waits for the pill');
   await page.evaluate(() => document.getAnimations().forEach(a => a.finish()));
