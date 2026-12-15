@@ -1,6 +1,6 @@
 {
   "name": "framework5",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Dark-mode-first CSS design framework: concentric corners, carved pills, one accent, a floating glass navbar. Plain CSS and optional vanilla JS.",
   "keywords": [
     "css",
@@ -24,6 +24,9 @@
   "main": "dist/framework5.js",
   "unpkg": "dist/framework5.min.js",
   "jsdelivr": "dist/framework5.min.js",
+  "bin": {
+    "framework5-icons": "tools/subset-icons.mjs"
+  },
   "exports": {
     ".": {
       "style": "./dist/framework5.css",
@@ -31,6 +34,8 @@
     },
     "./css": "./dist/framework5.css",
     "./css/min": "./dist/framework5.min.css",
+    "./css/layered": "./dist/framework5.layered.css",
+    "./css/layered/min": "./dist/framework5.layered.min.css",
     "./js": "./dist/framework5.js",
     "./js/min": "./dist/framework5.min.js",
     "./core": "./dist/framework5.core.css",
@@ -48,7 +53,9 @@
     "docs/guide/",
     "README.md",
     "AGENTS.md",
-    "llms.txt"
+    "llms.txt",
+    "tools/subset-icons.mjs",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css",
@@ -60,7 +67,10 @@
     "test:static": "node --test tests/static.test.mjs",
     "test:browser": "node --test tests/browser.test.mjs",
     "serve": "npx --yes http-server -c-1 -p 8080 .",
-    "prepublishOnly": "node tools/build.mjs --check && node --test tests/static.test.mjs"
+    "prepublishOnly": "node tools/build.mjs --check && node --test tests/static.test.mjs",
+    "test:webkit": "F5_BROWSER=webkit node --test tests/browser.test.mjs",
+    "test:firefox": "F5_BROWSER=firefox node --test tests/browser.test.mjs",
+    "icons": "node tools/subset-icons.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

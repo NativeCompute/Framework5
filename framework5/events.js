@@ -186,7 +186,7 @@
     ? `(min-width: ${px(name) + 1}px)` : `(max-width: ${px(name)}px)`);
 
   const F5 = window.F5 = Object.assign(window.F5 || {}, {
-    version: '1.0.0', emit, on, off, once, announce, reducedMotion, ready,
+    version: '0.1.0', emit, on, off, once, announce, reducedMotion, ready,
     below, above, media,
   });
   Object.defineProperty(F5, 'breakpoints', { get: breakpoints, enumerable: true, configurable: true });
