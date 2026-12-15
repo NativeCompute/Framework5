@@ -2994,10 +2994,10 @@ a.f5-widget {
   --_a: clamp(0, var(--f5-toast-t) / .344, 1);
   --_b: clamp(0, (var(--f5-toast-t) - .234) / .532, 1);
   --_c: clamp(0, (var(--f5-toast-t) - .672) / .328, 1);
-  --f5-toast-pop: calc(16 * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) + .5 - 16 * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)));
-  --f5-toast-open: calc(16 * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) + .5 - 16 * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)));
+  --f5-toast-pop: var(--_a);
+  --f5-toast-open: var(--_b);
   --f5-toast-show: calc(var(--_c) * var(--_c) * (3 - 2 * var(--_c)));
-  animation: f5-toast-enter var(--f5-dur-toast, 460ms) linear backwards;
+  animation: f5-toast-enter var(--f5-dur-toast, 460ms) var(--f5-ease-melt, cubic-bezier(.45, 0, .05, 1)) backwards;
 }
 .f5-toast:has(> .f5-toast__icon)::before,
 .f5-toast:has(> .f5-toast__icon)::after {
@@ -3621,10 +3621,10 @@ a.f5-widget {
   --_g2: 8px;
   --_k: calc((var(--_gap) + var(--pad-label) - var(--_g2)) / 2);
   --_x1: clamp(0, var(--_m) / .45, 1);
-  --_p1: calc(16 * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) + .5 - 16 * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)));
-  --_go: calc(var(--_mv) * calc(16 * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) + .5 - 16 * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5))));
+  --_p1: var(--_x1);
+  --_go: calc(var(--_mv) * var(--_m));
   --_x2: clamp(0, (var(--_m) - .45) / .35, 1);
-  --_gi: calc(var(--_mv) * calc(16 * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) + .5 - 16 * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5))));
+  --_gi: calc(var(--_mv) * var(--_x2));
   --_q1: clamp(0, (var(--_m) - .45) / .05, 1);
   --_q2: clamp(0, (var(--_m) - .5) / .05, 1);
   --_hc: var(--_q1);
@@ -3640,7 +3640,7 @@ a.f5-widget {
     background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     transform var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
-    --f5-melt var(--f5-dur-melt, 340ms) linear;
+    --f5-melt var(--f5-dur-melt, 400ms) var(--f5-ease-melt, cubic-bezier(.45, 0, .05, 1));
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover {
