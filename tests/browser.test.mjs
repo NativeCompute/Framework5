@@ -478,3 +478,123 @@ test('phones: alert dialog buttons fit, long press shows a tooltip, popups stop 
   assert.ok(menuBottom <= navTop + 0.5 || menuBottom === -Infinity, `picker ends at ${menuBottom}, navbar starts at ${navTop}`);
   await ctx.close();
 });
+
+// Button hover melt (Andrew, Dec 15): circle and pill flow into one pill, the
+// label slides toward the icon's side and the icon lands at the far end.
+// The width never changes; leaving puts everything back.
+const meltState = (page, sel) => page.evaluate(sel => {
+  const b = document.querySelector(sel), r = b.getBoundingClientRect();
+  const i = b.querySelector('.f5-btn__icon').getBoundingClientRect();
+  const l = b.querySelector('.f5-btn__label').getBoundingClientRect();
+  return { w: r.width, left: r.left, right: r.right, iconL: i.left, iconR: i.right, labelL: l.left, labelR: l.right,
+    melt: parseFloat(getComputedStyle(b).getPropertyValue('--f5-melt')),
+    line: parseFloat(getComputedStyle(b, '::after').opacity) };
+}, sel);
+
+test('button hover melt: circle and pill merge, label and icon swap sides, width unchanged, reverses on leave', async () => {
+  const { page, problems } = await open('tests/fixtures/motion.html', { width: 1000, height: 700 });
+  for (const [sel, iconTo] of [['#ltr .f5-btn:nth-child(2)', 'right'], ['#ltr .f5-btn--icon-end', 'left'],
+                               ['#rtl .f5-btn:not(.f5-btn--icon-end)', 'left'], ['#rtl .f5-btn--icon-end', 'right']]) {
+    const rest = await meltState(page, sel);
+    assert.equal(rest.melt, 0);
+    await page.hover(sel);
+    await page.waitForTimeout(700);
+    const on = await meltState(page, sel);
+    assert.equal(on.melt, 1, `${sel} melts on hover`);
+    assert.ok(Math.abs(on.w - rest.w) < 0.5, `${sel} keeps its width`);
+    assert.ok(on.line < 0.01, `${sel}: the carve's hairline is gone`);
+    if (iconTo === 'right') {
+      assert.ok(Math.abs(on.iconR - on.right) < 0.5, `${sel}: icon ends at the right end (${on.iconR} vs ${on.right})`);
+      assert.ok(on.labelL < rest.labelL - 10, `${sel}: label moved left`);
+    } else {
+      assert.ok(Math.abs(on.iconL - on.left) < 0.5, `${sel}: icon ends at the left end (${on.iconL} vs ${on.left})`);
+      assert.ok(on.labelR > rest.labelR + 10, `${sel}: label moved right`);
+    }
+    await page.mouse.move(2, 2);
+    await page.waitForTimeout(700);
+    assert.deepEqual(await meltState(page, sel), rest, `${sel} returns to rest`);
+  }
+  // menu triggers keep a plain hover: their menu melts out of the circle
+  const t0 = await meltState(page, '#trigger');
+  await page.hover('#trigger'); await page.waitForTimeout(600);
+  const t1 = await meltState(page, '#trigger');
+  assert.equal(t1.melt, 0); assert.equal(t1.iconL, t0.iconL);
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('button hover melt: reduced motion merges colours without moving anything; touch never melts', async () => {
+  const sel = '#ltr .f5-btn:nth-child(2)';
+  const rm = await browser.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' });
+  let page = await rm.newPage();
+  await page.goto(base + 'tests/fixtures/motion.html'); await page.evaluate(() => document.fonts.ready);
+  const rest = await meltState(page, sel);
+  await page.hover(sel); await page.waitForTimeout(100);
+  const on = await meltState(page, sel);
+  assert.equal(on.melt, 1);
+  assert.equal(on.iconL, rest.iconL, 'icon stays'); assert.equal(on.labelL, rest.labelL, 'label stays');
+  const ink = await page.evaluate(sel => getComputedStyle(document.querySelector(sel + ' .f5-btn__icon')).color, sel);
+  assert.doesNotMatch(ink, /\/ 0\)|, 0\)$/, 'glyph stays visible');
+  await rm.close();
+  const touch = await browser.newContext({ viewport: { width: 400, height: 700 }, isMobile: true, hasTouch: true });
+  page = await touch.newPage();
+  await page.goto(base + 'tests/fixtures/motion.html'); await page.evaluate(() => document.fonts.ready);
+  await page.tap(sel); await page.waitForTimeout(600);
+  assert.equal((await meltState(page, sel)).melt, 0, 'a tap leaves the button at rest');
+  await touch.close();
+});
+
+test('toast entrance: icon pops in, the pill grows from the centre, then the text; nothing stays applied', async () => {
+  const { page, problems } = await open('tests/fixtures/motion.html', { width: 1000, height: 700 });
+  const at = t => page.evaluate(t => {
+    document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; });
+    const out = {};
+    for (const id of ['t1', 't2']) {
+      const el = document.getElementById(id), r = el.getBoundingClientRect(), b = getComputedStyle(el, '::before');
+      const icon = el.querySelector('.f5-toast__icon'), body = el.querySelector('.f5-toast__body');
+      out[id] = { w: r.width, h: r.height, beforeW: parseFloat(b.width), scale: getComputedStyle(icon).scale,
+        iconMid: icon.getBoundingClientRect().left + icon.getBoundingClientRect().width / 2 - r.left,
+        text: parseFloat(getComputedStyle(body).opacity) };
+    }
+    const t3 = document.getElementById('t3');
+    out.t3 = { clip: getComputedStyle(t3).clipPath, text: parseFloat(getComputedStyle(t3.firstElementChild).opacity) };
+    return out;
+  }, t);
+  await page.evaluate(() => document.querySelectorAll('.f5-toast').forEach(t => t.replaceWith(t.cloneNode(true))));
+  const s0 = await at(0);
+  for (const id of ['t1', 't2']) {
+    assert.equal(s0[id].scale, '0', `${id}: icon starts at scale 0`);
+    assert.ok(Math.abs(s0[id].beforeW - s0[id].h) < 0.5, `${id}: pill starts as wide as the icon`);
+    assert.ok(Math.abs(s0[id].iconMid - s0[id].w / 2) < 0.5, `${id}: icon starts in the middle`);
+    assert.equal(s0[id].text, 0, `${id}: text hidden at first`);
+  }
+  assert.match(s0.t3.clip, /inset/);
+  const s1 = await at(300);   // mid-growth
+  assert.ok(s1.t1.beforeW > s0.t1.beforeW + 10 && s1.t1.beforeW < s1.t1.w - 10, 'pill is growing');
+  assert.equal(s1.t1.text, 0, 'text waits for the pill');
+  await page.evaluate(() => document.getAnimations().forEach(a => a.finish()));
+  const s2 = await at(0);
+  for (const id of ['t1', 't2']) {
+    assert.ok(Math.abs(s2[id].beforeW - s2[id].w) < 0.5, `${id}: full width`);
+    assert.equal(s2[id].scale, '1'); assert.equal(s2[id].text, 1);
+  }
+  assert.equal(s2.t3.clip, 'none', 'no clip left on the toast (it would switch off the glass)');
+  assert.equal(s2.t3.text, 1);
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('toast entrance: F5.toast in reduced motion appears at once', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(base + 'tests/fixtures/motion.html'); await page.evaluate(() => document.fonts.ready);
+  const r = await page.evaluate(async () => {
+    const t = F5.toast.success('Saved', 'All good.');
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const el = t.el || document.querySelector('.f5-toast-region .f5-toast');
+    return { anims: el.getAnimations({ subtree: true }).filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length,
+      open: getComputedStyle(el).getPropertyValue('--f5-toast-t').trim() };
+  });
+  assert.equal(r.anims, 0); assert.equal(r.open, '1');
+  await ctx.close();
+});

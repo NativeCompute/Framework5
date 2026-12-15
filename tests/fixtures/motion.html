@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Test fixture: carved buttons (start, end, RTL, sizes, variants) and toasts, for the hover melt and toast entrance tests. --><html lang="en" data-f5-credit="off"><head><meta charset="utf-8"><link rel="stylesheet" href="../../framework5/framework5.css">
+<style>body{padding:24px;background:var(--f5-bg)} .row{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}</style></head><body>
+<div class="row" id="ltr">
+<button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">Get started</span></button>
+<button class="f5-btn"><span class="f5-btn__icon"><span class="f5-icon">download</span></span><span class="f5-btn__label">Download</span></button>
+<button class="f5-btn f5-btn--ghost"><span class="f5-btn__icon"><span class="f5-icon">share</span></span><span class="f5-btn__label">Share</span></button>
+<button class="f5-btn f5-btn--danger"><span class="f5-btn__icon"><span class="f5-icon">delete</span></span><span class="f5-btn__label">Delete</span></button>
+<button class="f5-btn f5-btn--icon-end"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">Continue</span></button>
+<button class="f5-btn f5-btn--sm"><span class="f5-btn__icon"><span class="f5-icon">chat_bubble</span></span><span class="f5-btn__label">Message</span></button>
+<button class="f5-btn f5-btn--lg f5-btn--primary f5-btn--icon-end"><span class="f5-btn__icon"><span class="f5-icon">rocket_launch</span></span><span class="f5-btn__label">Launch it</span></button>
+</div>
+<div class="row" id="rtl" dir="rtl">
+<button class="f5-btn f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">ابدأ الآن</span></button>
+<button class="f5-btn f5-btn--icon-end"><span class="f5-btn__icon"><span class="f5-icon">arrow_forward</span></span><span class="f5-btn__label">متابعة</span></button>
+</div>
+<div class="row"><button class="f5-btn" id="trigger" aria-haspopup="menu"><span class="f5-btn__icon"><span class="f5-icon">tune</span></span><span class="f5-btn__label">Filters</span></button></div>
+<div class="toasts" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:480px">
+<div class="f5-toast f5-toast--success" id="t1"><span class="f5-toast__icon"><span class="f5-icon">check</span></span><span class="f5-toast__body"><span class="f5-toast__title">Changes saved</span><span class="f5-toast__text">Your profile is up to date.</span></span><button class="f5-toast__close" aria-label="Dismiss"><span class="f5-icon">close</span></button></div>
+<div class="f5-toast f5-toast--accent" id="t2" dir="rtl"><span class="f5-toast__icon"><span class="f5-icon">bolt</span></span><span class="f5-toast__body"><span class="f5-toast__title">تم الحفظ</span><span class="f5-toast__text">تم تحديث ملفك الشخصي.</span></span><button class="f5-toast__close" aria-label="Dismiss"><span class="f5-icon">close</span></button></div>
+<div class="f5-toast" id="t3"><span class="f5-toast__body"><span class="f5-toast__title">No icon here</span><span class="f5-toast__text">Just text.</span></span></div>
+</div>
+<div style="width:260px"><button class="f5-btn f5-btn--block f5-btn--primary"><span class="f5-btn__icon"><span class="f5-icon">check</span></span><span class="f5-btn__label">Save changes</span></button></div>
+<script src="../../framework5/events.js"></script><script src="../../framework5/shape.js"></script><script src="../../framework5/toast.js"></script>
+</body></html>

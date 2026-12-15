@@ -49,18 +49,30 @@ Every button keeps a hit area of at least 44px (`--f5-hit`).
 
 ## Hover
 
-- The icon circle brightens and the glyph scales up a little (1.14x) in
-  place. It doesn't move sideways.
-- On a carved button, the hover colour (`--fill`) sweeps across the pill
-  **from the icon's side**: left to right when the circle is at the start,
-  right to left with `--icon-end`. It grows out from behind the circle as a
-  pill of its own (round leading edge) with `--f5-ease` (ease-out) over
-  `--f5-dur-slow`, and sweeps back the same way when the pointer leaves.
-- A label-only pill just lifts its colour a touch.
-- Reduced motion: the fill appears at once and the glyph doesn't scale.
+A carved button (icon circle + pill) **melts** on hover:
 
-The sweep is the `--f5-sweep` number (0 to 1, registered with `@property`)
-on the pill's `::before`, so it costs no extra markup.
+1. The empty ring closes. The pill's tips run round the circle and its notch
+   shrinks onto it, while circle and pill both take the hover colour
+   (`--fill`), so they become one plain pill.
+2. The label slides toward the side the icon was on, and the icon travels
+   to the far end. It fades out quickly as it sets off (drifting the way it
+   is going), so it never crosses the text, and fades back in as it arrives.
+
+With `--icon-end` it all runs mirrored, and in right-to-left text the sides
+swap. The width never changes: the hover layout is the rest layout
+mirrored. Moving the pointer away runs it backwards from wherever it is.
+
+- One registered number, `--f5-melt` (0 to 1, `@property`), drives it, with
+  a linear transition of `--f5-dur-melt` (480ms); each part eases on its
+  own (see "Button hover melt" in `components.css`).
+- Only devices that hover get it (`@media (hover: hover)`): a tap on a phone
+  doesn't leave a button half melted.
+- Reduced motion: the colours merge at once and nothing travels.
+- Menu triggers (`aria-haspopup`) keep a plain hover (the pill takes
+  `--fill`, the glyph scales up 1.14x): their menu melts out of the circle,
+  so the circle stays put.
+- Icon-only and label-only buttons: the circle brightens, the glyph scales
+  up in place; a label-only pill lifts its colour a touch.
 
 ## Busy
 
@@ -94,7 +106,8 @@ A button reads these properties, so variants are cheap:
 | `--h` | height |
 | `--p` | circle inset |
 | `--body` | pill colour |
-| `--fill` | hover colour that sweeps across a carved pill; keep it opaque (the ghost variant fades the whole layer instead) |
+| `--fill` | hover colour of a carved pill (the melted pill); keep it opaque (the ghost variant fades the whole layer instead) |
+| `--f5-dur-melt` | length of the hover melt (default 480ms) |
 | `--circle` | circle colour |
 | `--ink` / `--circle-ink` | label / icon colour |
 | `--pad-label` | label padding |
