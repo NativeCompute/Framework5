@@ -410,3 +410,71 @@ test('layered build: Framework5 styles apply, and unlayered app CSS overrides th
   assert.ok(r.layered);
   await page.close();
 });
+
+// Phones (Andrew: nothing cut off on mobile). Touch emulation at 360 / 390 / 412.
+const clippedText = () => {
+  const out = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('pre, code, [hidden], dialog:not([open]), [popover]:not(:popover-open), .f5-visually-hidden, .sr-only')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || !el.clientWidth || /auto|scroll/.test(cs.overflowX)) continue;
+    const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (text && el.scrollWidth > el.clientWidth + 1 && (cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis'))
+      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}"`);
+  }
+  return out;
+};
+for (const width of [360, 390, 412]) {
+  test(`phones at ${width}px: no page scrolls sideways and no text is cut off`, async () => {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true });
+    const bad = [];
+    for (const path of pages) {
+      const page = await ctx.newPage();
+      await page.goto(base + path, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(150);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) bad.push(`${path}: ${over}px wider than the screen`);
+      for (const c of await page.evaluate(clippedText)) bad.push(`${path}: ${c}`);
+      await page.close();
+    }
+    await ctx.close();
+    assert.deepEqual(bad, []);
+  });
+}
+
+test('phones: alert dialog buttons fit, long press shows a tooltip, popups stop above the navbar', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(base + 'docs/overlays.html');
+  await page.evaluate(() => document.fonts.ready);
+  await page.click('[data-f5-open="dlg-delete"]');
+  await page.waitForTimeout(500);
+  const cut = await page.evaluate(() => [...document.querySelectorAll('#dlg-delete .f5-btn')].filter(b => {
+    const r = b.getBoundingClientRect(), d = b.closest('dialog').getBoundingClientRect();
+    return b.scrollWidth > b.clientWidth + 1 || r.right > d.right + 0.5 || r.left < d.left - 0.5;
+  }).map(b => b.textContent.trim()));
+  assert.deepEqual(cut, []);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  const host = page.locator('[data-f5-tooltip]').first();
+  await host.scrollIntoViewIfNeeded();
+  const box = await host.boundingBox();
+  const cdp = await ctx.newCDPSession(page);
+  const pt = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] });
+  await page.waitForTimeout(700);
+  assert.equal(await page.evaluate(() => !!document.querySelector('.f5-tip.is-shown')), true, 'tooltip shows on long press');
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.goto(base + 'docs/components.html');
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('#d-due').scrollIntoViewIfNeeded();
+  await page.evaluate(() => { const r = document.querySelector('#d-due').getBoundingClientRect(); scrollBy(0, r.top - innerHeight + 260); });
+  await page.click('#d-due');
+  await page.waitForTimeout(500);
+  const [menuBottom, navTop] = await page.evaluate(() => [
+    Math.max(...[...document.querySelectorAll('.f5-menu')].filter(m => m.matches(':popover-open') || m.classList.contains('is-open')).map(m => m.getBoundingClientRect().bottom)),
+    [...document.querySelectorAll('.f5-navbar')].find(n => getComputedStyle(n).position === 'fixed').getBoundingClientRect().top]);
+  assert.ok(menuBottom <= navTop + 0.5 || menuBottom === -Infinity, `picker ends at ${menuBottom}, navbar starts at ${navTop}`);
+  await ctx.close();
+});

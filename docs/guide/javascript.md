@@ -114,6 +114,7 @@ alone; the built-in dialogs, drawers and navbar already do.
 | `F5Table` | `selected(table)`, `clear(table)`, `sort(th, direction)`, `refresh(table)` |
 | `F5Pager` | `render(nav, { page, pages })`, `pagesFor(page, pages)` |
 | `F5Charts` | `mount(el)`, `update(el, data)`, `refresh()` |
+| `F5ScrollFade` | `refresh(root)`: watch strips added after load (tabs, table wraps, segmented, figure bodies) |
 | `F5.toast` | see [Feedback and states](components/states.md#toasts) |
 
 ## Data attributes
@@ -134,6 +135,8 @@ alone; the built-in dialogs, drawers and navbar already do.
 | `data-f5-confirm`, `data-f5-requires` | overlays.js | type-to-confirm |
 | `data-f5-tooltip`, `data-f5-shortcut` | overlays.js | floating tooltip |
 | `data-f5-sort`, `data-f5-sort-first`, `data-sort` | table.js | sortable columns |
+| `data-f5-hide="md\|sm\|xs"` | table.js | on a `<th>`: hide that column at the breakpoint and below (copied to its cells) |
+| `data-f5-scroll-fade` | framework5.js | fade the edge of any sideways-scrolling strip that has more |
 | `data-f5-bulk-for`, `data-f5-bulk-action`, `data-f5-bulk-clear`, `data-f5-selected-count` | table.js | bulk prompt |
 | `data-f5-pager`, `data-page`, `data-pages`, `data-href` | navigation.js | pager builder |
 | `data-f5-chart`, `data-f5-spark` | charts.js | chart JSON, sparkline values |

@@ -319,6 +319,33 @@
   });
   document.addEventListener('focusout', e => { if (tipHost(e.target) === tipFor) hideTip(); });
   document.addEventListener('pointerdown', () => { if (tipFor) hideTip(); }, true);
+
+  // Touch has no hover: a long press (450ms) shows the tooltip, lifting the
+  // finger hides it after a moment, and the tap that ends a long press does
+  // not also activate the control. A normal tap is untouched.
+  let pressTimer = 0, pressAt = null, pressShown = false;
+  const endPress = () => {
+    clearTimeout(pressTimer); pressAt = null;
+    if (pressShown) { clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, 1200); }
+  };
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const h = tipHost(e.target);
+    pressShown = false;
+    if (!h) return;
+    pressAt = [e.clientX, e.clientY];
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => { pressShown = true; showTip(h, true); }, 450);
+  });
+  document.addEventListener('pointermove', e => {
+    if (pressAt && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) { clearTimeout(pressTimer); pressAt = null; }
+  }, { passive: true });
+  document.addEventListener('pointerup', endPress);
+  document.addEventListener('pointercancel', endPress);
+  document.addEventListener('contextmenu', e => { if (pressShown && tipHost(e.target)) e.preventDefault(); });
+  document.addEventListener('click', e => {
+    if (pressShown && tipHost(e.target)) { e.preventDefault(); e.stopPropagation(); pressShown = false; }
+  }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tipFor) hideTip(); });
   addEventListener('scroll', () => { if (tipFor) hideTip(); }, { passive: true, capture: true });
 

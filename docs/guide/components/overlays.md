@@ -151,8 +151,10 @@ with the content; `[data-f5-close]` inside closes.
 ```
 
 With `overlays.js`, `data-f5-tooltip` shows a 32px light pill with a melted
-nub in the top layer, on hover and keyboard focus. It flips and clamps to stay
-on screen. `data-f5-shortcut` adds a key hint.
+nub in the top layer, on hover and keyboard focus. On touch screens a long
+press (about half a second) shows it, and the tap that ends the long press
+doesn't also activate the control. It flips and clamps to stay on screen.
+`data-f5-shortcut` adds a key hint.
 
 Without JavaScript, use the CSS-only tooltip, which has the same look:
 
