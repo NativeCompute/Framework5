@@ -300,11 +300,15 @@ async function countDiff(a, b) {
   const n = await page.evaluate(async ([a, b]) => {
     const load = async (b64) => createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
     const [x, y] = await Promise.all([load(a), load(b)]);
-    if (x.width !== y.width || x.height !== y.height) return Infinity;
+    if (x.width !== y.width || x.height !== y.height) return `size ${x.width}x${x.height} vs ${y.width}x${y.height}`;
     const px = (img) => { const c = new OffscreenCanvas(img.width, img.height).getContext('2d'); c.drawImage(img, 0, 0); return c.getImageData(0, 0, img.width, img.height).data; };
-    const p = px(x), q = px(y); let n = 0;
-    for (let i = 0; i < p.length; i += 4) if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) > 40) n++;
-    return n;
+    const p = px(x), q = px(y); let n = 0, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+    for (let i = 0; i < p.length; i += 4) {
+      if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) <= 40) continue;
+      n++; const X = (i / 4) % x.width, Y = Math.floor(i / 4 / x.width);
+      x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
+    }
+    return n ? `${n}px in ${x0},${y0}-${x1},${y1} of ${x.width}x${x.height}` : 0;
   }, [a.toString('base64'), b.toString('base64')]);
   await page.close();
   return n;
@@ -339,7 +343,7 @@ for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.ht
     const differ = [];
     for (let i = 0; i < got.length; i++) {
       const n = await countDiff(got[i][1], want[i][1]);
-      if (n > 40) differ.push(`${got[i][0]}: ${n}px`);
+      if (n && !(parseInt(n) <= 40)) differ.push(`${got[i][0]}: ${n}`);
     }
     assert.deepEqual(differ, [], 'outlines differ from native shape()');
   });
