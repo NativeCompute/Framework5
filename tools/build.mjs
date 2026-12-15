@@ -2,6 +2,8 @@
 /* Framework5 — build the distributable into dist/.
      dist/framework5.css      every stylesheet in framework5.css order, one file
      dist/framework5.min.css  the same, minified
+     dist/framework5.layered.css (+ .min.css)
+                              the same inside @layer framework5 { … }
      dist/framework5.js       every script in load order, one file (defer it)
      dist/framework5.min.js   the same, minified
      dist/fonts/              self-hosted Urbanist, Questrial, Numans and
@@ -24,7 +26,7 @@ const SRC = join(ROOT, 'framework5');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
 // Script load order (docs/SPEC.md "Behaviour"): events.js first.
-export const SCRIPTS = ['events', 'framework5', 'menu', 'forms', 'overlays', 'table',
+export const SCRIPTS = ['events', 'shape', 'framework5', 'menu', 'forms', 'overlays', 'table',
   'navigation', 'charts', 'toast', 'content'];
 
 // Stylesheet order, read from framework5.css. Core = what every page needs.
@@ -49,6 +51,11 @@ export async function bundle(outDir) {
   writeFileSync(join(outDir, 'framework5.css'), `${banner}\n${text}`);
   const min = await build({ stdin: { contents: text, loader: 'css' }, minify: true, write: false, logLevel: 'warning' });
   writeFileSync(join(outDir, 'framework5.min.css'), `${banner}\n${min.outputFiles[0].text}`);
+  // The same inside one cascade layer, so an app's own unlayered CSS (or a
+  // later layer, e.g. Tailwind's utilities) wins without !important.
+  writeFileSync(join(outDir, 'framework5.layered.css'), `${banner}\n@layer framework5 {\n${text}}\n`);
+  const minL = await build({ stdin: { contents: `@layer framework5{${text}}`, loader: 'css' }, minify: true, write: false, logLevel: 'warning' });
+  writeFileSync(join(outDir, 'framework5.layered.min.css'), `${banner}\n${minL.outputFiles[0].text}`);
 
   // Core + one file per component, for pages that load only what they use.
   const cssOf = async (entry, minify = false) => (await build({

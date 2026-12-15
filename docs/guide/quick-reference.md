@@ -70,7 +70,7 @@ instead of linking `dist/`.
 ```
 
 Using the sources instead: `framework5/framework5.css` and the scripts
-`events, framework5, menu, forms, overlays, table, navigation, charts, toast,
+`events, shape, framework5, menu, forms, overlays, table, navigation, charts, toast,
 content` (`.js`, all `defer`, in that order, only the ones you need).
 
 ## Components at a glance

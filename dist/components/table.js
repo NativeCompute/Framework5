@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* Framework5 — table.js: sortable columns and selectable rows for .f5-table.
    Load after framework5.js: <script src="framework5/table.js" defer></script>
 

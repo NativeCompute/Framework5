@@ -1,4 +1,6 @@
-/* Browser checks with Playwright (Chromium). node --test tests/browser.test.mjs
+/* Browser checks with Playwright. node --test tests/browser.test.mjs
+   Chromium by default; F5_BROWSER=webkit (Safari's engine) or firefox runs
+   the same checks there (CI runs all three).
    Serves the repo on a local port; every page must load without errors and
    without touching another host, and the event API must behave as documented. */
 import { test, before, after } from 'node:test';
@@ -7,7 +9,7 @@ import { createServer } from 'node:http';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import { SCRIPTS, COMPONENT_SHEETS } from '../tools/build.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +29,9 @@ before(async () => {
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch();
+  const engine = process.env.F5_BROWSER || 'chromium';
+  if (!['chromium', 'webkit', 'firefox'].includes(engine)) throw new Error(`F5_BROWSER=${engine}: use chromium, webkit or firefox`);
+  browser = await playwright[engine].launch();
 });
 after(async () => { await browser?.close(); server?.close(); });
 
@@ -261,5 +265,111 @@ test('"Built on Framework5" notice: on by default, top middle, off with data-f5-
   await page.evaluate(() => F5.credit(true));
   assert.match((await credit()).content, /Built on/);
   assert.deepEqual(problems, []);
+  await page.close();
+});
+
+/* Browsers without CSS shape() (Safari before 18.4, older Firefox): simulate
+   one by hiding shape() from the CSS, then check that shape.js redraws every
+   carved outline exactly like the native one. */
+async function openWithoutShape(path, { polyfill = true } = {}) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 900 } });
+  const problems = [];
+  page.on('pageerror', e => problems.push('pageerror: ' + e.message));
+  await page.route('**/*.css', async r => {
+    const res = await r.fetch();
+    const css = (await res.text())
+      .replace(/var\(--f5-shape-(before|after), var\(--f5-shape\)\)/g, 'var(--f5-shape-$1)')
+      .replace(/clip-path: var\(--f5-shape\)/g, 'clip-path: none')
+      .replace(/@supports (not )?\(clip-path: shape\(/g, '@supports $1(clip-path: no-shape(');
+    await r.fulfill({ response: res, body: css });
+  });
+  await page.route('**/*.html', async r => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replace('<html', polyfill ? '<html data-f5-shape-polyfill' : '<html') });
+  });
+  if (!polyfill) await page.route('**/shape.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));
+  await page.goto(base + path, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  return { page, problems };
+}
+
+/* pixels that differ clearly (any channel by more than 40) between two PNGs */
+async function countDiff(a, b) {
+  const page = await browser.newPage();
+  const n = await page.evaluate(async ([a, b]) => {
+    const load = async (b64) => createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+    const [x, y] = await Promise.all([load(a), load(b)]);
+    if (x.width !== y.width || x.height !== y.height) return Infinity;
+    const px = (img) => { const c = new OffscreenCanvas(img.width, img.height).getContext('2d'); c.drawImage(img, 0, 0); return c.getImageData(0, 0, img.width, img.height).data; };
+    const p = px(x), q = px(y); let n = 0;
+    for (let i = 0; i < p.length; i += 4) if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) > 40) n++;
+    return n;
+  }, [a.toString('base64'), b.toString('base64')]);
+  await page.close();
+  return n;
+}
+
+const CARVED = ['.f5-errorstate', '.f5-alert', '.f5-slider', '.f5-file', '.f5-quote', '.f5-accordion__item'];
+for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.html', 'docs/overlays.html']) {
+  test(`${path}: without CSS shape(), shape.js draws the same outlines`, async () => {
+    const shots = async (page) => {
+      const out = [];
+      for (const s of CARVED) {
+        const loc = page.locator(s);
+        for (let i = 0; i < Math.min(await loc.count(), 4); i++) {
+          const el = loc.nth(i);
+          if (!(await el.isVisible())) continue;
+          await el.scrollIntoViewIfNeeded();
+          out.push([`${s}[${i}]`, await el.screenshot({ animations: 'disabled' })]);
+        }
+      }
+      return out;
+    };
+    const native = await open(path, { width: 1000, height: 900 });
+    await native.page.waitForTimeout(300);
+    const want = await shots(native.page);
+    await native.page.close();
+    const { page, problems } = await openWithoutShape(path);
+    assert.equal(await page.evaluate(() => window.F5Shape.active()), true);
+    const got = await shots(page);
+    await page.close();
+    assert.deepEqual(problems, []);
+    assert.equal(got.length, want.length);
+    const differ = [];
+    for (let i = 0; i < got.length; i++) {
+      const n = await countDiff(got[i][1], want[i][1]);
+      if (n > 40) differ.push(`${got[i][0]}: ${n}px`);
+    }
+    assert.deepEqual(differ, [], 'outlines differ from native shape()');
+  });
+}
+
+test('without CSS shape() or shape.js, carved shapes fall back to plain silhouettes', async () => {
+  const { page, problems } = await openWithoutShape('docs/states.html', { polyfill: false });
+  assert.deepEqual(problems, []);
+  // the error state's backing must not cover its whole box (the old grey rectangle)
+  const box = await page.evaluate(() => {
+    const el = document.querySelector('.f5-errorstate:not(.f5-errorstate--warning)');
+    const cs = getComputedStyle(el, '::before');
+    return { top: parseFloat(cs.top), radius: parseFloat(cs.borderTopLeftRadius) };
+  });
+  assert.ok(box.top > 50 && box.radius > 10, JSON.stringify(box));
+  await page.close();
+});
+
+test('layered build: Framework5 styles apply, and unlayered app CSS overrides them', async () => {
+  const { page, problems } = await open('tests/fixtures/layered.html');
+  assert.deepEqual(problems, []);
+  const r = await page.evaluate(() => ({
+    app: getComputedStyle(document.getElementById('chip')).color,
+    plain: getComputedStyle(document.getElementById('plain')).color,
+    radius: getComputedStyle(document.getElementById('chip')).borderTopLeftRadius,
+    layered: [...document.styleSheets[0].cssRules].some(r => r.constructor.name === 'CSSLayerBlockRule' && r.name === 'framework5'),
+  }));
+  assert.equal(r.app, 'rgb(1, 2, 3)');
+  assert.notEqual(r.plain, 'rgb(1, 2, 3)');
+  assert.ok(parseFloat(r.radius) > 10, 'chip is still a pill');
+  assert.ok(r.layered);
   await page.close();
 });
