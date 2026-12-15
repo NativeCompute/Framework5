@@ -17,3 +17,21 @@ jobs:
       - name: dist/ is built from the current sources
         run: node tools/build.mjs --check
       - run: node --test tests/*.test.mjs
+  # the same browser checks in Safari's engine (WebKit) and Firefox
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node --test tests/browser.test.mjs
+        env:
+          F5_BROWSER: ${{ matrix.browser }}

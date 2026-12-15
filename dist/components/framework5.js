@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* Framework5 — optional progressive enhancement. Everything works without it.
    What it adds:
    1. Tabs: [role="tablist"] with .f5-tab[role="tab"] switches panels
