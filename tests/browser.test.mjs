@@ -355,7 +355,11 @@ for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.ht
     const differ = [];
     for (let i = 0; i < got.length; i++) {
       const n = await countDiff(got[i][1], want[i][1]);
-      if (n && !(parseInt(n) <= 40)) differ.push(`${got[i][0]}: ${n}`);
+      if (n && !(parseInt(n) <= 40)) {
+        differ.push(`${got[i][0]}: ${n}`);
+        // both renders in the log, so a failure on CI can be looked at
+        if (differ.length <= 2) console.log(`F5SHOT ${path} ${got[i][0]} native ${want[i][1].toString('base64')}\nF5SHOT ${path} ${got[i][0]} shapejs ${got[i][1].toString('base64')}`);
+      }
     }
     assert.deepEqual(differ, [], 'outlines differ from native shape()');
   });
