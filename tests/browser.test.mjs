@@ -65,11 +65,15 @@ const overflowers = () => {
   for (const el of document.body.querySelectorAll('*')) {
     // content inside a scroll box (code lines) is meant to run past the screen: name the box instead
     let p = el.parentElement, inScroller = false;
-    for (; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') { inScroller = true; break; }
+    for (; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') { inScroller = p.getBoundingClientRect().right <= W + 0.01; break; }
     if (inScroller) continue;
     const r = el.getBoundingClientRect();
     if (r.width && r.right > W + 0.01 && ![...el.children].some(c => c.getBoundingClientRect().right > W + 0.01))
       out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${r.right.toFixed(2)}`);
+  }
+  if (!out.length) {   // nothing in the layout sticks out: look at the widest boxes and their pseudo-elements
+    const wide = [...document.querySelectorAll('*')].map(el => [el, el.getBoundingClientRect().right]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    for (const [el, right] of wide) out.push(`widest ${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${right.toFixed(2)} scrollW=${el.scrollWidth}`);
   }
   return out.slice(0, 4).join(', ');
 };
