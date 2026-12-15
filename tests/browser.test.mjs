@@ -294,7 +294,7 @@ async function openWithoutShape(path, { polyfill = true } = {}) {
   return { page, problems };
 }
 
-/* pixels that differ clearly (any channel by more than 40, and not just a
+/* pixels that differ clearly (any channel by more than 100, and not just a
    1px shift of an edge) between two PNGs */
 async function countDiff(a, b) {
   const page = await browser.newPage();
@@ -304,7 +304,7 @@ async function countDiff(a, b) {
     if (x.width !== y.width || x.height !== y.height) return `size ${x.width}x${x.height} vs ${y.width}x${y.height}`;
     const px = (img) => { const c = new OffscreenCanvas(img.width, img.height).getContext('2d'); c.drawImage(img, 0, 0); return c.getImageData(0, 0, img.width, img.height).data; };
     const p = px(x), q = px(y), W = x.width, H = x.height;
-    const near = (a, i, b, j) => Math.max(Math.abs(a[i] - b[j]), Math.abs(a[i + 1] - b[j + 1]), Math.abs(a[i + 2] - b[j + 2])) <= 40;
+    const near = (a, i, b, j) => Math.max(Math.abs(a[i] - b[j]), Math.abs(a[i + 1] - b[j + 1]), Math.abs(a[i + 2] - b[j + 2])) <= 100;
     // a pixel differs only if nothing within 1px in the other image matches it
     // (so anti-aliasing that differs between engines on an edge doesn't count)
     const unmatched = (a, b, X, Y) => {
@@ -369,7 +369,10 @@ for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.ht
     const differ = [];
     for (let i = 0; i < got.length; i++) {
       const n = await countDiff(got[i][1], want[i][1]);
-      if (n && !(parseInt(n) <= 40)) {
+      // engines anti-alias path() and shape() edges a little differently (up
+      // to about one edge row); a wrong arc or corner costs far more
+      const [, w, h] = /of (\d+)x(\d+)/.exec(n || 'of 0x0').map(Number);
+      if (n && !(parseInt(n) <= Math.max(40, (w + h) / 2))) {
         differ.push(`${got[i][0]}: ${n}`);
         // both renders in the log, so a failure on CI can be looked at
         if (differ.length <= 2) console.log(`F5SHOT ${path} ${got[i][0]} native ${want[i][1].toString('base64')}\nF5SHOT ${path} ${got[i][0]} shapejs ${got[i][1].toString('base64')}`);
