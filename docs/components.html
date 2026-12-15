@@ -11,7 +11,7 @@
     .docs-hero .f5-display { max-width: 14ch; }
     .docs-hero p { max-width: 60ch; }
     .docs-hero .f5-display + p { margin-top: 28px; }
-    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
+    .docs-section code, .docs-hero code { font-family: var(--f5-font-mono); font-size: max(12px, .82em); padding: 1px 6px; border-radius: 6px; background: var(--f5-surface-2); color: var(--f5-text); white-space: nowrap; }
     .docs-section { padding-block: 56px; border-top: 1px solid var(--f5-line); scroll-margin-top: 96px; }
     .docs-section > header { margin-bottom: 28px; max-width: 70ch; }
     .docs-section > header p { margin: 10px 0 0; color: var(--f5-text-2); }
@@ -369,7 +369,7 @@
 <pre class="docs-code">&lt;nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form"&gt;
   &lt;div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes"&gt;
     &lt;span class="f5-navbar__prompt-icon"&gt;…edit_note…&lt;/span&gt;
-    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt; changes&lt;/p&gt;
+    &lt;p class="f5-navbar__prompt-text"&gt;&lt;strong&gt;&lt;span data-f5-unsaved-count&gt;1&lt;/span&gt; unsaved&lt;/strong&gt;&lt;span class="f5-long"&gt; change&lt;span data-f5-plural&gt;s&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
     &lt;button type="reset"  form="settings-form" class="f5-btn f5-btn--ghost"&gt;Discard&lt;/button&gt;
     &lt;button type="submit" form="settings-form" class="f5-btn f5-btn--primary"&gt;…Save&lt;/button&gt;
   &lt;/div&gt;

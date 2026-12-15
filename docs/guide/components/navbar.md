@@ -67,7 +67,7 @@ Saving or discarding morphs it back.
 <nav class="f5-navbar" aria-label="Primary" data-f5-guard="settings-form">
   <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
     <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
-    <p class="f5-navbar__prompt-text"><strong><span data-f5-unsaved-count>1</span> unsaved</strong> changes</p>
+    <p class="f5-navbar__prompt-text"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
     <button type="reset" form="settings-form" class="f5-btn f5-btn--ghost">Discard</button>
     <button type="submit" form="settings-form" class="f5-btn f5-btn--primary">
       <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
@@ -116,6 +116,10 @@ It animates the morph and fires `f5:navbar-state` on the navbar with
 For other actions that must stay in reach while scrolling, use the action bar:
 a glass pill docked above the navbar (sticky, `--f5-z-header`).
 
+Put it as the **last child of `.f5-container`**, after the page content. It is
+`position: sticky`, so it sticks within its parent: as a direct child of
+`<body>` it would run edge to edge and touch the content above it.
+
 ```html
 <div class="f5-actionbar">
   <p class="f5-actionbar__title">Quarterly report</p>
@@ -133,7 +137,7 @@ a glass pill docked above the navbar (sticky, `--f5-z-header`).
 | --- | --- |
 | `.f5-actionbar` | 48px items, 6px inset, radius h/2 + p (concentric with 48px buttons) |
 | `.f5-actionbar__lead` | optional avatar or icon at the start |
-| `.f5-actionbar__title` | one line, ellipsized |
+| `.f5-actionbar__title` | one line; on phones the actions move to a second row rather than squeeze it |
 | `.f5-actionbar__actions` | buttons or a segmented control at the end |
 
 For unsaved changes, prefer the navbar's save prompt over an action bar.

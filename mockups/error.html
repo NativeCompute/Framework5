@@ -10,6 +10,7 @@
     .error-page {
       min-height: 100dvh;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);   /* the column never outgrows the screen */
       place-items: center;
       align-content: center;
       gap: var(--f5-space-5);

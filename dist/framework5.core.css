@@ -434,6 +434,7 @@
   margin: 0;
 }
 html {
+  scroll-padding-bottom: calc(var(--f5-navbar-clearance, 104px) + env(safe-area-inset-bottom, 0px));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   hanging-punctuation: first last;
@@ -511,8 +512,10 @@ a {
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--f5-dur-fast) var(--f5-ease);
 }
-a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 ul[role=list],
 ol[role=list] {
@@ -622,6 +625,8 @@ table {
   max-width: calc(var(--f5-container) + 2 * var(--f5-gutter));
   margin-inline: auto;
   padding-inline: var(--f5-gutter);
+  padding-left: max(var(--f5-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--f5-gutter), env(safe-area-inset-right, 0px));
 }
 .f5-page {
   padding-top: var(--f5-space-6);
@@ -631,6 +636,9 @@ table {
   display: flex;
   flex-direction: column;
   gap: var(--f5-gap, var(--f5-space-4));
+}
+.f5-stack > :is(.f5-btn, .f5-chip, .f5-badge) {
+  align-self: flex-start;
 }
 .f5-row {
   display: flex;
@@ -698,12 +706,16 @@ table {
 }
 @media (max-width: 640px) {
   .f5-grid--2,
-  .f5-grid--3,
-  .f5-grid--4 {
+  .f5-grid--3 {
     --f5-cols: 1;
   }
   .f5-span-2 {
     grid-column: auto;
+  }
+}
+@media (max-width: 420px) {
+  .f5-grid--4 {
+    --f5-cols: 1;
   }
 }
 .f5-icon {
@@ -836,6 +848,11 @@ table {
 @media (min-width: 1025px) {
   .f5-only-below-lg {
     display: none !important;
+  }
+}
+@media (pointer: coarse) {
+  :where(p, li, dd, dt, small, figcaption, td, th, blockquote) a:not([class]):not(nav a) {
+    padding-block: 6px;
   }
 }
 

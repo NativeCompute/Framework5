@@ -145,7 +145,15 @@
     const full = trigger.getBoundingClientRect();
     const tr = { left: snap(raw.left), top: snap(raw.top), right: snap(raw.right), bottom: snap(raw.bottom) };
     tr.width = tr.right - tr.left; tr.height = tr.bottom - tr.top;
-    const vw = document.documentElement.clientWidth, vh = innerHeight;
+    const vw = document.documentElement.clientWidth;
+    // the floating navbar is the bottom of the usable screen: a panel opening
+    // downward stops above it instead of drawing over it
+    let vh = innerHeight;
+    for (const nav of document.querySelectorAll('.f5-navbar')) {
+      if (nav.contains(trigger) || getComputedStyle(nav).position !== 'fixed') continue;
+      const nr = nav.getBoundingClientRect();
+      if (nr.height && nr.top > innerHeight / 2) vh = Math.min(vh, nr.top - 4);
+    }
     const cs = getComputedStyle(trigger);
     const rb = Math.min(parseFloat(getComputedStyle(st.anchor).borderTopLeftRadius) || 0, tr.height / 2, tr.width / 2);
     const Rm = num(menu, '--f5-menu-r', 30);

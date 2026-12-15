@@ -59,6 +59,10 @@ of the reason) and `el`. Shortcuts: `.success`, `.error`, `.warning`, `.info`
 (`(title, text?, options?)`), `.promise`, `.dismissAll()`,
 `.config({ max: 3, hotkey: 'alt+t' })`. `F5.notify` is the same function.
 
+At most `max` toasts show at once (two on a phone held sideways); the rest
+queue. On touch, swipe a toast sideways to dismiss it (`f5:close` reason
+`'swipe'`). On phones a long message wraps to a second line.
+
 From markup, no code:
 
 ```html

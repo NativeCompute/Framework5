@@ -451,6 +451,57 @@
   if (document.fonts) document.fonts.ready.then(run);
 })();
 
+/* Scroll fades: a strip that scrolls sideways (.f5-tabs, .f5-table-wrap,
+   .f5-segmented, .f5-figure__body, [data-f5-scroll-fade]) fades out on the side that has more,
+   so a cut-off tab or column reads as "scroll for more", not as a bug.
+   Sets .is-more-start / .is-more-end; the fade itself is CSS (components.css).
+   The selected tab is scrolled into view. */
+(() => {
+  const SEL = '.f5-tabs, .f5-table-wrap, .f5-segmented, .f5-figure__body, [data-f5-scroll-fade]';
+  const seen = new WeakSet();
+  const paint = el => {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft);
+    el.classList.toggle('is-more-start', max > 1 && x > 1);
+    el.classList.toggle('is-more-end', max > 1 && x < max - 1);
+  };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => paint(e.target))) : null;
+  const watch = el => {
+    if (seen.has(el)) { paint(el); return; }
+    seen.add(el);
+    el.addEventListener('scroll', () => paint(el), { passive: true });
+    ro?.observe(el);
+    const cur = el.querySelector('[aria-selected="true"], [aria-current="page"], [aria-pressed="true"]');
+    if (cur && el.scrollWidth > el.clientWidth) {
+      const r = cur.getBoundingClientRect(), b = el.getBoundingClientRect();
+      if (r.right > b.right || r.left < b.left) el.scrollLeft += r.left - b.left - (b.width - r.width) / 2;
+    }
+    paint(el);
+  };
+  const run = () => document.querySelectorAll(SEL).forEach(watch);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  if (document.fonts) document.fonts.ready.then(run);
+  window.F5ScrollFade = { refresh: (root = document) => root.querySelectorAll(SEL).forEach(watch) };
+})();
+
+/* On-screen keyboard: while a field has focus and the keyboard takes the
+   bottom of the screen, <html> gets .f5-keyboard and the floating navbar
+   steps aside (components.css), so it never sits on top of the field being
+   typed in. It comes back when the keyboard closes. */
+(() => {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const editable = el => el && (el.isContentEditable || (el.matches?.('input, textarea, select') &&
+    !/^(button|submit|reset|checkbox|radio|range|color|file|image)$/.test(el.type)));
+  const update = () => {
+    const open = editable(document.activeElement) && innerHeight - vv.height * vv.scale > 120;
+    document.documentElement.classList.toggle('f5-keyboard', !!open);
+  };
+  vv.addEventListener('resize', update);
+  document.addEventListener('focusin', () => setTimeout(update, 50));
+  document.addEventListener('focusout', () => setTimeout(update, 50));
+})();
+
 /* ---- menu.js ---- */
 /* Framework5 — menus (popup / dropdown). Optional, like framework5.js.
 
@@ -599,7 +650,15 @@
     const full = trigger.getBoundingClientRect();
     const tr = { left: snap(raw.left), top: snap(raw.top), right: snap(raw.right), bottom: snap(raw.bottom) };
     tr.width = tr.right - tr.left; tr.height = tr.bottom - tr.top;
-    const vw = document.documentElement.clientWidth, vh = innerHeight;
+    const vw = document.documentElement.clientWidth;
+    // the floating navbar is the bottom of the usable screen: a panel opening
+    // downward stops above it instead of drawing over it
+    let vh = innerHeight;
+    for (const nav of document.querySelectorAll('.f5-navbar')) {
+      if (nav.contains(trigger) || getComputedStyle(nav).position !== 'fixed') continue;
+      const nr = nav.getBoundingClientRect();
+      if (nr.height && nr.top > innerHeight / 2) vh = Math.min(vh, nr.top - 4);
+    }
     const cs = getComputedStyle(trigger);
     const rb = Math.min(parseFloat(getComputedStyle(st.anchor).borderTopLeftRadius) || 0, tr.height / 2, tr.width / 2);
     const Rm = num(menu, '--f5-menu-r', 30);
@@ -1808,6 +1867,33 @@
   });
   document.addEventListener('focusout', e => { if (tipHost(e.target) === tipFor) hideTip(); });
   document.addEventListener('pointerdown', () => { if (tipFor) hideTip(); }, true);
+
+  // Touch has no hover: a long press (450ms) shows the tooltip, lifting the
+  // finger hides it after a moment, and the tap that ends a long press does
+  // not also activate the control. A normal tap is untouched.
+  let pressTimer = 0, pressAt = null, pressShown = false;
+  const endPress = () => {
+    clearTimeout(pressTimer); pressAt = null;
+    if (pressShown) { clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, 1200); }
+  };
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const h = tipHost(e.target);
+    pressShown = false;
+    if (!h) return;
+    pressAt = [e.clientX, e.clientY];
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => { pressShown = true; showTip(h, true); }, 450);
+  });
+  document.addEventListener('pointermove', e => {
+    if (pressAt && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) { clearTimeout(pressTimer); pressAt = null; }
+  }, { passive: true });
+  document.addEventListener('pointerup', endPress);
+  document.addEventListener('pointercancel', endPress);
+  document.addEventListener('contextmenu', e => { if (pressShown && tipHost(e.target)) e.preventDefault(); });
+  document.addEventListener('click', e => {
+    if (pressShown && tipHost(e.target)) { e.preventDefault(); e.stopPropagation(); pressShown = false; }
+  }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tipFor) hideTip(); });
   addEventListener('scroll', () => { if (tipFor) hideTip(); }, { passive: true, capture: true });
 
@@ -2051,9 +2137,24 @@
     refresh(table);
   }
 
+  function hideColumns(table) {
+    const head = table.tHead?.rows[0];
+    if (!head) return;
+    [...head.cells].forEach((th, i) => {
+      const at = th.dataset.f5Hide;
+      if (!at) return;
+      for (const row of table.rows) { const c = row.cells[i]; if (c && c !== th && c.dataset.f5Hide !== at) c.dataset.f5Hide = at; }
+    });
+  }
+
   function initTable(table) {
     if (table.dataset.f5TableReady) return;
     table.dataset.f5TableReady = '';
+
+    // phones: a header with data-f5-hide="md|sm|xs" hides its whole column at
+    // that breakpoint and below (table.css); copy it onto the column's cells
+    hideColumns(table);
+    if (table.tBodies[0]) new MutationObserver(() => hideColumns(table)).observe(table.tBodies[0], { childList: true });
 
     // sorting
     const headers = [...table.querySelectorAll('thead th[data-f5-sort]')];
@@ -2884,7 +2985,8 @@
 
    Behaviour
    - Stacking: the newest toast sits nearest the navbar; older ones glide up.
-     At most `max` (3) are on screen; the rest wait and come in as space frees.
+     At most `max` (3) are on screen (2 on a phone held sideways); the rest wait
+     and come in as space frees. On touch, swipe a toast sideways to dismiss it.
    - Auto-dismiss pauses while the pointer is over the toasts, while focus is
      inside them, and while the tab is hidden, then resumes with the time left.
    - Keyboard: Alt+T moves focus to the newest toast, Escape closes the
@@ -2913,6 +3015,10 @@
   let paused = false;
   let returnFocus = null;
 
+  // a phone on its side has little height: at most two toasts there
+  const short = matchMedia('(max-height: 500px)');
+  const maxShown = () => (short.matches ? Math.min(cfg.max, 2) : cfg.max);
+
   /* ---- region --------------------------------------------------------- */
   function getRegion() {
     if (region?.isConnected) return region;
@@ -2927,6 +3033,7 @@
     region.removeAttribute('aria-live');
     region.setAttribute('aria-label', region.getAttribute('aria-label') || 'Notifications');
     if (!region.hasAttribute('role')) region.setAttribute('role', 'region');
+    if (!region._f5Swipe) { region._f5Swipe = true; swipeable(region); }
     region.addEventListener('pointerenter', () => setPaused(true));
     region.addEventListener('pointerleave', () => setPaused(region.contains(document.activeElement)));
     region.addEventListener('focusin', e => {
@@ -2937,6 +3044,47 @@
       if (!region.contains(e.relatedTarget)) { setPaused(region.matches(':hover')); if (e.relatedTarget) returnFocus = null; }
     });
     return region;
+  }
+
+  // Touch: swipe a toast sideways to dismiss it (sheets already drag down).
+  function swipeable(r) {
+    let drag = null;
+    r.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || e.button) return;
+      const t = e.target.closest('.f5-toast');
+      if (!t || t.classList.contains('is-leaving') || e.target.closest('button, a, input')) return;
+      drag = { t, x0: e.clientX, y0: e.clientY, t0: performance.now(), dx: 0, id: e.pointerId, on: false };
+    });
+    r.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // a scroll, not a swipe
+        if (Math.abs(dx) < 8) return;
+        drag.on = true;
+        drag.t.setPointerCapture?.(e.pointerId);
+        drag.t.style.transition = 'none';
+      }
+      drag.dx = dx;
+      drag.t.style.translate = `${dx}px 0`;
+      drag.t.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { t, dx, t0, on } = drag; drag = null;
+      if (!on) return;
+      const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.5;
+      t.style.transition = `translate ${dur()}ms ${EASE}, opacity ${dur()}ms ${EASE}`;
+      if (Math.abs(dx) > 80 || (fast && Math.abs(dx) > 24)) {
+        t.style.translate = `${Math.sign(dx) * (t.offsetWidth + 40)}px 0`;
+        t.style.opacity = '0';
+        t._f5Toast?.dismiss('swipe');
+      } else {
+        t.style.translate = ''; t.style.opacity = '';
+      }
+    };
+    r.addEventListener('pointerup', end);
+    r.addEventListener('pointercancel', end);
   }
 
   function setPaused(p) {
@@ -3087,7 +3235,7 @@
   function show(h) {
     const r = getRegion();
     if (!h.el.childNodes.length) render(h);
-    if (shown.length >= cfg.max) { waiting.push(h); h.state = 'waiting'; return; }
+    if (shown.length >= maxShown()) { waiting.push(h); h.state = 'waiting'; return; }
     h.state = 'shown';
     shown.push(h);
     // newest nearest the navbar: the region is column-reverse, so first child = bottom
@@ -3120,7 +3268,7 @@
       }
       if (!region?.matches(':hover') && !region?.contains(document.activeElement)) setPaused(false);
       finish(reason);
-      if (waiting.length && shown.length < cfg.max) show(waiting.shift());
+      if (waiting.length && shown.length < maxShown()) show(waiting.shift());
     };
     a.onfinish = remove;
     setTimeout(remove, dur() + 200);   // in case the animation never finishes (hidden tab)
