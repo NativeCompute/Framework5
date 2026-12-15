@@ -405,7 +405,12 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   /* no text-wrap: balance here: WebKit then kept "Error (no duplicates)"
      on one 138px line inside a 133px label instead of wrapping it */
   overflow-wrap: break-word;
-  overflow: hidden;
+  /* cut only below the second line. Sideways the text may run into the
+     pill's padding: WebKit can size this box a few px narrower than its
+     one-line text (seen with "Error (no duplicates)": 133px box, 138px text)
+     and a sideways clip would cut the last letter off. */
+  overflow-x: visible;
+  overflow-y: clip;
   max-block-size: calc(2.3em + 4px);
 }
 

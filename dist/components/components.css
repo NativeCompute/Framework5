@@ -458,7 +458,8 @@ a.f5-widget {
   white-space: normal;
   line-height: 1.15;
   overflow-wrap: break-word;
-  overflow: hidden;
+  overflow-x: visible;
+  overflow-y: clip;
   max-block-size: calc(2.3em + 4px);
 }
 @media (hover: hover) {
