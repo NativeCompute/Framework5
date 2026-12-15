@@ -165,7 +165,8 @@ test('dialogs: f5:open, cancelable f5:beforeclose, one f5:close', async () => {
   await page.waitForTimeout(450);
   assert.equal(await page.locator('#dlg-invite[open]').count(), 1, 'kept open');
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(600);
+  // the close animation can outlast a fixed wait on a slow runner (WebKit CI)
+  await page.waitForSelector('#dlg-invite:not([open])', { state: 'attached', timeout: 3000 }).catch(() => {});
   assert.equal(await page.locator('#dlg-invite[open]').count(), 0, 'closed');
   const log = await page.evaluate(() => log);
   assert.deepEqual(log, [['f5:open', 'dialog'], ['f5:beforeclose', 'dialog'], ['f5:beforeclose', 'dialog'], ['f5:close', 'dialog']]);
@@ -431,7 +432,13 @@ const clippedText = () => {
     if (cs.display === 'none' || !el.clientWidth || /auto|scroll/.test(cs.overflowX)) continue;
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (text && el.scrollWidth > el.clientWidth + 1 && (cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis'))
-      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth} > ${el.clientWidth})`);
+    {
+      // say how the text was laid out, so an engine-only failure can be read from the CI log
+      const r = document.createRange(); r.selectNodeContents(el);
+      const lines = new Set([...r.getClientRects()].map(q => Math.round(q.top))).size;
+      const ink = r.getBoundingClientRect().width.toFixed(1);
+      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth} > ${el.clientWidth}; text ${ink}px on ${lines} line(s), ${cs.fontFamily.split(',')[0]} ${cs.fontSize}, wrap ${cs.textWrap || cs.whiteSpace})`);
+    }
   }
   return out;
 };
