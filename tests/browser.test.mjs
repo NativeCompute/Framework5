@@ -166,7 +166,7 @@ test('dialogs: f5:open, cancelable f5:beforeclose, one f5:close', async () => {
   assert.equal(await page.locator('#dlg-invite[open]').count(), 1, 'kept open');
   await page.keyboard.press('Escape');
   // the close animation can outlast a fixed wait on a slow runner (WebKit CI)
-  await page.waitForSelector('#dlg-invite:not([open])', { state: 'attached', timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => log.some(l => l[0] === 'f5:close'), null, { timeout: 3000 }).catch(() => {});
   assert.equal(await page.locator('#dlg-invite[open]').count(), 0, 'closed');
   const log = await page.evaluate(() => log);
   assert.deepEqual(log, [['f5:open', 'dialog'], ['f5:beforeclose', 'dialog'], ['f5:beforeclose', 'dialog'], ['f5:close', 'dialog']]);
