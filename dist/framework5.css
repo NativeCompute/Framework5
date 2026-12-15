@@ -2992,10 +2992,10 @@ a.f5-widget {
   --_a: clamp(0, var(--f5-toast-t) / .344, 1);
   --_b: clamp(0, (var(--f5-toast-t) - .234) / .532, 1);
   --_c: clamp(0, (var(--f5-toast-t) - .672) / .328, 1);
-  --f5-toast-pop: calc(1 - (1 - var(--_a)) * (1 - var(--_a)) * (1 - var(--_a)));
+  --f5-toast-pop: calc(var(--_a) * var(--_a) * (3 - 2 * var(--_a)));
   --f5-toast-open: calc(var(--_b) * var(--_b) * (3 - 2 * var(--_b)));
-  --f5-toast-show: calc(1 - (1 - var(--_c)) * (1 - var(--_c)) * (1 - var(--_c)));
-  animation: f5-toast-enter var(--f5-dur-toast, 640ms) linear backwards;
+  --f5-toast-show: calc(var(--_c) * var(--_c) * (3 - 2 * var(--_c)));
+  animation: f5-toast-enter var(--f5-dur-toast, 460ms) linear backwards;
 }
 .f5-toast:has(> .f5-toast__icon)::before,
 .f5-toast:has(> .f5-toast__icon)::after {
@@ -3616,24 +3616,29 @@ a.f5-widget {
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) {
   --_m: var(--f5-melt);
   --_mv: var(--f5-melt-move, 1);
-  --_x1: clamp(0, var(--_m) / .4, 1);
-  --_p1: calc(1 - (1 - var(--_x1)) * (1 - var(--_x1)) * (1 - var(--_x1)));
-  --_go: calc(var(--_mv) * (1 - (1 - var(--_m)) * (1 - var(--_m)) * (1 - var(--_m))));
-  --_x2: clamp(0, (var(--_m) - .4) / .6, 1);
+  --_g2: 8px;
+  --_k: calc((var(--_gap) + var(--pad-label) - var(--_g2)) / 2);
+  --_x1: clamp(0, var(--_m) / .45, 1);
+  --_p1: calc(var(--_x1) * var(--_x1) * (3 - 2 * var(--_x1)));
+  --_go: calc(var(--_mv) * var(--_m) * var(--_m) * (3 - 2 * var(--_m)));
+  --_x2: clamp(0, (var(--_m) - .45) / .35, 1);
   --_gi: calc(var(--_mv) * var(--_x2) * var(--_x2) * (3 - 2 * var(--_x2)));
-  --_q1: clamp(0, (var(--_m) - .4) / .05, 1);
-  --_q2: clamp(0, (var(--_m) - .45) / .05, 1);
+  --_q1: clamp(0, (var(--_m) - .45) / .05, 1);
+  --_q2: clamp(0, (var(--_m) - .5) / .05, 1);
   --_hc: var(--_q1);
-  --_go1: clamp(0, var(--_m) / .2, 1);
-  --_gi1: clamp(0, (var(--_m) - .8) / .2, 1);
-  --_gis: min(1, var(--_gi1) * 1000);
+  --_o: clamp(0, var(--_m) / .3, 1);
+  --_i: clamp(0, (var(--_m) - .8) / .2, 1);
+  --_go1: calc(var(--_o) * var(--_o) * (3 - 2 * var(--_o)));
+  --_gi1: calc(var(--_i) * var(--_i) * (3 - 2 * var(--_i)));
+  --_gis: min(1, max(0, var(--_m) - .45) * 1000);
   --_gl: max(1 - var(--_mv), 1 - var(--_go1) + var(--_gi1));
-  --_gn: calc(var(--_mv) * var(--_s) * 8px * (var(--_go1) * (1 - var(--_gis)) - (1 - var(--_gi1)) * var(--_gis)));
+  --_gn: calc(var(--_mv) * var(--_s) * 6px * var(--_go1) * (1 - var(--_gis)));
+  --_gs: calc(1 - var(--_mv) * .15 * var(--_gis) * (1 - var(--_gi1)));
   transition:
     background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     transform var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
-    --f5-melt var(--f5-dur-melt, 480ms) linear;
+    --f5-melt var(--f5-dur-melt, 340ms) linear;
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover {
@@ -3656,23 +3661,24 @@ a.f5-widget {
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon {
   position: relative;
-  inset-inline-start: calc(var(--_gi) * (100% + var(--pad-label) - var(--h)));
+  inset-inline-start: calc(var(--_gi) * (100% + var(--pad-label) - var(--h) - var(--_k)));
   background: color-mix(in oklab, color-mix(in oklab, var(--circle), var(--_melt-circle, var(--fill)) calc(var(--_p1) * 100%)), transparent calc(var(--_q2) * 100%));
   color: color-mix(in oklab, var(--circle-ink) calc(var(--_gl) * 100%), transparent);
   transition: none;
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon > * {
   translate: var(--_gn) 0;
+  scale: var(--_gs);
 }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon {
-  inset-inline-start: calc(var(--_gi) * -1 * (100% + var(--pad-label) - var(--h)));
+  inset-inline-start: calc(var(--_gi) * -1 * (100% + var(--pad-label) - var(--h) - var(--_k)));
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__label {
   position: relative;
-  inset-inline-start: calc(var(--_go) * (var(--pad-label) - var(--h) - var(--_gap)));
+  inset-inline-start: calc(var(--_go) * (var(--pad-label) - var(--_g2) - var(--h) * .46 - var(--h) - var(--_gap)) / 2);
 }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__label {
-  inset-inline-start: calc(var(--_go) * (var(--h) + var(--_gap) - var(--pad-label)));
+  inset-inline-start: calc(var(--_go) * (var(--h) + var(--_gap) + var(--h) * .46 + var(--_g2) - var(--pad-label)) / 2);
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover > .f5-btn__icon .f5-icon {
@@ -3684,7 +3690,7 @@ a.f5-widget {
 }
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) {
   --_melt-circle: transparent;
-  --_hc: var(--_p1);
+  --_hc: min(1, var(--_p1) * 1.6);
 }
 @supports (width: calc(1px * sqrt(4))) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before,
@@ -3695,12 +3701,12 @@ a.f5-widget {
     --_fxx: calc(.5 + sqrt(max(0, (var(--_rr) + var(--_ff)) * (var(--_rr) + var(--_ff)) - (.5 - var(--_ff)) * (.5 - var(--_ff)))));
     --_tyy: calc(.5 - var(--_rr) * (.5 - var(--_ff)) / (var(--_rr) + var(--_ff)));
     --_sd: calc((1 - var(--_s)) / 2);
-    --_hx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_r) + var(--_gi) * (100% - var(--_h))));
+    --_hx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_r) + var(--_gi) * (100% - var(--_h) - var(--_k, 0px))));
     --_hr: calc((var(--_rr) * var(--_h) - var(--_p1) * 1px) * (1 - var(--_hc)) - var(--_hc) * 1px);
     --_zw: calc(var(--_fxx) * var(--_h));
     --_zh: calc(var(--_tyy) * var(--_h) + 2px);
     --_fr: calc(var(--_ff) * var(--_h));
-    --_zx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_gi) * 100% + var(--_gi) * (var(--_fxx) - 1) * var(--_h)));
+    --_zx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_gi) * 100% + var(--_gi) * ((var(--_fxx) - 1) * var(--_h) - var(--_k, 0px))));
     --_cx: calc((1 - var(--_sd)) * var(--_zw));
     -webkit-mask: none;
     mask:

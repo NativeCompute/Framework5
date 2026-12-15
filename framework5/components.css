@@ -1482,11 +1482,11 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 /* --------------------------------------------------------------------------
    Toast entrance (Andrew, Dec 15): the icon circle scales in first, then the
    pill grows sideways out of it, from the centre out, then the text fades in.
-     --f5-toast-pop   0 -> 1  icon circle scale (ease-out)        0 - 220ms
-     --f5-toast-open  0 -> 1  pill width, from the centre         150 - 490ms
-                              (ease-in-out)
-     --f5-toast-show  0 -> 1  title, text and buttons (ease-out)  430 - 640ms
-   One registered number, --f5-toast-t, runs 0 -> 1 linearly over 640ms
+     --f5-toast-pop   0 -> 1  icon circle scale               0 - 160ms
+     --f5-toast-open  0 -> 1  pill width, from the centre   110 - 350ms
+     --f5-toast-show  0 -> 1  title, text and buttons       310 - 460ms
+   all ease-in-out (smoothstep). One registered number, --f5-toast-t, runs
+   0 -> 1 linearly over 460ms
    (fill: backwards) and the three are worked out from it, so a single
    animation starts and ends (none ends half-way through the others). It
    rests at 1, so once it ends nothing stays applied: no kept opacity or
@@ -1513,10 +1513,10 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   --_a: clamp(0, var(--f5-toast-t) / .344, 1);
   --_b: clamp(0, (var(--f5-toast-t) - .234) / .532, 1);
   --_c: clamp(0, (var(--f5-toast-t) - .672) / .328, 1);
-  --f5-toast-pop: calc(1 - (1 - var(--_a)) * (1 - var(--_a)) * (1 - var(--_a)));
+  --f5-toast-pop: calc(var(--_a) * var(--_a) * (3 - 2 * var(--_a)));
   --f5-toast-open: calc(var(--_b) * var(--_b) * (3 - 2 * var(--_b)));
-  --f5-toast-show: calc(1 - (1 - var(--_c)) * (1 - var(--_c)) * (1 - var(--_c)));
-  animation: f5-toast-enter var(--f5-dur-toast, 640ms) linear backwards;
+  --f5-toast-show: calc(var(--_c) * var(--_c) * (3 - 2 * var(--_c)));
+  animation: f5-toast-enter var(--f5-dur-toast, 460ms) linear backwards;
 }
 .f5-toast:has(> .f5-toast__icon)::before,
 .f5-toast:has(> .f5-toast__icon)::after { inset: 0 var(--_tin); }
@@ -1989,36 +1989,47 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon), .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):dir(rtl) { --_s: -1; }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon):dir(rtl) { --_s: 1; }
-/* --f5-melt runs linearly in time; each part eases on its own:
-     0    - 0.4   ring closes, colours merge (ease-out)
-     0    - 1     label slides (ease-out)
-     0    - 0.2   glyph fades out, drifting 8px onward
-     0.4  - 0.45  the notch closes under the circle (it is the pill's colour now)
-     0.45 - 0.5   the circle's disk fades away: one plain pill is left
-     0.4  - 1     circle (now just the glyph) travels (ease-in-out)
-     0.8  - 1     glyph fades back in, drifting the last 8px into place
+/* --f5-melt runs linearly in time; each part eases in and out on its own
+   (smoothstep, x*x*(3-2x)):
+     0    - 0.45  ring closes, colours merge
+     0    - 1     label slides
+     0    - 0.3   glyph fades out, drifting 6px onward
+     0.45 - 0.5   the notch closes under the circle (it is the pill's colour now)
+     0.5  - 0.55  the circle's disk fades away: one plain pill is left
+     0.45 - 0.8   circle (now just the glyph) travels
+     0.8  - 1     glyph fades back in where it landed, growing from 85%
+   Where it all ends: label and glyph as one group, --_g2 apart, centred in
+   the pill. With L = label width, G = glyph width (.46h) and the rest
+   layout [circle h][gap][label][pad], the label moves by
+   (pad - g2 - G - h - gap) / 2 and the circle by W - h - (gap + pad - g2) / 2,
+   neither of which depends on the label's width.
    Leaving runs the same timeline backwards. */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) {
   --_m: var(--f5-melt);
   --_mv: var(--f5-melt-move, 1);
-  --_x1: clamp(0, var(--_m) / .4, 1);
-  --_p1: calc(1 - (1 - var(--_x1)) * (1 - var(--_x1)) * (1 - var(--_x1)));
-  --_go: calc(var(--_mv) * (1 - (1 - var(--_m)) * (1 - var(--_m)) * (1 - var(--_m))));
-  --_x2: clamp(0, (var(--_m) - .4) / .6, 1);
+  --_g2: 8px;
+  --_k: calc((var(--_gap) + var(--pad-label) - var(--_g2)) / 2);   /* the circle stops this short of the far end */
+  --_x1: clamp(0, var(--_m) / .45, 1);
+  --_p1: calc(var(--_x1) * var(--_x1) * (3 - 2 * var(--_x1)));
+  --_go: calc(var(--_mv) * var(--_m) * var(--_m) * (3 - 2 * var(--_m)));
+  --_x2: clamp(0, (var(--_m) - .45) / .35, 1);
   --_gi: calc(var(--_mv) * var(--_x2) * var(--_x2) * (3 - 2 * var(--_x2)));
-  --_q1: clamp(0, (var(--_m) - .4) / .05, 1);
-  --_q2: clamp(0, (var(--_m) - .45) / .05, 1);
+  --_q1: clamp(0, (var(--_m) - .45) / .05, 1);
+  --_q2: clamp(0, (var(--_m) - .5) / .05, 1);
   --_hc: var(--_q1);
-  --_go1: clamp(0, var(--_m) / .2, 1);                 /* glyph out */
-  --_gi1: clamp(0, (var(--_m) - .8) / .2, 1);          /* glyph in */
-  --_gis: min(1, var(--_gi1) * 1000);                  /* 0 until it starts coming in */
+  --_o: clamp(0, var(--_m) / .3, 1);                   /* glyph out */
+  --_i: clamp(0, (var(--_m) - .8) / .2, 1);            /* glyph in */
+  --_go1: calc(var(--_o) * var(--_o) * (3 - 2 * var(--_o)));
+  --_gi1: calc(var(--_i) * var(--_i) * (3 - 2 * var(--_i)));
+  --_gis: min(1, max(0, var(--_m) - .45) * 1000);     /* 0 until the circle sets off */
   --_gl: max(1 - var(--_mv), 1 - var(--_go1) + var(--_gi1));
-  --_gn: calc(var(--_mv) * var(--_s) * 8px * (var(--_go1) * (1 - var(--_gis)) - (1 - var(--_gi1)) * var(--_gis)));
+  --_gn: calc(var(--_mv) * var(--_s) * 6px * var(--_go1) * (1 - var(--_gis)));   /* drift while fading out, none once it travels */
+  --_gs: calc(1 - var(--_mv) * .15 * var(--_gis) * (1 - var(--_gi1)));           /* lands at 85% and grows to full size */
   transition:
     background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     transform var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
-    --f5-melt var(--f5-dur-melt, 480ms) linear;
+    --f5-melt var(--f5-dur-melt, 340ms) linear;
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover { --f5-melt: 1; }
@@ -2037,21 +2048,21 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
    pill's colour, so only the glyph is seen to move */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon {
   position: relative;
-  inset-inline-start: calc(var(--_gi) * (100% + var(--pad-label) - var(--h)));
+  inset-inline-start: calc(var(--_gi) * (100% + var(--pad-label) - var(--h) - var(--_k)));
   background: color-mix(in oklab, color-mix(in oklab, var(--circle), var(--_melt-circle, var(--fill)) calc(var(--_p1) * 100%)), transparent calc(var(--_q2) * 100%));
   color: color-mix(in oklab, var(--circle-ink) calc(var(--_gl) * 100%), transparent);
   transition: none;
 }
-.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon > * { translate: var(--_gn) 0; }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon > * { translate: var(--_gn) 0; scale: var(--_gs); }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__icon {
-  inset-inline-start: calc(var(--_gi) * -1 * (100% + var(--pad-label) - var(--h)));
+  inset-inline-start: calc(var(--_gi) * -1 * (100% + var(--pad-label) - var(--h) - var(--_k)));
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__label {
   position: relative;
-  inset-inline-start: calc(var(--_go) * (var(--pad-label) - var(--h) - var(--_gap)));
+  inset-inline-start: calc(var(--_go) * (var(--pad-label) - var(--_g2) - var(--h) * .46 - var(--h) - var(--_gap)) / 2);
 }
 .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) > .f5-btn__label {
-  inset-inline-start: calc(var(--_go) * (var(--h) + var(--_gap) - var(--pad-label)));
+  inset-inline-start: calc(var(--_go) * (var(--h) + var(--_gap) + var(--h) * .46 + var(--_g2) - var(--pad-label)) / 2);
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover > .f5-btn__icon .f5-icon { transform: none; }
@@ -2062,7 +2073,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 /* ghost: the pill is a see-through 5% white layer, and two see-through
    layers can't overlap without a brighter seam. So the circle fades out
    while the pill's notch closes under it, together. */
-.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) { --_melt-circle: transparent; --_hc: var(--_p1); }
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) { --_melt-circle: transparent; --_hc: min(1, var(--_p1) * 1.6); }
 
 /* The carved body, drawn from the live melt values. At --f5-melt 0 these
    are the carve tokens (same numbers as tools/build-carve.py), so the rest
@@ -2072,7 +2083,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
      fx = .5 + sqrt((rn + f)^2 - (.5 - f)^2)  (fillet centre, x)
      ty = .5 - rn (.5 - f) / (rn + f)         (where fillet meets notch, y)
    The notch, and the fillet tiles with it, travel with the circle
-   (t = gi x (W - h)). Once merged the notch sits 1px inside the circle, so
+   (t = gi x (W - h - k)). Once merged the notch sits 1px inside the circle, so
    the two never leave a seam, and then closes while the circle covers it. The shape is always drawn for an
    icon on the left, then placed on the icon's side by --_sd (the
    positions are linear in it, so no transform and no pixel shift). */
@@ -2085,12 +2096,12 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     --_fxx: calc(.5 + sqrt(max(0, (var(--_rr) + var(--_ff)) * (var(--_rr) + var(--_ff)) - (.5 - var(--_ff)) * (.5 - var(--_ff)))));
     --_tyy: calc(.5 - var(--_rr) * (.5 - var(--_ff)) / (var(--_rr) + var(--_ff)));
     --_sd: calc((1 - var(--_s)) / 2);   /* the side the icon is on: 0 left, 1 right */
-    --_hx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_r) + var(--_gi) * (100% - var(--_h))));
+    --_hx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_r) + var(--_gi) * (100% - var(--_h) - var(--_k, 0px))));
     --_hr: calc((var(--_rr) * var(--_h) - var(--_p1) * 1px) * (1 - var(--_hc)) - var(--_hc) * 1px);   /* -1px when closed: no anti-aliased dot left */
     --_zw: calc(var(--_fxx) * var(--_h));
     --_zh: calc(var(--_tyy) * var(--_h) + 2px);
     --_fr: calc(var(--_ff) * var(--_h));
-    --_zx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_gi) * 100% + var(--_gi) * (var(--_fxx) - 1) * var(--_h)));
+    --_zx: calc(var(--_sd) * 100% + (1 - 2 * var(--_sd)) * (var(--_gi) * 100% + var(--_gi) * ((var(--_fxx) - 1) * var(--_h) - var(--_k, 0px))));
     --_cx: calc((1 - var(--_sd)) * var(--_zw));
     -webkit-mask: none;
     mask:

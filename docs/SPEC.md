@@ -199,10 +199,12 @@ the glass blur.
 Hover (Andrew, Dec 15, replaces the Dec 12 sweep): a carved button melts.
 The ring closes (notch radius and tip fillets shrink with the gap, the tips
 run round the circle) while circle and pill take `--fill`; the label slides
-toward the icon's side; the icon travels to the far end, fading out fast as
-it leaves (drifting 8px onward) and back in as it lands. Mirrored for
-`--icon-end` and RTL. One registered number `--f5-melt` (linear, 480ms)
-drives all of it; each part eases itself in calc(). The body mask is drawn
+toward the icon's side and the icon crosses over, so the two end as one
+group, 8px apart, centred in the pill (Andrew: not spaced out to the ends).
+The icon fades out fast as it leaves (drifting 6px onward) and back in once
+landed. Mirrored for `--icon-end` and RTL. One registered number
+`--f5-melt` (linear, 340ms) drives all of it; each part eases in and out
+(smoothstep) in calc(). The body mask is drawn
 from live values (sqrt() for the fillet centre) and placed by `--_sd`, so
 no transform; once merged the notch closes under the circle and the disk
 fades out, leaving one plain pill. Ghost fades its circle while the notch

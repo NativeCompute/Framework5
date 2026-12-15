@@ -54,17 +54,18 @@ A carved button (icon circle + pill) **melts** on hover:
 1. The empty ring closes. The pill's tips run round the circle and its notch
    shrinks onto it, while circle and pill both take the hover colour
    (`--fill`), so they become one plain pill.
-2. The label slides toward the side the icon was on, and the icon travels
-   to the far end. It fades out quickly as it sets off (drifting the way it
-   is going), so it never crosses the text, and fades back in as it arrives.
+2. The label and the icon end up as one group, 8px apart, centred in the
+   pill, with the icon on the other side of the label. The icon fades out
+   quickly as it sets off (drifting the way it is going), so it never
+   crosses the text, and fades back in once it has landed.
 
 With `--icon-end` it all runs mirrored, and in right-to-left text the sides
 swap. The width never changes: the hover layout is the rest layout
 mirrored. Moving the pointer away runs it backwards from wherever it is.
 
 - One registered number, `--f5-melt` (0 to 1, `@property`), drives it, with
-  a linear transition of `--f5-dur-melt` (480ms); each part eases on its
-  own (see "Button hover melt" in `components.css`).
+  a linear transition of `--f5-dur-melt` (340ms); each part eases in and
+  out on its own (see "Button hover melt" in `components.css`).
 - Only devices that hover get it (`@media (hover: hover)`): a tap on a phone
   doesn't leave a button half melted.
 - Reduced motion: the colours merge at once and nothing travels.
@@ -107,7 +108,7 @@ A button reads these properties, so variants are cheap:
 | `--p` | circle inset |
 | `--body` | pill colour |
 | `--fill` | hover colour of a carved pill (the melted pill); keep it opaque (the ghost variant fades the whole layer instead) |
-| `--f5-dur-melt` | length of the hover melt (default 480ms) |
+| `--f5-dur-melt` | length of the hover melt (default 340ms) |
 | `--circle` | circle colour |
 | `--ink` / `--circle-ink` | label / icon colour |
 | `--pad-label` | label padding |

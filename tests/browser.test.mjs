@@ -486,12 +486,13 @@ const meltState = (page, sel) => page.evaluate(sel => {
   const b = document.querySelector(sel), r = b.getBoundingClientRect();
   const i = b.querySelector('.f5-btn__icon').getBoundingClientRect();
   const l = b.querySelector('.f5-btn__label').getBoundingClientRect();
-  return { w: r.width, left: r.left, right: r.right, iconL: i.left, iconR: i.right, labelL: l.left, labelR: l.right,
+  const g = b.querySelector('.f5-btn__icon .f5-icon').getBoundingClientRect();
+  return { w: r.width, left: r.left, right: r.right, iconL: i.left, iconR: i.right, labelL: l.left, labelR: l.right, glyphL: g.left, glyphR: g.right,
     melt: parseFloat(getComputedStyle(b).getPropertyValue('--f5-melt')),
     line: parseFloat(getComputedStyle(b, '::after').opacity) };
 }, sel);
 
-test('button hover melt: circle and pill merge, label and icon swap sides, width unchanged, reverses on leave', async () => {
+test('button hover melt: circle and pill merge, label and icon end as one centred group, width unchanged, reverses on leave', async () => {
   const { page, problems } = await open('tests/fixtures/motion.html', { width: 1000, height: 700 });
   for (const [sel, iconTo] of [['#ltr .f5-btn:nth-child(2)', 'right'], ['#ltr .f5-btn--icon-end', 'left'],
                                ['#rtl .f5-btn:not(.f5-btn--icon-end)', 'left'], ['#rtl .f5-btn--icon-end', 'right']]) {
@@ -503,13 +504,12 @@ test('button hover melt: circle and pill merge, label and icon swap sides, width
     assert.equal(on.melt, 1, `${sel} melts on hover`);
     assert.ok(Math.abs(on.w - rest.w) < 0.5, `${sel} keeps its width`);
     assert.ok(on.line < 0.01, `${sel}: the carve's hairline is gone`);
-    if (iconTo === 'right') {
-      assert.ok(Math.abs(on.iconR - on.right) < 0.5, `${sel}: icon ends at the right end (${on.iconR} vs ${on.right})`);
-      assert.ok(on.labelL < rest.labelL - 10, `${sel}: label moved left`);
-    } else {
-      assert.ok(Math.abs(on.iconL - on.left) < 0.5, `${sel}: icon ends at the left end (${on.iconL} vs ${on.left})`);
-      assert.ok(on.labelR > rest.labelR + 10, `${sel}: label moved right`);
-    }
+    // label + glyph, 8px apart, centred in the pill (Andrew: one group, not spaced out)
+    const [a, z, gap] = iconTo === 'right' ? [on.labelL, on.glyphR, on.glyphL - on.labelR] : [on.glyphL, on.labelR, on.labelL - on.glyphR];
+    assert.ok(Math.abs((a + z) / 2 - (on.left + on.right) / 2) < 1, `${sel}: group centred (${a}..${z} in ${on.left}..${on.right})`);
+    assert.ok(Math.abs(gap - 8) < 1, `${sel}: label and icon 8px apart (${gap})`);
+    if (iconTo === 'right') assert.ok(on.labelL < rest.labelL - 10, `${sel}: label moved left`);
+    else assert.ok(on.labelR > rest.labelR + 10, `${sel}: label moved right`);
     await page.mouse.move(2, 2);
     await page.waitForTimeout(700);
     assert.deepEqual(await meltState(page, sel), rest, `${sel} returns to rest`);
