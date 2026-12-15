@@ -391,17 +391,21 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 .f5-btn__label { padding-block: 2px; }
 /* A label longer than the screen never pushes the button off it: the button
    stops at its container's width and the label wraps to a second line inside
-   the pill (two lines fit a 48px pill), then ends in "…" as a last resort. */
+   the pill (two lines fit a 48px pill); a third line is cut off as a last
+   resort. Plain block layout, not -webkit-box line-clamp: WebKit sized
+   buttons with a clamped label narrower than their one-line text, so the
+   label overflowed instead of fitting or wrapping. */
 .f5-btn { max-width: 100%; }
 .f5-btn__label {
+  display: block;
+  box-sizing: border-box;
   min-width: 0;
   white-space: normal;
   line-height: 1.15;
   text-wrap: balance;
+  overflow-wrap: break-word;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  max-block-size: calc(2.3em + 4px);
 }
 
 /* hover: circle brightens and the glyph grows in place (it stays centred in

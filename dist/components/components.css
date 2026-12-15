@@ -452,14 +452,15 @@ a.f5-widget {
   max-width: 100%;
 }
 .f5-btn__label {
+  display: block;
+  box-sizing: border-box;
   min-width: 0;
   white-space: normal;
   line-height: 1.15;
   text-wrap: balance;
+  overflow-wrap: break-word;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  max-block-size: calc(2.3em + 4px);
 }
 @media (hover: hover) {
   .f5-btn:hover {
