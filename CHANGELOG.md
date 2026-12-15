@@ -25,3 +25,15 @@ The first npm release.
   `!important`.
 - **Tests** run in WebKit and Firefox as well as Chromium (`F5_BROWSER`).
 - Version set to 0.1.0 (was 1.0.0, never published).
+- **Button hover melt** (replaces the hover sweep): on a carved button the
+  icon circle and the pill flow into one pill, the label slides toward the
+  icon's side, and the icon fades out and reappears on its other side, the
+  two centred together. Mirrored for `--icon-end` and right-to-left.
+  `--f5-sweep` is gone; the new registered number is `--f5-melt` and the
+  length `--f5-dur-melt` (400ms), its curve `--f5-ease-melt`.
+  Menu triggers (`aria-haspopup`) keep a plain hover.
+- **Toast entrance:** the icon circle scales in, the pill grows sideways
+  from the centre out, then the text fades in (`--f5-toast-t`,
+  `--f5-dur-toast`, 460ms). Replaces the fade-and-rise `f5-toast-in`.
+- **Right to left:** carved buttons, toasts, the announcement and the
+  navbar prompt now carve on the side the icon is actually on.

@@ -7,6 +7,7 @@
   justify-content: space-between;
   gap: var(--f5-space-3, 12px);
   padding-top: var(--f5-space-6, 32px);
+  padding-bottom: var(--f5-space-5, 24px);
 }
 .f5-corners > .f5-crumbs {
   margin-inline-start: auto;
@@ -30,6 +31,7 @@
   z-index: 0;
   display: inline-flex;
   align-items: center;
+  width: fit-content;
   max-width: 100%;
   height: var(--h);
   border-radius: 999px;
@@ -134,9 +136,11 @@
 .f5-crumbs__list > li:first-child > a {
   padding-inline-start: 14px;
 }
-.f5-crumbs__list a:hover {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-crumbs__list a:hover {
+    background: var(--f5-surface-3, #333338);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-crumbs__list a:focus-visible {
   outline: 2px solid var(--f5-text, #f4f4f5);
@@ -147,8 +151,22 @@
   font-weight: 700;
   padding-inline-end: 8px;
 }
-a.f5-crumbs__icon:hover {
-  background: color-mix(in oklab, var(--f5-surface-3, #333338) 86%, #fff);
+.f5-crumbs__list > li:last-child > [aria-current] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: auto;
+  max-height: calc(var(--h) - 2 * var(--p));
+  line-height: 1.1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: min(1em, 14px);
+}
+@media (hover: hover) {
+  a.f5-crumbs__icon:hover {
+    background: color-mix(in oklab, var(--f5-surface-3, #333338) 86%, #fff);
+  }
 }
 a.f5-crumbs__icon:active {
   transform: scale(.94);
@@ -229,9 +247,11 @@ a.f5-crumbs__icon:active {
   cursor: pointer;
   transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease), color var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
-.f5-pager__page:hover {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-pager__page:hover {
+    background: var(--f5-surface-3, #333338);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-pager__page:focus-visible {
   outline: 2px solid var(--f5-text, #f4f4f5);
@@ -243,25 +263,33 @@ a.f5-crumbs__icon:active {
   font-weight: 700;
   cursor: default;
 }
-.f5-pager__page[aria-current]:hover {
-  background: var(--f5-accent, #ff6b1a);
+@media (hover: hover) {
+  .f5-pager__page[aria-current]:hover {
+    background: var(--f5-accent, #ff6b1a);
+  }
 }
 .f5-pager__gap {
   color: var(--f5-text-3, #8a8a94);
   min-width: 24px;
   padding: 0;
 }
-a.f5-pager__step:hover,
-button.f5-pager__step:hover {
-  background: color-mix(in oklab, var(--f5-surface-3, #333338) 86%, #fff);
+@media (hover: hover) {
+  a.f5-pager__step:hover,
+  button.f5-pager__step:hover {
+    background: color-mix(in oklab, var(--f5-surface-3, #333338) 86%, #fff);
+  }
 }
-a.f5-pager__step[rel=prev]:hover .f5-icon,
-button.f5-pager__step[rel=prev]:hover .f5-icon {
-  transform: translateX(-2px);
+@media (hover: hover) {
+  a.f5-pager__step[rel=prev]:hover .f5-icon,
+  button.f5-pager__step[rel=prev]:hover .f5-icon {
+    transform: translateX(-2px);
+  }
 }
-a.f5-pager__step[rel=next]:hover .f5-icon,
-button.f5-pager__step[rel=next]:hover .f5-icon {
-  transform: translateX(2px);
+@media (hover: hover) {
+  a.f5-pager__step[rel=next]:hover .f5-icon,
+  button.f5-pager__step[rel=next]:hover .f5-icon {
+    transform: translateX(2px);
+  }
 }
 a.f5-pager__step:active,
 button.f5-pager__step:active {
@@ -395,8 +423,25 @@ button.f5-pager__step {
   .f5-pager * {
     transition: none !important;
   }
-  .f5-pager__step:hover .f5-icon {
-    transform: none !important;
+  @media (hover: hover) {
+    .f5-pager__step:hover .f5-icon {
+      transform: none !important;
+    }
+  }
+}
+@media (pointer: coarse) {
+  .f5-crumbs__list a,
+  .f5-pager__page {
+    position: relative;
+  }
+  .f5-crumbs__list a {
+    overflow: visible;
+  }
+  .f5-crumbs__list a::after,
+  .f5-pager__page::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--p)) 0;
   }
 }
 

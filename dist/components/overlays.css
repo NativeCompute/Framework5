@@ -166,6 +166,15 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   flex: 1 1 0;
   min-width: 0;
 }
+@media (max-width: 480px) {
+  :is(.f5-modal, .f5-drawer) :is(.f5-modal__foot, .f5-drawer__foot) {
+    flex-wrap: wrap;
+  }
+  :is(.f5-modal, .f5-drawer) :is(.f5-modal__foot, .f5-drawer__foot) > .f5-btn {
+    flex: 1 1 auto;
+    min-width: min-content;
+  }
+}
 .f5-modal--alert[open],
 .f5-modal--alert:popover-open {
   animation-name: f5-ov-alert-in;
@@ -354,7 +363,7 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   .f5-drawer--start,
   [dir=rtl] .f5-drawer {
     --f5-drawer-edge: 8px;
-    inset: auto var(--f5-drawer-edge) var(--f5-drawer-edge);
+    inset: auto var(--f5-drawer-edge) max(var(--f5-drawer-edge), env(safe-area-inset-bottom, 0px));
     width: auto;
     max-height: calc(100dvh - 48px);
     touch-action: none;
@@ -499,11 +508,16 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   cursor: pointer;
   transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
-.f5-popover__choice:hover {
-  background: var(--f5-surface-2, #26262a);
+@media (hover: hover) {
+  .f5-popover__choice:hover {
+    background: var(--f5-surface-2, #26262a);
+  }
 }
 :root {
   --f5-tip-nub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M0 0H24V1C19.2 1 16.9 2.4 15 5.3Q12 9.9 9 5.3C7.1 2.4 4.8 1 0 1Z'/%3E%3C/svg%3E");
+}
+[data-f5-tooltip] {
+  -webkit-touch-callout: none;
 }
 .f5-tooltip,
 .f5-tip {
@@ -642,9 +656,11 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
 .f5-accordion__head:has(> .f5-accordion__icon) {
   padding-inline-start: 8px;
 }
-.f5-accordion__item:not([open]) > .f5-accordion__head:hover,
-.f5-accordion__item.is-closing > .f5-accordion__head:hover {
-  background: var(--f5-surface-2, #26262a);
+@media (hover: hover) {
+  .f5-accordion__item:not([open]) > .f5-accordion__head:hover,
+  .f5-accordion__item.is-closing > .f5-accordion__head:hover {
+    background: var(--f5-surface-2, #26262a);
+  }
 }
 .f5-accordion__head:focus-visible {
   box-shadow: inset 0 0 0 2px var(--f5-ring, color-mix(in oklab, var(--f5-accent, #ff6b1a) 70%, #fff));
@@ -687,9 +703,11 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   --f5-icon-size: 24px;
   transition: transform var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
 }
-.f5-accordion__head:hover .f5-accordion__chevron {
-  background: var(--f5-surface-3, #333338);
-  color: var(--f5-text, #f4f4f5);
+@media (hover: hover) {
+  .f5-accordion__head:hover .f5-accordion__chevron {
+    background: var(--f5-surface-3, #333338);
+    color: var(--f5-text, #f4f4f5);
+  }
 }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron {
   background: var(--f5-surface-3, #333338);
@@ -740,8 +758,10 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   --f5-shape: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_r), arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw, vline to var(--_fx), arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
   clip-path: var(--f5-shape-after, var(--f5-shape));
 }
-.f5-accordion__item:has(> summary > .f5-accordion__icon):has(> summary:hover) {
-  --_body: var(--f5-surface-2, #26262a);
+@media (hover: hover) {
+  .f5-accordion__item:has(> summary > .f5-accordion__icon):has(> summary:hover) {
+    --_body: var(--f5-surface-2, #26262a);
+  }
 }
 .f5-accordion__item:has(> summary > .f5-accordion__icon)[open]:not(.is-closing) {
   --_body: var(--f5-surface-2, #26262a);
@@ -775,6 +795,16 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
   color: var(--f5-text-2, #a3a3ab);
   font-size: var(--f5-fs-sm, 16px);
   line-height: 1.55;
+}
+@media (max-width: 480px) {
+  .f5-accordion__head {
+    font-size: var(--f5-fs-sm, 16px);
+    gap: 10px;
+  }
+  .f5-accordion__body,
+  .f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body {
+    padding-inline: 16px 16px !important;
+  }
 }
 .f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body {
   padding-inline-start: calc(8px + var(--f5-acc-circle) + 14px);

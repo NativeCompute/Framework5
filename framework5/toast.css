@@ -14,6 +14,9 @@
 @keyframes f5-toast-spin { to { rotate: 360deg; } }
 @keyframes f5-toast-pulse { to { opacity: .45; } }
 
+/* Touch: toasts swipe sideways to dismiss (toast.js); vertical drags still scroll. */
+.f5-toast { touch-action: pan-y; }
+
 /* Leaving: not clickable while it fades. */
 .f5-toast.is-leaving { pointer-events: none; }
 

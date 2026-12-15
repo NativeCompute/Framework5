@@ -138,6 +138,14 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 .f5-modal--alert .f5-modal__body { text-align: start; }
 .f5-modal--alert .f5-modal__foot { flex-wrap: nowrap; }
 .f5-modal--alert .f5-modal__foot > .f5-btn { flex: 1 1 0; min-width: 0; }
+/* Phones: footer pills share the row and grow to fill it; when two real
+   labels ("Keep project", "Delete Kestrel") don't fit side by side they wrap
+   onto their own full-width rows instead of being cut off. The primary
+   action comes last in the markup, so it lands lowest, nearest the thumb. */
+@media (max-width: 480px) {
+  :is(.f5-modal, .f5-drawer) :is(.f5-modal__foot, .f5-drawer__foot) { flex-wrap: wrap; }
+  :is(.f5-modal, .f5-drawer) :is(.f5-modal__foot, .f5-drawer__foot) > .f5-btn { flex: 1 1 auto; min-width: min-content; }
+}
 .f5-modal--alert[open], .f5-modal--alert:popover-open { animation-name: f5-ov-alert-in; }
 @keyframes f5-ov-alert-in { from { opacity: 0; scale: .94; } }
 .f5-modal--alert.is-closing { animation-name: f5-ov-alert-out; }
@@ -235,7 +243,7 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 @media (max-width: 640px) {
   .f5-drawer, .f5-drawer--start, [dir="rtl"] .f5-drawer {
     --f5-drawer-edge: 8px;
-    inset: auto var(--f5-drawer-edge) var(--f5-drawer-edge);
+    inset: auto var(--f5-drawer-edge) max(var(--f5-drawer-edge), env(safe-area-inset-bottom, 0px));
     width: auto;
     max-height: calc(100dvh - 48px);
     touch-action: none;
@@ -316,7 +324,7 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
   cursor: pointer;
   transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
 }
-.f5-popover__choice:hover { background: var(--f5-surface-2, #26262a); }
+@media (hover: hover) { .f5-popover__choice:hover { background: var(--f5-surface-2, #26262a); } }
 
 /* ==========================================================================
    5. Tooltip — a light pill with a melted nub
@@ -334,6 +342,8 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 :root {
   --f5-tip-nub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M0 0H24V1C19.2 1 16.9 2.4 15 5.3Q12 9.9 9 5.3C7.1 2.4 4.8 1 0 1Z'/%3E%3C/svg%3E");
 }
+/* touch: a long press shows the tooltip (overlays.js), so no system callout */
+[data-f5-tooltip] { -webkit-touch-callout: none; }
 .f5-tooltip, .f5-tip {
   --f5-tip-h: 32px;
   display: inline-flex;
@@ -463,8 +473,8 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 .f5-accordion__head::-webkit-details-marker { display: none; }
 .f5-accordion__head::marker { content: ""; }
 .f5-accordion__head:has(> .f5-accordion__icon) { padding-inline-start: 8px; }
-.f5-accordion__item:not([open]) > .f5-accordion__head:hover,
-.f5-accordion__item.is-closing > .f5-accordion__head:hover { background: var(--f5-surface-2, #26262a); }
+@media (hover: hover) { .f5-accordion__item:not([open]) > .f5-accordion__head:hover,
+.f5-accordion__item.is-closing > .f5-accordion__head:hover { background: var(--f5-surface-2, #26262a); } }
 .f5-accordion__head:focus-visible { box-shadow: inset 0 0 0 2px var(--f5-ring, color-mix(in oklab, var(--f5-accent, #ff6b1a) 70%, #fff)); }
 .f5-accordion__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .f5-accordion__meta { font-family: var(--f5-font-ui, inherit); font-size: 13px; font-weight: 400; color: var(--f5-text-3, #8a8a94); }
@@ -483,7 +493,7 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
 .f5-accordion__icon .f5-icon { --f5-icon-size: 20px; --f5-icon-fill: 1; }
 .f5-accordion__chevron { background: transparent; color: var(--f5-text-2, #a3a3ab); }
 .f5-accordion__chevron .f5-icon { --f5-icon-size: 24px; transition: transform var(--f5-dur-slow, 320ms) var(--f5-ease, ease); }
-.f5-accordion__head:hover .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
+@media (hover: hover) { .f5-accordion__head:hover .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); } }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron { background: var(--f5-surface-3, #333338); color: var(--f5-text, #f4f4f5); }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__chevron .f5-icon { transform: rotate(180deg); }
 .f5-accordion__item[open]:not(.is-closing) > .f5-accordion__head .f5-accordion__icon { background: var(--f5-accent, #ff6b1a); color: var(--f5-on-accent, #111113); }
@@ -555,7 +565,7 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
     close);
   clip-path: var(--f5-shape-after, var(--f5-shape));
 }
-.f5-accordion__item:has(> summary > .f5-accordion__icon):has(> summary:hover) { --_body: var(--f5-surface-2, #26262a); }
+@media (hover: hover) { .f5-accordion__item:has(> summary > .f5-accordion__icon):has(> summary:hover) { --_body: var(--f5-surface-2, #26262a); } }
 .f5-accordion__item:has(> summary > .f5-accordion__icon)[open]:not(.is-closing) {
   --_body: var(--f5-surface-2, #26262a);
   --_line: color-mix(in oklab, #fff 7%, var(--f5-surface-1, #1a1a1d));
@@ -581,6 +591,13 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) { overflow: hidden; scrol
   color: var(--f5-text-2, #a3a3ab);
   font-size: var(--f5-fs-sm, 16px);
   line-height: 1.55;
+}
+/* Phones: the answer uses the item's full width (not just the column right
+   of the icon), and questions get a size that fits two or three per line. */
+@media (max-width: 480px) {
+  .f5-accordion__head { font-size: var(--f5-fs-sm, 16px); gap: 10px; }
+  .f5-accordion__body,
+  .f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body { padding-inline: 16px 16px !important; }
 }
 .f5-accordion__head:has(> .f5-accordion__icon) + .f5-accordion__body { padding-inline-start: calc(8px + var(--f5-acc-circle) + 14px); }   /* lines up with the title */
 .f5-accordion__body > :first-child { margin-top: 0; }
