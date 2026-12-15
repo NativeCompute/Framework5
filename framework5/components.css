@@ -1523,8 +1523,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   --_a: clamp(0, var(--f5-toast-t) / .344, 1);
   --_b: clamp(0, (var(--f5-toast-t) - .234) / .532, 1);
   --_c: clamp(0, (var(--f5-toast-t) - .672) / .328, 1);
-  --f5-toast-pop: calc(var(--_a) * var(--_a) * (3 - 2 * var(--_a)));
-  --f5-toast-open: calc(var(--_b) * var(--_b) * (3 - 2 * var(--_b)));
+  --f5-toast-pop: calc(16 * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) + .5 - 16 * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)));
+  --f5-toast-open: calc(16 * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) + .5 - 16 * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)));
   --f5-toast-show: calc(var(--_c) * var(--_c) * (3 - 2 * var(--_c)));
   animation: f5-toast-enter var(--f5-dur-toast, 460ms) linear backwards;
 }
@@ -2013,17 +2013,22 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
    layout [circle h][gap][label][pad], the label moves by
    (pad - g2 - G - h - gap) / 2 and the circle by W - h - (gap + pad - g2) / 2,
    neither of which depends on the label's width.
-   Leaving runs the same timeline backwards. */
+   Leaving runs the same timeline backwards.
+   Moves (merge, label slide, circle travel) use a quintic ease in-out:
+   16x^5 below the middle, mirrored above it, written without branches as
+   16a^5 + .5 - 16(1-b)^5 with a = min(x, .5), b = max(x, .5). It is very
+   fast through the middle and settles slowly at both ends (Andrew). Fades
+   keep the gentler smoothstep x^2(3 - 2x). */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) {
   --_m: var(--f5-melt);
   --_mv: var(--f5-melt-move, 1);
   --_g2: 8px;
   --_k: calc((var(--_gap) + var(--pad-label) - var(--_g2)) / 2);   /* the circle stops this short of the far end */
   --_x1: clamp(0, var(--_m) / .45, 1);
-  --_p1: calc(var(--_x1) * var(--_x1) * (3 - 2 * var(--_x1)));
-  --_go: calc(var(--_mv) * var(--_m) * var(--_m) * (3 - 2 * var(--_m)));
+  --_p1: calc(16 * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) + .5 - 16 * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)));
+  --_go: calc(var(--_mv) * calc(16 * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) + .5 - 16 * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5))));
   --_x2: clamp(0, (var(--_m) - .45) / .35, 1);
-  --_gi: calc(var(--_mv) * var(--_x2) * var(--_x2) * (3 - 2 * var(--_x2)));
+  --_gi: calc(var(--_mv) * calc(16 * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) + .5 - 16 * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5))));
   --_q1: clamp(0, (var(--_m) - .45) / .05, 1);
   --_q2: clamp(0, (var(--_m) - .5) / .05, 1);
   --_hc: var(--_q1);
