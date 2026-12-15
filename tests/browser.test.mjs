@@ -330,6 +330,9 @@ const CARVED = ['.f5-errorstate', '.f5-alert', '.f5-slider', '.f5-file', '.f5-qu
 for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.html', 'docs/overlays.html']) {
   test(`${path}: without CSS shape(), shape.js draws the same outlines`, async () => {
     const shots = async (page) => {
+      // pieces inside that have their own, older fallback (masks, not
+      // shape.js) are hidden, so only shape.js's outlines are compared
+      await page.addStyleTag({ content: `:is(${CARVED.join(',')}) :is(.f5-btn, .f5-announce, .f5-toast, .f5-pager, .f5-crumbs) { visibility: hidden !important; }` });
       const out = [];
       for (const s of CARVED) {
         const loc = page.locator(s);
