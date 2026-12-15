@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* framework5/content.css */
 :root {
   --f5-prose-fs: 19px;
@@ -705,22 +705,24 @@ sup:has(> .f5-fnref) {
 }
 .f5-quote::before {
   background: var(--body);
-  clip-path: shape(from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close);
+  --f5-shape: shape(from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
 }
 .f5-quote::after {
   background: var(--line);
-  clip-path: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_r), arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw, vline to var(--_fx), arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
+  --f5-shape: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_r), arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw, vline to var(--_fx), arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 @supports not (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
-  .f5-quote {
+  html:not([data-f5-shape-polyfill]) .f5-quote {
     padding: 8px 28px 24px 8px;
   }
-  .f5-quote::before {
+  html:not([data-f5-shape-polyfill]) .f5-quote::before {
     clip-path: none;
     border-radius: var(--_r);
     box-shadow: inset 0 0 0 1px var(--line);
   }
-  .f5-quote::after {
+  html:not([data-f5-shape-polyfill]) .f5-quote::after {
     display: none;
   }
 }
@@ -863,7 +865,8 @@ sup:has(> .f5-fnref) {
     -webkit-mask: none;
     mask: none;
     border-radius: 0;
-    clip-path: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_fx), arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_fx), arc to var(--_txi) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
+    --f5-shape: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_fx), arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_fx), arc to var(--_txi) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
+    clip-path: var(--f5-shape-after, var(--f5-shape));
   }
 }
 .f5-cite__avatar {

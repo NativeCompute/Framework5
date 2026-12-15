@@ -1792,7 +1792,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     background: var(--line);
     box-shadow: none;
     -webkit-mask: none; mask: none;
-    clip-path: shape(evenodd from var(--_fx) 0,
+    --f5-shape: shape(evenodd from var(--_fx) 0,
       hline to calc(100% - var(--_r)),
       arc to 100% var(--_r) of var(--_r) cw,
       arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
@@ -1810,10 +1810,11 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
       arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
       arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
       close);
+    clip-path: var(--f5-shape-after, var(--f5-shape));
   }
   /* icon at the end: the same outline mirrored */
   .f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::after {
-    clip-path: shape(evenodd from calc(100% - var(--_fx)) 0,
+    --f5-shape: shape(evenodd from calc(100% - var(--_fx)) 0,
       hline to var(--_r),
       arc to 0 var(--_r) of var(--_r) ccw,
       arc to var(--_r) 100% of var(--_r) ccw,
@@ -1831,6 +1832,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
       arc to calc(100% - var(--_txi)) var(--_tyi) of calc(var(--_rn) + var(--_w)) cw,
       arc to calc(100% - var(--_fx)) var(--_w) of calc(var(--_f) - var(--_w)) ccw,
       close);
+    clip-path: var(--f5-shape-after, var(--f5-shape));
   }
 }
 
@@ -1917,7 +1919,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 /* the melted backing */
 .f5-loader::before {
   background: var(--f5-surface-2, #26262a);
-  clip-path: shape(from calc(50% - 53.335 * var(--u)) calc(99.376 * var(--u)),
+  --f5-shape: shape(from calc(50% - 53.335 * var(--u)) calc(99.376 * var(--u)),
     arc to calc(50% + 53.335 * var(--u)) calc(99.376 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 55.966 * var(--u)) calc(115.479 * var(--u)) of calc(12.000 * var(--u)) ccw,
     arc to calc(50% + 40.000 * var(--u)) calc(162.000 * var(--u)) of calc(26.000 * var(--u)) cw,
@@ -1925,12 +1927,13 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 55.966 * var(--u)) calc(115.479 * var(--u)) of calc(26.000 * var(--u)) cw,
     arc to calc(50% - 53.335 * var(--u)) calc(99.376 * var(--u)) of calc(12.000 * var(--u)) ccw,
     close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
 }
 /* its 1px hairline: the outline minus the same outline 1px further in */
 .f5-loader::after {
   z-index: -1;
   background: var(--line);
-  clip-path: shape(evenodd from calc(50% - 53.335 * var(--u)) calc(99.376 * var(--u)),
+  --f5-shape: shape(evenodd from calc(50% - 53.335 * var(--u)) calc(99.376 * var(--u)),
     arc to calc(50% + 53.335 * var(--u)) calc(99.376 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 55.966 * var(--u)) calc(115.479 * var(--u)) of calc(12.000 * var(--u)) ccw,
     arc to calc(50% + 40.000 * var(--u)) calc(162.000 * var(--u)) of calc(26.000 * var(--u)) cw,
@@ -1946,6 +1949,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 55.352 * var(--u)) calc(116.269 * var(--u)) of calc(25.000 * var(--u)) cw,
     arc to calc(50% - 52.501 * var(--u)) calc(98.823 * var(--u)) of calc(13.000 * var(--u)) ccw,
     close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 
 /* spinner: 112 across, 8 inside the 128 circle (concentric), opaque track and
@@ -2041,7 +2045,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 :is(.f5-errorstate--critical, .f5-errorstate--empty) { --y0: calc(122.000 * var(--u)); --min-w: calc(164.641 * var(--u)); }
 .f5-errorstate--warning.f5-errorstate--compact { --w: calc(140.000 * var(--u)); }
 :is(.f5-errorstate--critical, .f5-errorstate--empty).f5-errorstate--compact { --w: calc(132.000 * var(--u)); }
-.f5-errorstate--warning:not(.f5-errorstate--compact)::before { clip-path: shape(from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
+.f5-errorstate--warning:not(.f5-errorstate--compact)::before { --f5-shape: shape(from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
     arc to calc(50% + 20.785 * var(--u)) calc(12.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% + 61.199 * var(--u)) calc(82.000 * var(--u)),
     arc to calc(50% + 64.038 * var(--u)) calc(98.235 * var(--u)) of calc(24.000 * var(--u)) cw,
@@ -2058,8 +2062,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 64.038 * var(--u)) calc(98.235 * var(--u)) of calc(10.000 * var(--u)) ccw,
     arc to calc(50% - 61.199 * var(--u)) calc(82.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
-    close); }
-.f5-errorstate--warning:not(.f5-errorstate--compact)::after { clip-path: shape(evenodd from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
+    close); clip-path: var(--f5-shape-before, var(--f5-shape)); }
+.f5-errorstate--warning:not(.f5-errorstate--compact)::after { --f5-shape: shape(evenodd from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
     arc to calc(50% + 20.785 * var(--u)) calc(12.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% + 61.199 * var(--u)) calc(82.000 * var(--u)),
     arc to calc(50% + 64.038 * var(--u)) calc(98.235 * var(--u)) of calc(24.000 * var(--u)) cw,
@@ -2094,8 +2098,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 63.054 * var(--u)) calc(98.059 * var(--u)) of calc(11.000 * var(--u)) ccw,
     arc to calc(50% - 60.333 * var(--u)) calc(82.500 * var(--u)) of calc(23.000 * var(--u)) cw,
     line to calc(50% - 19.919 * var(--u)) calc(12.500 * var(--u)),
-    close); }
-.f5-errorstate--warning.f5-errorstate--compact::before { clip-path: shape(from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
+    close); clip-path: var(--f5-shape-after, var(--f5-shape)); }
+.f5-errorstate--warning.f5-errorstate--compact::before { --f5-shape: shape(from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
     arc to calc(50% + 20.785 * var(--u)) calc(12.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% + 61.199 * var(--u)) calc(82.000 * var(--u)),
     arc to calc(50% + 61.211 * var(--u)) calc(105.980 * var(--u)) of calc(24.000 * var(--u)) cw,
@@ -2110,8 +2114,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 61.211 * var(--u)) calc(105.980 * var(--u)) of calc(10.000 * var(--u)) ccw,
     arc to calc(50% - 61.199 * var(--u)) calc(82.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
-    close); }
-.f5-errorstate--warning.f5-errorstate--compact::after { clip-path: shape(evenodd from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
+    close); clip-path: var(--f5-shape-before, var(--f5-shape)); }
+.f5-errorstate--warning.f5-errorstate--compact::after { --f5-shape: shape(evenodd from calc(50% - 20.785 * var(--u)) calc(12.000 * var(--u)),
     arc to calc(50% + 20.785 * var(--u)) calc(12.000 * var(--u)) of calc(24.000 * var(--u)) cw,
     line to calc(50% + 61.199 * var(--u)) calc(82.000 * var(--u)),
     arc to calc(50% + 61.211 * var(--u)) calc(105.980 * var(--u)) of calc(24.000 * var(--u)) cw,
@@ -2142,8 +2146,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(50% - 60.344 * var(--u)) calc(105.481 * var(--u)) of calc(11.000 * var(--u)) ccw,
     arc to calc(50% - 60.333 * var(--u)) calc(82.500 * var(--u)) of calc(23.000 * var(--u)) cw,
     line to calc(50% - 19.919 * var(--u)) calc(12.500 * var(--u)),
-    close); }
-:is(.f5-errorstate--critical, .f5-errorstate--empty):not(.f5-errorstate--compact)::before { clip-path: shape(from calc(50% - 48.710 * var(--u)) calc(105.514 * var(--u)),
+    close); clip-path: var(--f5-shape-after, var(--f5-shape)); }
+:is(.f5-errorstate--critical, .f5-errorstate--empty):not(.f5-errorstate--compact)::before { --f5-shape: shape(from calc(50% - 48.710 * var(--u)) calc(105.514 * var(--u)),
     arc to calc(50% + 48.710 * var(--u)) calc(105.514 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 56.321 * var(--u)) calc(122.000 * var(--u)) of calc(10.000 * var(--u)) ccw,
     hline to calc(100% - 26 * var(--u)),
@@ -2156,8 +2160,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(26 * var(--u)) calc(122.000 * var(--u)) of calc(26.000 * var(--u)) cw,
     hline to calc(50% - 56.321 * var(--u)),
     arc to calc(50% - 48.710 * var(--u)) calc(105.514 * var(--u)) of calc(10.000 * var(--u)) ccw,
-    close); }
-:is(.f5-errorstate--critical, .f5-errorstate--empty):not(.f5-errorstate--compact)::after { clip-path: shape(evenodd from calc(50% - 48.710 * var(--u)) calc(105.514 * var(--u)),
+    close); clip-path: var(--f5-shape-before, var(--f5-shape)); }
+:is(.f5-errorstate--critical, .f5-errorstate--empty):not(.f5-errorstate--compact)::after { --f5-shape: shape(evenodd from calc(50% - 48.710 * var(--u)) calc(105.514 * var(--u)),
     arc to calc(50% + 48.710 * var(--u)) calc(105.514 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 56.321 * var(--u)) calc(122.000 * var(--u)) of calc(10.000 * var(--u)) ccw,
     hline to calc(100% - 26 * var(--u)),
@@ -2184,8 +2188,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     arc to calc(26 * var(--u)) calc(123.000 * var(--u)) of calc(25.000 * var(--u)) cw,
     hline to calc(50% - 56.321 * var(--u)),
     arc to calc(50% - 47.949 * var(--u)) calc(104.865 * var(--u)) of calc(11.000 * var(--u)) ccw,
-    close); }
-:is(.f5-errorstate--critical, .f5-errorstate--empty).f5-errorstate--compact::before { clip-path: shape(from calc(50% - 46.564 * var(--u)) calc(107.906 * var(--u)),
+    close); clip-path: var(--f5-shape-after, var(--f5-shape)); }
+:is(.f5-errorstate--critical, .f5-errorstate--empty).f5-errorstate--compact::before { --f5-shape: shape(from calc(50% - 46.564 * var(--u)) calc(107.906 * var(--u)),
     arc to calc(50% + 46.564 * var(--u)) calc(107.906 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 49.996 * var(--u)) calc(123.998 * var(--u)) of calc(10.000 * var(--u)) ccw,
     arc to calc(100% - 0px) calc(148.000 * var(--u)) of calc(26.000 * var(--u)) cw,
@@ -2196,8 +2200,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     vline to calc(148.000 * var(--u)),
     arc to calc(50% - 49.996 * var(--u)) calc(123.998 * var(--u)) of calc(26.000 * var(--u)) cw,
     arc to calc(50% - 46.564 * var(--u)) calc(107.906 * var(--u)) of calc(10.000 * var(--u)) ccw,
-    close); }
-:is(.f5-errorstate--critical, .f5-errorstate--empty).f5-errorstate--compact::after { clip-path: shape(evenodd from calc(50% - 46.564 * var(--u)) calc(107.906 * var(--u)),
+    close); clip-path: var(--f5-shape-before, var(--f5-shape)); }
+:is(.f5-errorstate--critical, .f5-errorstate--empty).f5-errorstate--compact::after { --f5-shape: shape(evenodd from calc(50% - 46.564 * var(--u)) calc(107.906 * var(--u)),
     arc to calc(50% + 46.564 * var(--u)) calc(107.906 * var(--u)) of calc(64.000 * var(--u)) cw large,
     arc to calc(50% + 49.996 * var(--u)) calc(123.998 * var(--u)) of calc(10.000 * var(--u)) ccw,
     arc to calc(100% - 0px) calc(148.000 * var(--u)) of calc(26.000 * var(--u)) cw,
@@ -2220,13 +2224,13 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     vline to calc(148.000 * var(--u)),
     arc to calc(50% - 49.611 * var(--u)) calc(124.921 * var(--u)) of calc(25.000 * var(--u)) cw,
     arc to calc(50% - 45.837 * var(--u)) calc(107.220 * var(--u)) of calc(11.000 * var(--u)) ccw,
-    close); }
+    close); clip-path: var(--f5-shape-after, var(--f5-shape)); }
 .f5-errorstate--warning .f5-errorstate__icon {
   top: calc(8.000 * var(--u));
   width: calc(136.255 * var(--u));
   height: calc(102.000 * var(--u));
   padding-top: calc(30.600 * var(--u));
-  clip-path: shape(from calc(50% + 13.856 * var(--u)) calc(8.000 * var(--u)),
+  --f5-shape: shape(from calc(50% + 13.856 * var(--u)) calc(8.000 * var(--u)),
     line to calc(50% + 54.271 * var(--u)) calc(78.000 * var(--u)),
     arc to calc(50% + 40.415 * var(--u)) calc(102.000 * var(--u)) of calc(16.000 * var(--u)) cw,
     hline to calc(50% - 40.415 * var(--u)),
@@ -2234,6 +2238,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     line to calc(50% - 13.856 * var(--u)) calc(8.000 * var(--u)),
     arc to calc(50% + 13.856 * var(--u)) calc(8.000 * var(--u)) of calc(16.000 * var(--u)) cw,
     close);
+  clip-path: var(--f5-shape);
 }
 :is(.f5-errorstate--critical, .f5-errorstate--empty) .f5-errorstate__icon {
   top: calc(8.000 * var(--u));
@@ -2244,3 +2249,19 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
           mask: var(--f5-round-mask);
 }
 /* END build-errors */
+
+/* No clip-path: shape() and no shape.js (it sets data-f5-shape-polyfill and
+   draws the exact outlines): plain silhouettes without hairlines or fillets.
+   The loader and the critical/empty states keep their round backing as a
+   circle over the pill; the warning emblem becomes a sharp triangle. */
+@supports not (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
+  html:not([data-f5-shape-polyfill]) .f5-loader::before { inset: calc(110 * var(--u)) 0 0; border-radius: calc(26 * var(--u)); }
+  html:not([data-f5-shape-polyfill]) .f5-loader::after,
+  html:not([data-f5-shape-polyfill]) :is(.f5-errorstate--critical, .f5-errorstate--empty)::after {
+    inset: 0 auto auto 50%; width: calc(128 * var(--u)); height: calc(128 * var(--u));
+    translate: -50% 0; border-radius: 50%; background: var(--f5-surface-2, #26262a);
+  }
+  html:not([data-f5-shape-polyfill]) .f5-errorstate::before { inset: var(--y0) 0 0; border-radius: calc(26 * var(--u)); }
+  html:not([data-f5-shape-polyfill]) .f5-errorstate--warning::after { display: none; }
+  html:not([data-f5-shape-polyfill]) .f5-errorstate--warning .f5-errorstate__icon { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+}

@@ -40,6 +40,11 @@ def main():
         slug = family.lower().replace(' ', '-')
         name = f'{slug}-{subset}.woff2' if subset and subset != 'fallback' else f'{slug}.woff2'
         (OUT / name).write_bytes(get(url))
+        if family == 'Material Symbols Rounded':
+            # icons are ligatures: with "swap" a slow phone shows the names
+            # ("arrow_forward") as words until the font arrives. "block" keeps
+            # them invisible for up to 3 s instead.
+            block = block.replace('font-display: swap', 'font-display: block')
         out.append(block.replace(url, name) + '\n')
         print(f'{name:40} {(OUT / name).stat().st_size // 1024:6} KB')
     if 'Material Symbols Rounded' in css:

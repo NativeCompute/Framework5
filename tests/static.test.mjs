@@ -186,3 +186,23 @@ test('every class and token named in the guide exists in the framework', () => {
   }
   assert.deepEqual([...new Set(bad)], []);
 });
+
+test('every carved outline keeps its shape in --f5-shape for shape.js', () => {
+  const bad = [];
+  for (const f of readdirSync(join(ROOT, 'framework5')).filter(f => f.endsWith('.css'))) {
+    const css = read(`framework5/${f}`).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/clip-path:\s*shape\(/g)) {
+      if (!/@supports[^{]*$/.test(css.slice(css.lastIndexOf('\n', m.index), m.index))) bad.push(`${f}: bare clip-path: shape()`);
+    }
+    for (const m of css.matchAll(/--f5-shape:\s*shape\(/g)) {
+      const rest = css.slice(m.index, css.indexOf('}', m.index));
+      if (!/clip-path:\s*var\(--f5-shape(-before|-after)?\b/.test(rest)) bad.push(`${f}: --f5-shape without its clip-path`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('F5.version matches package.json', () => {
+  const v = JSON.parse(read('package.json')).version;
+  assert.match(read('framework5/events.js'), new RegExp(`version: '${v.replace(/\./g, '\\.')}'`));
+});

@@ -26,14 +26,14 @@ def path(Tc,Tk,R_,f_,rc_,bot):
      f"    arc to {X(-Tc[0])} {u(Tc[1])} of {u(f_)} ccw,\n"
      f"    close")
 outer=path(Tc,Tk,R,f,rc,y0+H); inner=path(Tci,Tki,R-1,f+1,rc-1,y0+H-1).replace('from','move to',1)
-before=f"clip-path: shape({outer});"
-after=f"clip-path: shape(evenodd {outer},\n    {inner});"
+before=f"--f5-shape: shape({outer});\n  clip-path: var(--f5-shape-before, var(--f5-shape));"
+after=f"--f5-shape: shape(evenodd {outer},\n    {inner});\n  clip-path: var(--f5-shape-after, var(--f5-shape));"
 import re
 p='framework5/components.css'; s=open(p).read()
 i=s.index('/* ==========================================================================\n   Loading overlay'); j=s.index('@keyframes f5-spin')
 b=s[i:j]
-b=re.sub(r"(\.f5-loader::before \{\n  background: [^\n]*\n  )clip-path: shape\(.*?close\);", lambda m:m.group(1)+before, b, flags=re.S)
-b=re.sub(r"(\.f5-loader::after \{\n  z-index: -1;\n  background: var\(--line\);\n  )clip-path: shape\(evenodd .*?close\);", lambda m:m.group(1)+after, b, flags=re.S)
+b=re.sub(r"(\.f5-loader::before \{\n  background: [^\n]*\n  )--f5-shape: shape\(.*?close\);\n  clip-path: var\([^;\n]*\);", lambda m:m.group(1)+before, b, flags=re.S)
+b=re.sub(r"(\.f5-loader::after \{\n  z-index: -1;\n  background: var\(--line\);\n  )--f5-shape: shape\(evenodd .*?close\);\n  clip-path: var\([^;\n]*\);", lambda m:m.group(1)+after, b, flags=re.S)
 b=b.replace("grid-template-rows: calc(122 * var(--u)) calc(52 * var(--u));","grid-template-rows: calc(110 * var(--u)) calc(52 * var(--u));\n  width: calc(132 * var(--u));")
 b=re.sub(r"  min-width: calc\(166 \* var\(--u\)\);[^\n]*\n","",b)
 b=b.replace("""  grid-row: 1;

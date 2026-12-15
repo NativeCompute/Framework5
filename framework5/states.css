@@ -178,7 +178,7 @@
 .f5-alert::before, .f5-alert::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 .f5-alert::before {
   background: var(--body);
-  clip-path: shape(from var(--_fx) 0,
+  --f5-shape: shape(from var(--_fx) 0,
     hline to calc(100% - var(--_r)),
     arc to 100% var(--_r) of var(--_r) cw,
     vline to calc(100% - var(--_r)),
@@ -190,11 +190,12 @@
     arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
     arc to var(--_fx) 0 of var(--_f) cw,
     close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
 }
 /* 1px hairline: the outline minus the same outline 1px further in */
 .f5-alert::after {
   background: var(--line);
-  clip-path: shape(evenodd from var(--_fx) 0,
+  --f5-shape: shape(evenodd from var(--_fx) 0,
     hline to calc(100% - var(--_r)),
     arc to 100% var(--_r) of var(--_r) cw,
     vline to calc(100% - var(--_r)),
@@ -218,6 +219,7 @@
     arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
     arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
     close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 .f5-alert__icon {
   display: grid;
@@ -390,4 +392,11 @@
 @media (prefers-reduced-motion: reduce) {
   .f5-spinner, .f5-btn[aria-busy="true"] > .f5-btn__icon::before { animation-duration: 2.4s; }
   .f5-skeleton { animation: none; background: var(--sk); }
+}
+
+/* No clip-path: shape() and no shape.js: a plain rounded box with its
+   hairline; the icon circle simply sits inside. */
+@supports not (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
+  html:not([data-f5-shape-polyfill]) .f5-alert::before { clip-path: none; border-radius: var(--_r); box-shadow: inset 0 0 0 1px var(--line); }
+  html:not([data-f5-shape-polyfill]) .f5-alert::after { display: none; }
 }

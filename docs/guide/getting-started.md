@@ -29,6 +29,7 @@ The package exports:
 | --- | --- |
 | `framework5/css` | `dist/framework5.css`: everything, one stylesheet |
 | `framework5/css/min` | `dist/framework5.min.css` |
+| `framework5/css/layered` | `dist/framework5.layered.css`: the same inside `@layer framework5` (`/min` too); see [below](#with-other-css) |
 | `framework5/js` | `dist/framework5.js`: every script, one file |
 | `framework5/js/min` | `dist/framework5.min.js` |
 | `framework5/core` | `dist/framework5.core.css`: fonts, tokens, base styles and the credit notice |
@@ -54,12 +55,41 @@ import 'framework5/js';    // side effects only: sets up window.F5 and every com
 The package is plain files, so any npm CDN serves it:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework5@1/dist/framework5.min.css">
-<script src="https://cdn.jsdelivr.net/npm/framework5@1/dist/framework5.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework5@0.1/dist/framework5.min.css">
+<script src="https://cdn.jsdelivr.net/npm/framework5@0.1/dist/framework5.min.js" defer></script>
 ```
 
 Self-host when you can: the point of the bundled fonts is that nothing loads
 from a third party.
+
+### With other CSS
+
+If the site has its own CSS or a utility framework such as Tailwind, use the
+layered build. Everything in it sits in `@layer framework5`, so any CSS that
+isn't in a layer, or is in a layer declared later, wins without `!important`:
+
+```js
+import 'framework5/css/layered';
+```
+
+With Tailwind v4, declare the order once so Tailwind's utilities can override
+Framework5 but its reset can't: `@layer theme, base, framework5, components, utilities;`
+
+### Smaller icon font
+
+The bundled icon font holds every Material Symbols icon (about 3 MB). For a
+site, build one with only the icons it uses:
+
+```sh
+npx framework5-icons src/ --out static/fonts     # scans your files for icon names
+npx framework5-icons --icons home,search --out static/fonts
+```
+
+It writes `material-symbols-rounded-subset.woff2` (around 100 KB for 130
+icons) and `framework5-icons.css`; link that stylesheet after Framework5's.
+The icons Framework5's own scripts use are always included. Run it again when
+you add icons. It asks Google Fonts for the subset at build time; the site
+serves the file itself.
 
 ### Only the components a page uses
 
@@ -79,6 +109,7 @@ import 'framework5/components/components.css';
 import 'framework5/components/table.css';
 
 import 'framework5/components/events.js';      // always first
+import 'framework5/components/shape.js';       // carved outlines in older browsers
 import 'framework5/components/framework5.js';
 import 'framework5/components/table.js';
 ```
@@ -169,6 +200,7 @@ first and the rest in this order:
 
 ```html
 <script src="framework5/events.js" defer></script>      <!-- window.F5: events, announce, breakpoints -->
+<script src="framework5/shape.js" defer></script>       <!-- carved outlines in browsers without CSS shape() -->
 <script src="framework5/framework5.js" defer></script>  <!-- tabs, dialogs, unsaved-changes guard, navbar states -->
 <script src="framework5/menu.js" defer></script>        <!-- popup menus (forms, overlays need it) -->
 <script src="framework5/forms.js" defer></script>       <!-- searchable select, date picker, slider, upload -->
@@ -188,6 +220,9 @@ Every component is styled by CSS alone, and pages stay usable without any
 script. JavaScript adds behaviour that CSS can't: the menu melt, keyboard
 handling, sorting, the unsaved-changes guard, charts, toasts from code. Each
 component page says which script it needs and what works without it.
+In browsers older than the [supported versions](browser-support.md), carved
+shapes need `shape.js` to look exactly right; without it they fall back to
+plain rounded shapes.
 
 ## Pick an accent
 

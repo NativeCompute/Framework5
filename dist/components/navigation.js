@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* Framework5 — pagination builder (optional; hand-written markup works too).
    <nav class="f5-pager" aria-label="Pagination" data-f5-pager
         data-page="3" data-pages="12" data-href="?page={n}"></nav>

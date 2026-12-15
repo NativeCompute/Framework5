@@ -321,7 +321,7 @@
 }
 .f5-slider::before {
   background: var(--f5-surface-2, #26262a);
-  clip-path: shape(from calc(var(--_start) + var(--_fx)) 0,
+  --f5-shape: shape(from calc(var(--_start) + var(--_fx)) 0,
     hline to calc(100% - var(--_r)),
     arc to 100% var(--_r) of var(--_r) cw,
     arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
@@ -330,10 +330,11 @@
     arc to calc(var(--_start) + var(--_tx)) var(--_ty) of var(--_rn) ccw,
     arc to calc(var(--_start) + var(--_fx)) 0 of var(--_f) cw,
     close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
 }
 .f5-slider::after {
   background: var(--f5-line, rgba(255,255,255,.07));
-  clip-path: shape(evenodd from calc(var(--_start) + var(--_fx)) 0,
+  --f5-shape: shape(evenodd from calc(var(--_start) + var(--_fx)) 0,
     hline to calc(100% - var(--_r)),
     arc to 100% var(--_r) of var(--_r) cw,
     arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
@@ -351,6 +352,7 @@
     arc to calc(var(--_start) + var(--_txi)) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
     arc to calc(var(--_start) + var(--_fx)) var(--_w) of calc(var(--_f) - var(--_w)) cw,
     close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 .f5-slider--sm { --h: 40px; }
 .f5-slider--lg { --h: 56px; }
@@ -361,7 +363,7 @@
   background: var(--f5-accent, #ff6b1a);
   opacity: var(--fill-o, 1);   /* hidden for the first few px, where there's no room for a carved body */
   pointer-events: none;
-  clip-path: shape(from calc(var(--_end) - var(--_fx)) 0,
+  --f5-shape: shape(from calc(var(--_end) - var(--_fx)) 0,
     hline to var(--_r),
     arc to 0 var(--_r) of var(--_r) ccw,
     arc to var(--_r) 100% of var(--_r) ccw,
@@ -370,6 +372,7 @@
     arc to calc(var(--_end) - var(--_tx)) var(--_ty) of var(--_rn) cw,
     arc to calc(var(--_end) - var(--_fx)) 0 of var(--_f) ccw,
     close);
+  clip-path: var(--f5-shape);
 }
 .f5-slider__thumb {
   position: absolute;
@@ -579,7 +582,7 @@
   inset: 0;
   pointer-events: none;
   background: var(--f5-line, rgba(255,255,255,.07));
-  clip-path: shape(evenodd from var(--_fx) 0,
+  --f5-shape: shape(evenodd from var(--_fx) 0,
     hline to calc(100% - var(--_r)),
     arc to 100% var(--_r) of var(--_r) cw,
     arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
@@ -597,6 +600,7 @@
     arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
     arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
     close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 @property --progress { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 .f5-file__icon {
@@ -666,4 +670,13 @@
   .f5-upload__zone.is-dragover .f5-upload__icon { transform: none; }
   .f5-slider:has(.f5-slider__input:active) .f5-slider__thumb { transform: none; }
   .f5-cal__title .f5-icon { transition: none; }
+}
+
+/* No clip-path: shape() and no shape.js: the slider's fill and remainder
+   meet under the thumb's centre (no carve); file rows lose their hairline. */
+@supports not (clip-path: shape(from 0 0, hline to 1px, arc to 0 0 of 1px cw, close)) {
+  html:not([data-f5-shape-polyfill]) .f5-slider::before { clip-path: inset(0 0 0 calc(var(--_start) + var(--_r)) round 0 var(--_r) var(--_r) 0); }
+  html:not([data-f5-shape-polyfill]) .f5-slider::after,
+  html:not([data-f5-shape-polyfill]) .f5-file::after { display: none; }
+  html:not([data-f5-shape-polyfill]) .f5-slider__fill { clip-path: inset(0 calc(100% - var(--_end) + var(--_r)) 0 0 round var(--_r) 0 0 var(--_r)); }
 }

@@ -1,4 +1,4 @@
-/*! Framework5 v1.0.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
+/*! Framework5 v0.1.0 | github.com/NativeCompute/Framework5 | fonts: OFL-1.1 / Apache-2.0 (see fonts/) */
 /* Framework5 — events.js: one event API for every component. Optional, like
    framework5.js; load it FIRST so the other scripts can use window.F5:
      <script src="framework5/events.js" defer></script>
@@ -187,7 +187,7 @@
     ? `(min-width: ${px(name) + 1}px)` : `(max-width: ${px(name)}px)`);
 
   const F5 = window.F5 = Object.assign(window.F5 || {}, {
-    version: '1.0.0', emit, on, off, once, announce, reducedMotion, ready,
+    version: '0.1.0', emit, on, off, once, announce, reducedMotion, ready,
     below, above, media,
   });
   Object.defineProperty(F5, 'breakpoints', { get: breakpoints, enumerable: true, configurable: true });
