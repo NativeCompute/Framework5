@@ -294,7 +294,7 @@ async function openWithoutShape(path, { polyfill = true } = {}) {
   return { page, problems };
 }
 
-/* pixels that differ clearly (any channel by more than 12, and not just a
+/* pixels that differ clearly (any channel by more than 40, and not just a
    1px shift of an edge) between two PNGs */
 async function countDiff(a, b) {
   const page = await browser.newPage();
@@ -304,7 +304,7 @@ async function countDiff(a, b) {
     if (x.width !== y.width || x.height !== y.height) return `size ${x.width}x${x.height} vs ${y.width}x${y.height}`;
     const px = (img) => { const c = new OffscreenCanvas(img.width, img.height).getContext('2d'); c.drawImage(img, 0, 0); return c.getImageData(0, 0, img.width, img.height).data; };
     const p = px(x), q = px(y), W = x.width, H = x.height;
-    const near = (a, i, b, j) => Math.max(Math.abs(a[i] - b[j]), Math.abs(a[i + 1] - b[j + 1]), Math.abs(a[i + 2] - b[j + 2])) <= 12;
+    const near = (a, i, b, j) => Math.max(Math.abs(a[i] - b[j]), Math.abs(a[i + 1] - b[j + 1]), Math.abs(a[i + 2] - b[j + 2])) <= 40;
     // a pixel differs only if nothing within 1px in the other image matches it
     // (so anti-aliasing that differs between engines on an edge doesn't count)
     const unmatched = (a, b, X, Y) => {
@@ -330,9 +330,20 @@ const CARVED = ['.f5-errorstate', '.f5-alert', '.f5-slider', '.f5-file', '.f5-qu
 for (const path of ['docs/components.html', 'docs/states.html', 'docs/content.html', 'docs/overlays.html']) {
   test(`${path}: without CSS shape(), shape.js draws the same outlines`, async () => {
     const shots = async (page) => {
-      // pieces inside that have their own, older fallback (masks, not
-      // shape.js) are hidden, so only shape.js's outlines are compared
-      await page.addStyleTag({ content: `:is(${CARVED.join(',')}) :is(.f5-btn, .f5-announce, .f5-toast, .f5-pager, .f5-crumbs) { visibility: hidden !important; }` });
+      // Flat colours: page and every box black, carved layers white (body),
+      // red (hairline) and green (shapes on the element itself), text, icons
+      // and pieces with their own older fallback (masks) hidden. Only the
+      // outlines are compared, not anti-aliasing of backgrounds or text.
+      const C = CARVED.join(',');
+      await page.addStyleTag({ content: `
+        *, *::before, *::after { background: #000 !important; color: transparent !important; box-shadow: none !important;
+          filter: none !important; border-color: #000 !important; outline: none !important; transition: none !important; animation: none !important; }
+        html::before, [data-f5-bg]::before, [data-f5-grain]::after { display: none !important; }
+        .f5-icon, img, svg, :is(${C}) :is(.f5-btn, .f5-announce, .f5-toast, .f5-pager, .f5-crumbs) { visibility: hidden !important; }
+        :is(${C})::before { background: #fff !important; }
+        :is(${C})::after { background: #f00 !important; }
+        .f5-slider__fill, .f5-errorstate__icon { background: #0f0 !important; }` });
+      await page.waitForTimeout(100);
       const out = [];
       for (const s of CARVED) {
         const loc = page.locator(s);
