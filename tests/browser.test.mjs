@@ -437,7 +437,7 @@ const clippedText = () => {
       const r = document.createRange(); r.selectNodeContents(el);
       const lines = new Set([...r.getClientRects()].map(q => Math.round(q.top))).size;
       const ink = r.getBoundingClientRect().width.toFixed(1);
-      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth} > ${el.clientWidth}; text ${ink}px on ${lines} line(s), ${cs.fontFamily.split(',')[0]} ${cs.fontSize}, wrap ${cs.textWrap || cs.whiteSpace})`);
+      out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth} > ${el.clientWidth}; text ${ink}px on ${lines} line(s), ${cs.fontFamily.split(',')[0]} ${cs.fontSize}, wrap ${cs.textWrap || cs.whiteSpace}, weight ${cs.fontWeight}; boxes ${[el.parentElement, el.parentElement?.parentElement].filter(Boolean).map(p => `${p.tagName.toLowerCase()} ${p.getBoundingClientRect().width.toFixed(1)}`).join(' in ')})`);
     }
   }
   return out;
