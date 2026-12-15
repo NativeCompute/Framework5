@@ -28,7 +28,7 @@ scales in, the pill grows sideways out of it from the centre (the icon riding it
 end with the carve around it), then the title, text and buttons fade in.
 A toast without an icon opens from a dot to a circle and grows the same way.
 Reduced motion, or `.f5-toast--static`: it appears at once. One registered
-number, `--f5-toast-t` (0 to 1 over `--f5-dur-toast`, 460ms), drives all
+number, `--f5-toast-t` (0 to 1 over `--f5-dur-toast`, 460ms, on the curve `--f5-ease-melt`), drives all
 three beats and rests at 1, so nothing is left applied afterwards.
 
 From code (`toast.js`, after `events.js`):

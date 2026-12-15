@@ -1495,8 +1495,9 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
      --f5-toast-pop   0 -> 1  icon circle scale               0 - 160ms
      --f5-toast-open  0 -> 1  pill width, from the centre   110 - 350ms
      --f5-toast-show  0 -> 1  title, text and buttons       310 - 460ms
-   all ease-in-out (smoothstep). One registered number, --f5-toast-t, runs
-   0 -> 1 linearly over 460ms
+   (times are in --f5-toast-t, not ms). One registered number, --f5-toast-t,
+   runs 0 -> 1 over 460ms on the melt curve, --f5-ease-melt (soft start,
+   sharp peak, long smooth tail); the text fade keeps smoothstep
    (fill: backwards) and the three are worked out from it, so a single
    animation starts and ends (none ends half-way through the others). It
    rests at 1, so once it ends nothing stays applied: no kept opacity or
@@ -1523,10 +1524,10 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   --_a: clamp(0, var(--f5-toast-t) / .344, 1);
   --_b: clamp(0, (var(--f5-toast-t) - .234) / .532, 1);
   --_c: clamp(0, (var(--f5-toast-t) - .672) / .328, 1);
-  --f5-toast-pop: calc(16 * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) * min(var(--_a), .5) + .5 - 16 * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)) * (1 - max(var(--_a), .5)));
-  --f5-toast-open: calc(16 * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) * min(var(--_b), .5) + .5 - 16 * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)) * (1 - max(var(--_b), .5)));
+  --f5-toast-pop: var(--_a);
+  --f5-toast-open: var(--_b);
   --f5-toast-show: calc(var(--_c) * var(--_c) * (3 - 2 * var(--_c)));
-  animation: f5-toast-enter var(--f5-dur-toast, 460ms) linear backwards;
+  animation: f5-toast-enter var(--f5-dur-toast, 460ms) var(--f5-ease-melt, cubic-bezier(.45, 0, .05, 1)) backwards;
 }
 .f5-toast:has(> .f5-toast__icon)::before,
 .f5-toast:has(> .f5-toast__icon)::after { inset: 0 var(--_tin); }
@@ -2014,21 +2015,23 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
    (pad - g2 - G - h - gap) / 2 and the circle by W - h - (gap + pad - g2) / 2,
    neither of which depends on the label's width.
    Leaving runs the same timeline backwards.
-   Moves (merge, label slide, circle travel) use a quintic ease in-out:
-   16x^5 below the middle, mirrored above it, written without branches as
-   16a^5 + .5 - 16(1-b)^5 with a = min(x, .5), b = max(x, .5). It is very
-   fast through the middle and settles slowly at both ends (Andrew). Fades
-   keep the gentler smoothstep x^2(3 - 2x). */
+   Timing: --f5-melt itself carries the curve (Andrew's velocity graph: a
+   soft start, a sharp peak at ~27% of the time, then a long smooth tail),
+   cubic-bezier(.45, 0, .05, 1), --f5-ease-melt. The moves inside are linear
+   in --f5-melt so they all follow that curve; fades keep smoothstep.
+   Because the curve is a transition on one number, leaving mid-way runs
+   back from wherever it got to (with the same curve), and hovering again
+   while it returns turns it round from there: no reset, no jump. */
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]) {
   --_m: var(--f5-melt);
   --_mv: var(--f5-melt-move, 1);
   --_g2: 8px;
   --_k: calc((var(--_gap) + var(--pad-label) - var(--_g2)) / 2);   /* the circle stops this short of the far end */
   --_x1: clamp(0, var(--_m) / .45, 1);
-  --_p1: calc(16 * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) * min(var(--_x1), .5) + .5 - 16 * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)) * (1 - max(var(--_x1), .5)));
-  --_go: calc(var(--_mv) * calc(16 * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) * min(var(--_m), .5) + .5 - 16 * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5)) * (1 - max(var(--_m), .5))));
+  --_p1: var(--_x1);
+  --_go: calc(var(--_mv) * var(--_m));
   --_x2: clamp(0, (var(--_m) - .45) / .35, 1);
-  --_gi: calc(var(--_mv) * calc(16 * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) * min(var(--_x2), .5) + .5 - 16 * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5)) * (1 - max(var(--_x2), .5))));
+  --_gi: calc(var(--_mv) * var(--_x2));
   --_q1: clamp(0, (var(--_m) - .45) / .05, 1);
   --_q2: clamp(0, (var(--_m) - .5) / .05, 1);
   --_hc: var(--_q1);
@@ -2044,7 +2047,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
     background var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     transform var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
     box-shadow var(--f5-dur-fast, 120ms) var(--f5-ease, ease),
-    --f5-melt var(--f5-dur-melt, 340ms) linear;
+    --f5-melt var(--f5-dur-melt, 400ms) var(--f5-ease-melt, cubic-bezier(.45, 0, .05, 1));
 }
 @media (hover: hover) {
   .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon, [aria-haspopup]):hover { --f5-melt: 1; }

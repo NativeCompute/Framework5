@@ -203,9 +203,12 @@ toward the icon's side and the icon crosses over, so the two end as one
 group, 8px apart, centred in the pill (Andrew: not spaced out to the ends).
 The icon fades out fast as it leaves (drifting 6px onward) and back in once
 landed. Mirrored for `--icon-end` and RTL. One registered number
-`--f5-melt` (linear, 340ms) drives all of it; each move eases with a
-quintic in-out curve in calc() (very fast through the middle, slow, smooth
-ends: Andrew), fades with smoothstep. The toast entrance uses the same curve. The body mask is drawn
+`--f5-melt` (400ms) drives all of it, on the curve `--f5-ease-melt` =
+cubic-bezier(.45, 0, .05, 1), fitted to Andrew's velocity graph (soft start,
+sharp peak at ~27% of the time, long smooth tail). Moves are linear in
+`--f5-melt`, fades smoothstep. As a transition, leaving mid-way reverses
+from the current point, and so does hovering again. The toast entrance
+uses the same curve. The body mask is drawn
 from live values (sqrt() for the fillet centre) and placed by `--_sd`, so
 no transform; once merged the notch closes under the circle and the disk
 fades out, leaving one plain pill. Ghost fades its circle while the notch

@@ -524,6 +524,32 @@ const meltState = (page, sel) => page.evaluate(sel => {
     line: parseFloat(getComputedStyle(b, '::after').opacity) };
 }, sel);
 
+test('button hover melt: leaving or coming back mid-way turns round from where it is, never resets', async () => {
+  const { page, problems } = await open('tests/fixtures/motion.html', { width: 1000, height: 700 });
+  const sel = '#ltr .f5-btn:nth-child(2)';
+  const m = () => page.$eval(sel, el => +getComputedStyle(el).getPropertyValue('--f5-melt'));
+  const box = await page.locator(sel).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(90);
+  const a = await m();
+  assert.ok(a > 0.05 && a < 0.95, `mid-way in (${a})`);
+  await page.mouse.move(2, 2);
+  const b = await m();
+  await page.waitForTimeout(40);
+  const c = await m();
+  assert.ok(b > 0.05 && c > 0.02, `leaving starts from where it was, not from 0 (${a} -> ${b} -> ${c})`);
+  assert.ok(c < b + 0.01, `and heads back (${b} -> ${c})`);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const d = await m();
+  await page.waitForTimeout(60);
+  const e = await m();
+  assert.ok(Math.abs(d - c) < 0.15 && e > d, `hovering again turns round from there (${c} -> ${d} -> ${e})`);
+  await page.waitForTimeout(700);
+  assert.equal(await m(), 1);
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
 test('button hover melt: circle and pill merge, label and icon end as one centred group, width unchanged, reverses on leave', async () => {
   const { page, problems } = await open('tests/fixtures/motion.html', { width: 1000, height: 700 });
   for (const [sel, iconTo] of [['#ltr .f5-btn:nth-child(2)', 'right'], ['#ltr .f5-btn--icon-end', 'left'],
@@ -601,7 +627,7 @@ test('toast entrance: icon pops in, the pill grows from the centre, then the tex
     assert.equal(s0[id].text, 0, `${id}: text hidden at first`);
   }
   assert.match(s0.t3.clip, /inset/);
-  const s1 = await at(240);   // mid-growth (the open phase's fast middle is at ~230ms)
+  const s1 = await at(150);   // mid-growth (on the melt curve the pill opens fast, around 110-200ms)
   assert.ok(s1.t1.beforeW > s0.t1.beforeW + 10 && s1.t1.beforeW < s1.t1.w - 10, 'pill is growing');
   assert.equal(s1.t1.text, 0, 'text waits for the pill');
   await page.evaluate(() => document.getAnimations().forEach(a => a.finish()));

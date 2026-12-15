@@ -64,8 +64,10 @@ swap. The width never changes: the hover layout is the rest layout
 mirrored. Moving the pointer away runs it backwards from wherever it is.
 
 - One registered number, `--f5-melt` (0 to 1, `@property`), drives it, with
-  a linear transition of `--f5-dur-melt` (340ms); each part eases in and
-  out on its own (see "Button hover melt" in `components.css`).
+  a transition of `--f5-dur-melt` (400ms) on the curve `--f5-ease-melt`
+  (`cubic-bezier(.45, 0, .05, 1)`: a soft start, a sharp peak in speed,
+  then a long smooth slow-down). Leaving mid-way goes back from where it
+  got to, and hovering again while it returns turns it round there.
 - Only devices that hover get it (`@media (hover: hover)`): a tap on a phone
   doesn't leave a button half melted.
 - Reduced motion: the colours merge at once and nothing travels.
@@ -108,7 +110,8 @@ A button reads these properties, so variants are cheap:
 | `--p` | circle inset |
 | `--body` | pill colour |
 | `--fill` | hover colour of a carved pill (the melted pill); keep it opaque (the ghost variant fades the whole layer instead) |
-| `--f5-dur-melt` | length of the hover melt (default 340ms) |
+| `--f5-dur-melt` | length of the hover melt (default 400ms) |
+| `--f5-ease-melt` | curve of the hover melt and toast entrance (default `cubic-bezier(.45, 0, .05, 1)`) |
 | `--circle` | circle colour |
 | `--ink` / `--circle-ink` | label / icon colour |
 | `--pad-label` | label padding |

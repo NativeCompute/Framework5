@@ -30,7 +30,7 @@ The first npm release.
   icon's side, and the icon fades out and reappears on its other side, the
   two centred together. Mirrored for `--icon-end` and right-to-left.
   `--f5-sweep` is gone; the new registered number is `--f5-melt` and the
-  length `--f5-dur-melt` (340ms).
+  length `--f5-dur-melt` (400ms), its curve `--f5-ease-melt`.
   Menu triggers (`aria-haspopup`) keep a plain hover.
 - **Toast entrance:** the icon circle scales in, the pill grows sideways
   from the centre out, then the text fades in (`--f5-toast-t`,
