@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Write framework5/credit.css: the "Built on Framework5" notice.
 
-The notice shows the all-white cut lockup (brand/final/framework5-lockup-cut-white.svg),
-inlined as a data URI with coordinates rounded to 2 decimals so it stays small.
+The notice shows the all-white cut lockup (brand/final/framework5-lockup-cut-white.svg)
+with the mark scaled to MARK (0.86) around its right edge, so it sits in proportion
+with the "Built on" text and the wordmark, inlined as a data URI with coordinates rounded to 2 decimals so it stays small.
 Run from the repo root:  python3 tools/build-credit.py
 """
 import pathlib, re, urllib.parse
@@ -11,6 +12,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 svg = (ROOT / 'brand/final/framework5-lockup-cut-white.svg').read_text()
 svg = re.sub(r'<title>.*?</title>', '', svg)
 svg = re.sub(r' (role|aria-label)="[^"]*"', '', svg)
+MARK = 0.86
+mx, my = 110.43, -49.07
+svg = svg.replace('</defs><path', f'</defs><g transform="translate({mx * (1 - MARK):.2f} {my * (1 - MARK):.2f}) scale({MARK})"><path', 1)
+svg = svg.replace('<g transform="translate(144.43 -25.14)">', '</g><g transform="translate(144.43 -25.14)">', 1)
+x0, y0, w0, h0 = (float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split())
+cut = 101.86 * (1 - MARK)
+svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{x0 + cut:.2f} {y0:.2f} {w0 - cut:.2f} {h0:.2f}"', svg, count=1)
 svg = re.sub(r'-?\d+\.\d+', lambda m: ('%.2f' % float(m.group(0))).rstrip('0').rstrip('.'), svg)
 vb = [float(x) for x in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
 ratio = vb[2] / vb[3]
