@@ -604,7 +604,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
 
 /* Touch screens: no hover, so show the current page's name (Jakob) */
 @media (hover: none) {
-  .f5-navbar:has(.f5-navbar__item[aria-current]) { padding-top: calc(var(--p) + var(--strip)); }
+  .f5-navbar:not(.is-dirty, .is-bulk):has(.f5-navbar__item[aria-current]) { padding-top: calc(var(--p) + var(--strip)); }
   .f5-navbar__item[aria-current] .f5-navbar__label { opacity: 1; translate: -50% 0; }
   .f5-navbar__item:not([aria-current]):hover { background: transparent; color: var(--f5-text-2, #a3a3ab); }
   .f5-navbar__item:not([aria-current]):hover .f5-navbar__label { opacity: 0; }
