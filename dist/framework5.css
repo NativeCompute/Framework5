@@ -1663,7 +1663,10 @@ a.f5-widget {
   animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
 }
 .f5-navbar.is-returning > .f5-navbar__item {
-  animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
+  animation: f5-fade-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards;
+}
+.f5-navbar.is-returning > .f5-navbar__item > .f5-icon {
+  animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards;
 }
 .f5-navbar:is(.is-dirty, .is-bulk) {
   padding-top: var(--p);
@@ -1764,7 +1767,8 @@ a.f5-widget {
 }
 @media (prefers-reduced-motion: reduce) {
   .f5-navbar:is(.is-dirty, .is-bulk) > .f5-navbar__prompt,
-  .f5-navbar.is-returning > .f5-navbar__item {
+  .f5-navbar.is-returning > .f5-navbar__item,
+  .f5-navbar.is-returning > .f5-navbar__item > .f5-icon {
     animation: none;
   }
 }

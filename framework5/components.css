@@ -684,7 +684,8 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   min-width: 0;
   animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
 }
-.f5-navbar.is-returning > .f5-navbar__item { animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both; }
+.f5-navbar.is-returning > .f5-navbar__item { animation: f5-fade-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards; }
+.f5-navbar.is-returning > .f5-navbar__item > .f5-icon { animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards; }
 .f5-navbar:is(.is-dirty, .is-bulk){ padding-top: var(--p); }
 .f5-navbar:is(.is-dirty, .is-bulk):is(.is-dirty, .is-bulk):has(.f5-navbar__item:focus-visible) { padding-top: var(--p); }
 @media (hover: hover) { .f5-navbar:is(.is-dirty, .is-bulk):is(.is-dirty, .is-bulk):has(.f5-navbar__item:hover) { padding-top: var(--p); } }
@@ -730,7 +731,7 @@ a.f5-widget { text-decoration: none; transition: background var(--f5-dur, 200ms)
   .f5-navbar__prompt > .f5-btn { --pad-label: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .f5-navbar:is(.is-dirty, .is-bulk) > .f5-navbar__prompt, .f5-navbar.is-returning > .f5-navbar__item { animation: none; }
+  .f5-navbar:is(.is-dirty, .is-bulk) > .f5-navbar__prompt, .f5-navbar.is-returning > .f5-navbar__item, .f5-navbar.is-returning > .f5-navbar__item > .f5-icon { animation: none; }
 }
 
 /* ==========================================================================
