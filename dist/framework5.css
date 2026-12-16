@@ -1569,7 +1569,7 @@ a.f5-widget {
   background: var(--f5-glass-line, rgba(255,255,255,.12));
 }
 @media (hover: none) {
-  .f5-navbar:has(.f5-navbar__item[aria-current]) {
+  .f5-navbar:not(.is-dirty, .is-bulk):has(.f5-navbar__item[aria-current]) {
     padding-top: calc(var(--p) + var(--strip));
   }
   .f5-navbar__item[aria-current] .f5-navbar__label {
