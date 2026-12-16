@@ -7,6 +7,10 @@ Framework5 follows [semver](https://semver.org). Until 1.0.0, a minor version
 
 The first npm release.
 
+- **Credit notice:** in the "Built on Framework5" pill the F5 mark is 14% smaller and the wordmark 27% larger (its capitals now match the "Built on" text)
+  (`MARK` and `WORD` in `tools/build-credit.py`), so the lockup sits in
+  proportion with the text. The pill is about 12px wider.
+
 - **Older browsers:** carved outlines no longer break in browsers without CSS
   `shape()` (Safari before 18.4, Firefox before 148). The new `shape.js`
   (part of `dist/framework5.js`) redraws them as SVG paths; without scripts
