@@ -7,6 +7,14 @@ Framework5 follows [semver](https://semver.org). Until 1.0.0, a minor version
 
 The first npm release.
 
+- **Alerts:** a one-line alert is now drawn as a carved pill (`.is-line`, set by
+  `framework5.js` and rechecked when the text wraps). Before, its corner
+  outline left a broken sliver under the icon circle.
+
+- **Navbar on touch screens:** no empty label strip above the save or bulk
+  prompt, and the current page's label stays in its strip after the prompt
+  closes (the return animation no longer leaves a filter on the items).
+
 - **Credit notice:** in the "Built on Framework5" pill the F5 mark is 14% smaller and the wordmark 27% larger (its capitals now match the "Built on" text)
   (`MARK` and `WORD` in `tools/build-credit.py`), so the lockup sits in
   proportion with the text. The pill is about 12px wider.

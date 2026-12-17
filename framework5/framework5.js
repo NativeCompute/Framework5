@@ -192,6 +192,25 @@
   window.F5ScrollFade = { refresh: (root = document) => root.querySelectorAll(SEL).forEach(watch) };
 })();
 
+/* One-line alerts: an .f5-alert no taller than its icon circle gets
+   .is-line, so states.css draws it as a carved pill instead of a box with
+   the circle in its corner. Rechecked whenever an alert resizes (its text
+   can wrap to a second line on a narrow screen). */
+(() => {
+  const seen = new WeakSet();
+  const check = el => {
+    const icon = el.querySelector(':scope > .f5-alert__icon');
+    if (!icon) return;
+    el.classList.toggle('is-line', el.getBoundingClientRect().height <= icon.getBoundingClientRect().height + 1);
+  };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => check(e.target))) : null;
+  const watch = el => { if (!seen.has(el)) { seen.add(el); ro?.observe(el); } check(el); };
+  const run = (root = document) => root.querySelectorAll('.f5-alert').forEach(watch);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => run()); else run();
+  if (document.fonts) document.fonts.ready.then(() => run());
+  window.F5Alert = { refresh: run };
+})();
+
 /* On-screen keyboard: while a field has focus and the keyboard takes the
    bottom of the screen, <html> gets .f5-keyboard and the floating navbar
    steps aside (components.css), so it never sits on top of the field being

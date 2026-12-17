@@ -656,3 +656,21 @@ test('toast entrance: F5.toast in reduced motion appears at once', async () => {
   assert.equal(r.anims, 0); assert.equal(r.open, '1');
   await ctx.close();
 });
+
+test('one-line alerts are carved pills (.is-line); taller ones keep the corner shape', async () => {
+  const { page, problems } = await open('docs/states.html');
+  await page.waitForTimeout(100);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.f5-alert')].map(a => ({
+    line: a.classList.contains('is-line'),
+    tall: a.getBoundingClientRect().height > a.querySelector('.f5-alert__icon').getBoundingClientRect().height + 1,
+  })));
+  assert.ok(rows.some(r => r.line), 'at least one one-line alert on the page');
+  assert.ok(rows.every(r => r.line === !r.tall), 'is-line matches the box height');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.waitForTimeout(150);
+  const wrapped = await page.evaluate(() => [...document.querySelectorAll('.f5-alert')].every(a =>
+    a.classList.contains('is-line') === (a.getBoundingClientRect().height <= a.querySelector('.f5-alert__icon').getBoundingClientRect().height + 1)));
+  assert.ok(wrapped, 'rechecked after the text wraps');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
