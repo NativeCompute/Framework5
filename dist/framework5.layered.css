@@ -1570,7 +1570,7 @@ a.f5-widget {
   background: var(--f5-glass-line, rgba(255,255,255,.12));
 }
 @media (hover: none) {
-  .f5-navbar:has(.f5-navbar__item[aria-current]) {
+  .f5-navbar:not(.is-dirty, .is-bulk):has(.f5-navbar__item[aria-current]) {
     padding-top: calc(var(--p) + var(--strip));
   }
   .f5-navbar__item[aria-current] .f5-navbar__label {
@@ -1664,7 +1664,10 @@ a.f5-widget {
   animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
 }
 .f5-navbar.is-returning > .f5-navbar__item {
-  animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) both;
+  animation: f5-fade-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards;
+}
+.f5-navbar.is-returning > .f5-navbar__item > .f5-icon {
+  animation: f5-morph-in var(--f5-dur-slow, 320ms) var(--f5-ease, ease) backwards;
 }
 .f5-navbar:is(.is-dirty, .is-bulk) {
   padding-top: var(--p);
@@ -1765,7 +1768,8 @@ a.f5-widget {
 }
 @media (prefers-reduced-motion: reduce) {
   .f5-navbar:is(.is-dirty, .is-bulk) > .f5-navbar__prompt,
-  .f5-navbar.is-returning > .f5-navbar__item {
+  .f5-navbar.is-returning > .f5-navbar__item,
+  .f5-navbar.is-returning > .f5-navbar__item > .f5-icon {
     animation: none;
   }
 }
@@ -6574,6 +6578,14 @@ html:has(dialog[open]:modal:is(.f5-modal, .f5-drawer)) {
 .f5-alert::after {
   background: var(--line);
   --f5-shape: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_r), arc to 0 calc(100% - var(--_r)) of var(--_r) cw, vline to var(--_fx), arc to var(--_ty) var(--_tx) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, vline to calc(100% - var(--_r)), arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_r), arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw, vline to var(--_fx), arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
+}
+.f5-alert.is-line::before {
+  --f5-shape: shape(from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_fx), arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
+}
+.f5-alert.is-line::after {
+  --f5-shape: shape(evenodd from var(--_fx) 0, hline to calc(100% - var(--_r)), arc to 100% var(--_r) of var(--_r) cw, arc to calc(100% - var(--_r)) 100% of var(--_r) cw, hline to var(--_fx), arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw, arc to var(--_tx) var(--_ty) of var(--_rn) ccw, arc to var(--_fx) 0 of var(--_f) cw, close, move to var(--_fx) var(--_w), hline to calc(100% - var(--_r)), arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw, arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw, hline to var(--_fx), arc to var(--_txi) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw, arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw, arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw, close);
   clip-path: var(--f5-shape-after, var(--f5-shape));
 }
 .f5-alert__icon {

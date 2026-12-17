@@ -133,7 +133,7 @@
    corner's radius (box radius = icon / 2), so it is concentric with the
    corner, and the box is carved around it with the same ring and fillets
    as a carved button. With one line of text the box is exactly a carved
-   pill; with more it grows downward and the corners stay put.
+   pill (.is-line, set by framework5.js); with more it grows downward and the corners stay put.
    <div class="f5-alert f5-alert--warning" role="status">
      <span class="f5-alert__icon"><span class="f5-icon">schedule</span></span>
      <div class="f5-alert__body">
@@ -216,6 +216,42 @@
     arc to var(--_w) calc(100% - var(--_r)) of calc(var(--_r) - var(--_w)) cw,
     vline to var(--_fx),
     arc to var(--_tyi) var(--_txi) of calc(var(--_f) - var(--_w)) cw,
+    arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
+    arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
+    close);
+  clip-path: var(--f5-shape-after, var(--f5-shape));
+}
+/* One line of text (framework5.js sets .is-line when the box is no taller
+   than its icon): the box is exactly a carved pill, the outline wrapping
+   the whole circle like a carved button. */
+.f5-alert.is-line::before {
+  --f5-shape: shape(from var(--_fx) 0,
+    hline to calc(100% - var(--_r)),
+    arc to 100% var(--_r) of var(--_r) cw,
+    arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to var(--_fx),
+    arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw,
+    arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+    arc to var(--_fx) 0 of var(--_f) cw,
+    close);
+  clip-path: var(--f5-shape-before, var(--f5-shape));
+}
+.f5-alert.is-line::after {
+  --f5-shape: shape(evenodd from var(--_fx) 0,
+    hline to calc(100% - var(--_r)),
+    arc to 100% var(--_r) of var(--_r) cw,
+    arc to calc(100% - var(--_r)) 100% of var(--_r) cw,
+    hline to var(--_fx),
+    arc to var(--_tx) calc(100% - var(--_ty)) of var(--_f) cw,
+    arc to var(--_tx) var(--_ty) of var(--_rn) ccw,
+    arc to var(--_fx) 0 of var(--_f) cw,
+    close,
+    move to var(--_fx) var(--_w),
+    hline to calc(100% - var(--_r)),
+    arc to calc(100% - var(--_w)) var(--_r) of calc(var(--_r) - var(--_w)) cw,
+    arc to calc(100% - var(--_r)) calc(100% - var(--_w)) of calc(var(--_r) - var(--_w)) cw,
+    hline to var(--_fx),
+    arc to var(--_txi) calc(100% - var(--_tyi)) of calc(var(--_f) - var(--_w)) cw,
     arc to var(--_txi) var(--_tyi) of calc(var(--_rn) + var(--_w)) ccw,
     arc to var(--_fx) var(--_w) of calc(var(--_f) - var(--_w)) cw,
     close);
